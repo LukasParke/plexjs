@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum TranscodeType {
   Video = "video",
@@ -12,5 +13,5 @@ export enum TranscodeType {
 }
 
 /** @internal */
-export const TranscodeType$outboundSchema: z.ZodEnum<typeof TranscodeType> = z
-  .enum(TranscodeType);
+export const TranscodeType$outboundSchema: z.ZodEnum<typeof TranscodeType> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(TranscodeType));

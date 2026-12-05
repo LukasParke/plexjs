@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -16,10 +16,12 @@ export type IPResponse = {
 };
 
 /** @internal */
-export const IPResponse$inboundSchema: z.ZodType<IPResponse, unknown> = z
-  .object({
-    ip: types.optional(types.string()),
-  });
+export const IPResponse$inboundSchema: z.ZodType<IPResponse, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ip: types.optional(types.string()),
+    })
+  );
 
 export function ipResponseFromJSON(
   jsonString: string,

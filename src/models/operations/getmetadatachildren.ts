@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type GetMetadataChildrenGlobals = {
@@ -147,38 +148,42 @@ export type GetMetadataChildrenRequest$Outbound = {
 export const GetMetadataChildrenRequest$outboundSchema: z.ZodType<
   GetMetadataChildrenRequest$Outbound,
   GetMetadataChildrenRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  xPlexContainerStart: z.int().default(0),
-  xPlexContainerSize: z.int().default(50),
-  includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  id: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    xPlexContainerStart: "X-Plex-Container-Start",
-    xPlexContainerSize: "X-Plex-Container-Size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    xPlexContainerStart: z.int().default(0),
+    xPlexContainerSize: z.int().default(50),
+    includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    id: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      xPlexContainerStart: "X-Plex-Container-Start",
+      xPlexContainerSize: "X-Plex-Container-Size",
+    });
+  })
+);
 
 export function getMetadataChildrenRequestToJSON(
   getMetadataChildrenRequest: GetMetadataChildrenRequest,

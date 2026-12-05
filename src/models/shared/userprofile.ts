@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -136,65 +136,78 @@ export type UserProfile = {
 export const AutoSelectSubtitle$inboundSchema: z.ZodType<
   AutoSelectSubtitleOpen,
   unknown
-> = openEnums.inboundSchemaInt(AutoSelectSubtitle);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(AutoSelectSubtitle)
+);
 
 /** @internal */
 export const DefaultAudioAccessibility$inboundSchema: z.ZodType<
   DefaultAudioAccessibilityOpen,
   unknown
-> = openEnums.inboundSchemaInt(DefaultAudioAccessibility);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(DefaultAudioAccessibility)
+);
 
 /** @internal */
 export const DefaultSubtitleAccessibility$inboundSchema: z.ZodType<
   DefaultSubtitleAccessibilityOpen,
   unknown
-> = openEnums.inboundSchemaInt(DefaultSubtitleAccessibility);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(DefaultSubtitleAccessibility)
+);
 
 /** @internal */
 export const DefaultSubtitleForced$inboundSchema: z.ZodType<
   DefaultSubtitleForcedOpen,
   unknown
-> = openEnums.inboundSchemaInt(DefaultSubtitleForced);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(DefaultSubtitleForced)
+);
 
 /** @internal */
 export const MediaReviewsVisibility$inboundSchema: z.ZodType<
   MediaReviewsVisibilityOpen,
   unknown
-> = openEnums.inboundSchemaInt(MediaReviewsVisibility);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(MediaReviewsVisibility)
+);
 
 /** @internal */
 export const WatchedIndicator$inboundSchema: z.ZodType<
   WatchedIndicatorOpen,
   unknown
-> = openEnums.inboundSchemaInt(WatchedIndicator);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(WatchedIndicator)
+);
 
 /** @internal */
-export const UserProfile$inboundSchema: z.ZodType<UserProfile, unknown> = z
-  .object({
-    autoSelectAudio: types.boolean().default(true),
-    autoSelectSubtitle: AutoSelectSubtitle$inboundSchema.default(
-      AutoSelectSubtitle.ManuallySelected,
-    ),
-    defaultAudioAccessibility: DefaultAudioAccessibility$inboundSchema.default(
-      DefaultAudioAccessibility.PreferNonAccessibility,
-    ),
-    defaultAudioLanguage: types.nullable(types.string()),
-    defaultAudioLanguages: z.nullable(z.array(types.string())).optional(),
-    defaultSubtitleAccessibility: DefaultSubtitleAccessibility$inboundSchema
-      .default(DefaultSubtitleAccessibility.PreferNonSdh),
-    defaultSubtitleForced: DefaultSubtitleForced$inboundSchema.default(
-      DefaultSubtitleForced.PreferNonForced,
-    ),
-    defaultSubtitleLanguage: types.nullable(types.string()),
-    defaultSubtitleLanguages: z.nullable(z.array(types.string())).optional(),
-    mediaReviewsLanguages: z.nullable(z.array(types.string())).optional(),
-    mediaReviewsVisibility: MediaReviewsVisibility$inboundSchema.default(
-      MediaReviewsVisibility.NoOne,
-    ),
-    watchedIndicator: WatchedIndicator$inboundSchema.default(
-      WatchedIndicator.None,
-    ),
-  });
+export const UserProfile$inboundSchema: z.ZodType<UserProfile, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      autoSelectAudio: types.boolean().default(true),
+      autoSelectSubtitle: AutoSelectSubtitle$inboundSchema.default(
+        AutoSelectSubtitle.ManuallySelected,
+      ),
+      defaultAudioAccessibility: DefaultAudioAccessibility$inboundSchema
+        .default(DefaultAudioAccessibility.PreferNonAccessibility),
+      defaultAudioLanguage: types.nullable(types.string()),
+      defaultAudioLanguages: z.nullable(z.array(types.string())).optional(),
+      defaultSubtitleAccessibility: DefaultSubtitleAccessibility$inboundSchema
+        .default(DefaultSubtitleAccessibility.PreferNonSdh),
+      defaultSubtitleForced: DefaultSubtitleForced$inboundSchema.default(
+        DefaultSubtitleForced.PreferNonForced,
+      ),
+      defaultSubtitleLanguage: types.nullable(types.string()),
+      defaultSubtitleLanguages: z.nullable(z.array(types.string())).optional(),
+      mediaReviewsLanguages: z.nullable(z.array(types.string())).optional(),
+      mediaReviewsVisibility: MediaReviewsVisibility$inboundSchema.default(
+        MediaReviewsVisibility.NoOne,
+      ),
+      watchedIndicator: WatchedIndicator$inboundSchema.default(
+        WatchedIndicator.None,
+      ),
+    })
+  );
 
 export function userProfileFromJSON(
   jsonString: string,

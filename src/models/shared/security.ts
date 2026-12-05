@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type Security = {
   token?: string | undefined;
@@ -14,10 +15,12 @@ export type Security$Outbound = {
 };
 
 /** @internal */
-export const Security$outboundSchema: z.ZodType<Security$Outbound, Security> = z
-  .object({
-    token: z.string().optional(),
-  });
+export const Security$outboundSchema: z.ZodType<Security$Outbound, Security> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      token: z.string().optional(),
+    })
+  );
 
 export function securityToJSON(security: Security): string {
   return JSON.stringify(Security$outboundSchema.parse(security));

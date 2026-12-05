@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,18 +43,21 @@ export type Tag = {
 };
 
 /** @internal */
-export const Tag$inboundSchema: z.ZodType<Tag, unknown> = z.object({
-  confidence: types.optional(types.number()),
-  context: types.optional(types.string()),
-  filter: types.optional(types.string()),
-  id: types.optional(types.number()),
-  ratingKey: types.optional(types.string()),
-  role: types.optional(types.string()),
-  tag: types.string(),
-  tagKey: types.optional(types.string()),
-  tagType: types.optional(types.number()),
-  thumb: types.optional(types.string()),
-});
+export const Tag$inboundSchema: z.ZodType<Tag, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      confidence: types.optional(types.number()),
+      context: types.optional(types.string()),
+      filter: types.optional(types.string()),
+      id: types.optional(types.number()),
+      ratingKey: types.optional(types.string()),
+      role: types.optional(types.string()),
+      tag: types.string(),
+      tagKey: types.optional(types.string()),
+      tagType: types.optional(types.number()),
+      thumb: types.optional(types.string()),
+    })
+  );
 
 export function tagFromJSON(
   jsonString: string,

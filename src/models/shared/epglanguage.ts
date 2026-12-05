@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -17,11 +17,13 @@ export type EPGLanguage = {
 };
 
 /** @internal */
-export const EPGLanguage$inboundSchema: z.ZodType<EPGLanguage, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    code: types.optional(types.string()),
-  });
+export const EPGLanguage$inboundSchema: z.ZodType<EPGLanguage, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      code: types.optional(types.string()),
+    })
+  );
 
 export function epgLanguageFromJSON(
   jsonString: string,

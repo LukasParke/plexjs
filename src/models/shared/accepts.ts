@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum Accepts {
   ApplicationJson = "application/json",
@@ -10,6 +11,5 @@ export enum Accepts {
 }
 
 /** @internal */
-export const Accepts$outboundSchema: z.ZodEnum<typeof Accepts> = z.enum(
-  Accepts,
-);
+export const Accepts$outboundSchema: z.ZodEnum<typeof Accepts> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Accepts));

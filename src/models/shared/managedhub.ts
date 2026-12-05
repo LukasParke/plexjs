@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -111,27 +111,31 @@ export type ManagedHub = {
 export const HomeVisibility$inboundSchema: z.ZodType<
   HomeVisibilityOpen,
   unknown
-> = openEnums.inboundSchema(HomeVisibility);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(HomeVisibility));
 
 /** @internal */
 export const RecommendationsVisibility$inboundSchema: z.ZodType<
   RecommendationsVisibilityOpen,
   unknown
-> = openEnums.inboundSchema(RecommendationsVisibility);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(RecommendationsVisibility)
+);
 
 /** @internal */
-export const ManagedHub$inboundSchema: z.ZodType<ManagedHub, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    homeVisibility: types.optional(HomeVisibility$inboundSchema),
-    identifier: types.optional(types.string()),
-    promotedToOwnHome: types.optional(types.boolean()),
-    promotedToRecommended: types.optional(types.boolean()),
-    promotedToSharedHome: types.optional(types.boolean()),
-    recommendationsVisibility: types.optional(
-      RecommendationsVisibility$inboundSchema,
-    ),
-  });
+export const ManagedHub$inboundSchema: z.ZodType<ManagedHub, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      homeVisibility: types.optional(HomeVisibility$inboundSchema),
+      identifier: types.optional(types.string()),
+      promotedToOwnHome: types.optional(types.boolean()),
+      promotedToRecommended: types.optional(types.boolean()),
+      promotedToSharedHome: types.optional(types.boolean()),
+      recommendationsVisibility: types.optional(
+        RecommendationsVisibility$inboundSchema,
+      ),
+    })
+  );
 
 export function managedHubFromJSON(
   jsonString: string,

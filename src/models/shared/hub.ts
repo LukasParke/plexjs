@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -74,33 +75,36 @@ export type Hub = {
 };
 
 /** @internal */
-export const Hub$inboundSchema: z.ZodType<Hub, unknown> = collectExtraKeys$(
-  z.object({
-    title: types.optional(types.string()),
-    type: types.optional(types.string()),
-    context: types.optional(types.string()),
-    hubIdentifier: types.optional(types.string()),
-    hubKey: types.optional(types.string()),
-    key: types.optional(types.string()),
-    Metadata: types.optional(z.array(Metadata$inboundSchema)),
-    more: types.optional(types.boolean()),
-    promoted: types.optional(types.boolean()),
-    random: types.optional(types.boolean()),
-    reason: types.optional(types.string()),
-    reasonID: types.optional(types.number()),
-    reasonTitle: types.optional(types.string()),
-    size: types.optional(types.number()),
-    style: types.optional(types.string()),
-    subtype: types.optional(types.string()),
-    totalSize: types.optional(types.number()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+export const Hub$inboundSchema: z.ZodType<Hub, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        type: types.optional(types.string()),
+        context: types.optional(types.string()),
+        hubIdentifier: types.optional(types.string()),
+        hubKey: types.optional(types.string()),
+        key: types.optional(types.string()),
+        Metadata: types.optional(z.array(Metadata$inboundSchema)),
+        more: types.optional(types.boolean()),
+        promoted: types.optional(types.boolean()),
+        random: types.optional(types.boolean()),
+        reason: types.optional(types.string()),
+        reasonID: types.optional(types.number()),
+        reasonTitle: types.optional(types.string()),
+        size: types.optional(types.number()),
+        style: types.optional(types.string()),
+        subtype: types.optional(types.string()),
+        totalSize: types.optional(types.number()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Metadata": "metadata",
+      });
+    })
+  );
 
 export function hubFromJSON(
   jsonString: string,

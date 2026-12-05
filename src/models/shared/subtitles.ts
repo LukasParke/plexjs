@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum Subtitles {
   Auto = "auto",
@@ -15,6 +16,5 @@ export enum Subtitles {
 }
 
 /** @internal */
-export const Subtitles$outboundSchema: z.ZodEnum<typeof Subtitles> = z.enum(
-  Subtitles,
-);
+export const Subtitles$outboundSchema: z.ZodEnum<typeof Subtitles> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Subtitles));

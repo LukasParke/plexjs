@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -166,34 +166,38 @@ export type ListHubsRequest$Outbound = {
 export const ListHubsRequest$outboundSchema: z.ZodType<
   ListHubsRequest$Outbound,
   ListHubsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  sectionId: z.int(),
-  metadataItemId: z.int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    sectionId: z.int(),
+    metadataItemId: z.int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function listHubsRequestToJSON(
   listHubsRequest: ListHubsRequest,
@@ -205,17 +209,19 @@ export function listHubsRequestToJSON(
 export const ListHubsMediaContainer$inboundSchema: z.ZodType<
   ListHubsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Hub: types.optional(z.array(shared.ManagedHub$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Hub": "hub",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Hub: types.optional(z.array(shared.ManagedHub$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Hub": "hub",
+    });
+  })
+);
 
 export function listHubsMediaContainerFromJSON(
   jsonString: string,
@@ -231,15 +237,17 @@ export function listHubsMediaContainerFromJSON(
 export const ListHubsResponseBody$inboundSchema: z.ZodType<
   ListHubsResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => ListHubsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => ListHubsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function listHubsResponseBodyFromJSON(
   jsonString: string,
@@ -255,15 +263,17 @@ export function listHubsResponseBodyFromJSON(
 export const ListHubsResponse$inboundSchema: z.ZodType<
   ListHubsResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => ListHubsResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => ListHubsResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function listHubsResponseFromJSON(
   jsonString: string,

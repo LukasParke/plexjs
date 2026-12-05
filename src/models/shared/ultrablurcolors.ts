@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -31,12 +31,14 @@ export type UltraBlurColors = {
 export const UltraBlurColors$inboundSchema: z.ZodType<
   UltraBlurColors,
   unknown
-> = z.object({
-  bottomLeft: types.optional(types.string()),
-  bottomRight: types.optional(types.string()),
-  topLeft: types.optional(types.string()),
-  topRight: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    bottomLeft: types.optional(types.string()),
+    bottomRight: types.optional(types.string()),
+    topLeft: types.optional(types.string()),
+    topRight: types.optional(types.string()),
+  })
+);
 
 export function ultraBlurColorsFromJSON(
   jsonString: string,

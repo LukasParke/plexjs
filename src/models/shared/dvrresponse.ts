@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -47,13 +47,15 @@ export type DVRResponse = {
 export const DVRResponseMediaContainerMediaContainer$inboundSchema: z.ZodType<
   DVRResponseMediaContainerMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  status: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    status: types.optional(types.number()),
+  })
+);
 
 export function dvrResponseMediaContainerMediaContainerFromJSON(
   jsonString: string,
@@ -75,17 +77,19 @@ export function dvrResponseMediaContainerMediaContainerFromJSON(
 export const DVRResponseMediaContainer$inboundSchema: z.ZodType<
   DVRResponseMediaContainer,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => DVRResponseMediaContainerMediaContainer$inboundSchema),
-  ),
-  DVR: types.optional(z.array(Dvr$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-    "DVR": "dvr",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => DVRResponseMediaContainerMediaContainer$inboundSchema),
+    ),
+    DVR: types.optional(z.array(Dvr$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+      "DVR": "dvr",
+    });
+  })
+);
 
 export function dvrResponseMediaContainerFromJSON(
   jsonString: string,
@@ -98,16 +102,18 @@ export function dvrResponseMediaContainerFromJSON(
 }
 
 /** @internal */
-export const DVRResponse$inboundSchema: z.ZodType<DVRResponse, unknown> = z
-  .object({
-    MediaContainer: types.optional(
-      z.lazy(() => DVRResponseMediaContainer$inboundSchema),
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "MediaContainer": "mediaContainer",
-    });
-  });
+export const DVRResponse$inboundSchema: z.ZodType<DVRResponse, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      MediaContainer: types.optional(
+        z.lazy(() => DVRResponseMediaContainer$inboundSchema),
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "MediaContainer": "mediaContainer",
+      });
+    })
+  );
 
 export function dvrResponseFromJSON(
   jsonString: string,

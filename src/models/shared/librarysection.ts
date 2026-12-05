@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -94,13 +94,17 @@ export type LibrarySection = {
 export const LibrarySectionAllowSyncEnum$inboundSchema: z.ZodType<
   LibrarySectionAllowSyncEnumOpen,
   unknown
-> = openEnums.inboundSchema(LibrarySectionAllowSyncEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LibrarySectionAllowSyncEnum)
+);
 
 /** @internal */
 export const LibrarySectionAllowSyncUnion$inboundSchema: z.ZodType<
   LibrarySectionAllowSyncUnion,
   unknown
-> = smartUnion([types.boolean(), LibrarySectionAllowSyncEnum$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), LibrarySectionAllowSyncEnum$inboundSchema])
+);
 
 export function librarySectionAllowSyncUnionFromJSON(
   jsonString: string,
@@ -116,10 +120,12 @@ export function librarySectionAllowSyncUnionFromJSON(
 export const LibrarySectionLocation$inboundSchema: z.ZodType<
   LibrarySectionLocation,
   unknown
-> = z.object({
-  id: types.optional(types.number()),
-  path: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.optional(types.number()),
+    path: types.optional(types.string()),
+  })
+);
 
 export function librarySectionLocationFromJSON(
   jsonString: string,
@@ -133,37 +139,42 @@ export function librarySectionLocationFromJSON(
 
 /** @internal */
 export const LibrarySection$inboundSchema: z.ZodType<LibrarySection, unknown> =
-  z.object({
-    title: types.optional(types.string()),
-    type: MediaTypeString$inboundSchema,
-    agent: types.optional(types.string()),
-    allowSync: types.optional(
-      smartUnion([types.boolean(), LibrarySectionAllowSyncEnum$inboundSchema]),
-    ),
-    art: types.optional(types.string()),
-    composite: types.optional(types.string()),
-    content: types.optional(types.boolean()),
-    contentChangedAt: types.optional(types.number()),
-    createdAt: types.optional(types.number()),
-    directory: types.optional(types.boolean()),
-    filters: types.optional(types.boolean()),
-    hidden: types.optional(types.boolean()),
-    key: types.optional(types.string()),
-    language: types.string(),
-    Location: types.optional(
-      z.array(z.lazy(() => LibrarySectionLocation$inboundSchema)),
-    ),
-    refreshing: types.optional(types.boolean()),
-    scannedAt: types.optional(types.number()),
-    scanner: types.optional(types.string()),
-    thumb: types.optional(types.string()),
-    updatedAt: types.optional(types.number()),
-    uuid: types.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      "Location": "location",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: MediaTypeString$inboundSchema,
+      agent: types.optional(types.string()),
+      allowSync: types.optional(
+        smartUnion([
+          types.boolean(),
+          LibrarySectionAllowSyncEnum$inboundSchema,
+        ]),
+      ),
+      art: types.optional(types.string()),
+      composite: types.optional(types.string()),
+      content: types.optional(types.boolean()),
+      contentChangedAt: types.optional(types.number()),
+      createdAt: types.optional(types.number()),
+      directory: types.optional(types.boolean()),
+      filters: types.optional(types.boolean()),
+      hidden: types.optional(types.boolean()),
+      key: types.optional(types.string()),
+      language: types.string(),
+      Location: types.optional(
+        z.array(z.lazy(() => LibrarySectionLocation$inboundSchema)),
+      ),
+      refreshing: types.optional(types.boolean()),
+      scannedAt: types.optional(types.number()),
+      scanner: types.optional(types.string()),
+      thumb: types.optional(types.string()),
+      updatedAt: types.optional(types.number()),
+      uuid: types.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        "Location": "location",
+      });
+    })
+  );
 
 export function librarySectionFromJSON(
   jsonString: string,

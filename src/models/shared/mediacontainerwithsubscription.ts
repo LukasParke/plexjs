@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -40,17 +40,22 @@ export type MediaContainerWithSubscription = {
 
 /** @internal */
 export const MediaContainerWithSubscriptionMediaContainer$inboundSchema:
-  z.ZodType<MediaContainerWithSubscriptionMediaContainer, unknown> = z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    MediaSubscription: types.optional(z.array(MediaSubscription$inboundSchema)),
-  }).transform((v) => {
-    return remap$(v, {
-      "MediaSubscription": "mediaSubscription",
-    });
-  });
+  z.ZodType<MediaContainerWithSubscriptionMediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        MediaSubscription: types.optional(
+          z.array(MediaSubscription$inboundSchema),
+        ),
+      }).transform((v) => {
+        return remap$(v, {
+          "MediaSubscription": "mediaSubscription",
+        });
+      })
+    );
 
 export function mediaContainerWithSubscriptionMediaContainerFromJSON(
   jsonString: string,
@@ -72,15 +77,17 @@ export function mediaContainerWithSubscriptionMediaContainerFromJSON(
 export const MediaContainerWithSubscription$inboundSchema: z.ZodType<
   MediaContainerWithSubscription,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithSubscriptionMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithSubscriptionMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithSubscriptionFromJSON(
   jsonString: string,

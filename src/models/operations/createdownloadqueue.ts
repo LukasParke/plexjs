@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export type CreateDownloadQueueResponse = {
 export const CreateDownloadQueueMediaContainer$inboundSchema: z.ZodType<
   CreateDownloadQueueMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  DownloadQueue: types.optional(z.array(shared.DownloadQueue$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "DownloadQueue": "downloadQueue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    DownloadQueue: types.optional(z.array(shared.DownloadQueue$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "DownloadQueue": "downloadQueue",
+    });
+  })
+);
 
 export function createDownloadQueueMediaContainerFromJSON(
   jsonString: string,
@@ -68,15 +70,17 @@ export function createDownloadQueueMediaContainerFromJSON(
 export const CreateDownloadQueueResponse$inboundSchema: z.ZodType<
   CreateDownloadQueueResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => CreateDownloadQueueMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => CreateDownloadQueueMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function createDownloadQueueResponseFromJSON(
   jsonString: string,

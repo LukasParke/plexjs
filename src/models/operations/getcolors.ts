@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -156,33 +156,37 @@ export type GetColorsRequest$Outbound = {
 export const GetColorsRequest$outboundSchema: z.ZodType<
   GetColorsRequest$Outbound,
   GetColorsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getColorsRequestToJSON(
   getColorsRequest: GetColorsRequest,
@@ -196,19 +200,21 @@ export function getColorsRequestToJSON(
 export const GetColorsMediaContainer$inboundSchema: z.ZodType<
   GetColorsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  UltraBlurColors: types.optional(
-    z.array(shared.UltraBlurColors$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "UltraBlurColors": "ultraBlurColors",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    UltraBlurColors: types.optional(
+      z.array(shared.UltraBlurColors$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "UltraBlurColors": "ultraBlurColors",
+    });
+  })
+);
 
 export function getColorsMediaContainerFromJSON(
   jsonString: string,
@@ -224,15 +230,17 @@ export function getColorsMediaContainerFromJSON(
 export const GetColorsResponse$inboundSchema: z.ZodType<
   GetColorsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetColorsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetColorsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getColorsResponseFromJSON(
   jsonString: string,

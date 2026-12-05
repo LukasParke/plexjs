@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export const LinkOAuthPinServerList = [
   "https://plex.tv/api/v2",
@@ -23,10 +24,12 @@ export type LinkOAuthPinRequest$Outbound = {
 export const LinkOAuthPinRequest$outboundSchema: z.ZodType<
   LinkOAuthPinRequest$Outbound,
   LinkOAuthPinRequest
-> = z.object({
-  authToken: z.string().optional(),
-  pin: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authToken: z.string().optional(),
+    pin: z.string().optional(),
+  })
+);
 
 export function linkOAuthPinRequestToJSON(
   linkOAuthPinRequest: LinkOAuthPinRequest,

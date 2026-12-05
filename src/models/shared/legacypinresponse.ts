@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -30,14 +30,16 @@ export type LegacyPinResponse = {
 export const LegacyPinResponse$inboundSchema: z.ZodType<
   LegacyPinResponse,
   unknown
-> = z.object({
-  authToken: types.optional(types.string()),
-  clientIdentifier: types.optional(types.string()),
-  code: types.optional(types.string()),
-  expiresIn: types.optional(types.number()),
-  id: types.optional(types.number()),
-  trusted: types.optional(types.boolean()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authToken: types.optional(types.string()),
+    clientIdentifier: types.optional(types.string()),
+    code: types.optional(types.string()),
+    expiresIn: types.optional(types.number()),
+    id: types.optional(types.number()),
+    trusted: types.optional(types.boolean()),
+  })
+);
 
 export function legacyPinResponseFromJSON(
   jsonString: string,

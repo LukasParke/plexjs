@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export type GetResponses200 = {
 export const GetResponses200MediaContainer$inboundSchema: z.ZodType<
   GetResponses200MediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Hub: types.optional(z.array(ManagedHub$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Hub": "hub",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Hub: types.optional(z.array(ManagedHub$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Hub": "hub",
+    });
+  })
+);
 
 export function getResponses200MediaContainerFromJSON(
   jsonString: string,
@@ -68,15 +70,17 @@ export function getResponses200MediaContainerFromJSON(
 export const GetResponses200$inboundSchema: z.ZodType<
   GetResponses200,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetResponses200MediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetResponses200MediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getResponses200FromJSON(
   jsonString: string,

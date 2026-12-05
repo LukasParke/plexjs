@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -22,14 +22,16 @@ export type GetTasksResponse = {
 };
 
 /** @internal */
-export const ButlerTasks$inboundSchema: z.ZodType<ButlerTasks, unknown> = z
-  .object({
-    ButlerTask: types.optional(z.array(shared.ButlerTask$inboundSchema)),
-  }).transform((v) => {
-    return remap$(v, {
-      "ButlerTask": "butlerTask",
-    });
-  });
+export const ButlerTasks$inboundSchema: z.ZodType<ButlerTasks, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ButlerTask: types.optional(z.array(shared.ButlerTask$inboundSchema)),
+    }).transform((v) => {
+      return remap$(v, {
+        "ButlerTask": "butlerTask",
+      });
+    })
+  );
 
 export function butlerTasksFromJSON(
   jsonString: string,
@@ -45,13 +47,15 @@ export function butlerTasksFromJSON(
 export const GetTasksResponse$inboundSchema: z.ZodType<
   GetTasksResponse,
   unknown
-> = z.object({
-  ButlerTasks: types.optional(z.lazy(() => ButlerTasks$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "ButlerTasks": "butlerTasks",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ButlerTasks: types.optional(z.lazy(() => ButlerTasks$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "ButlerTasks": "butlerTasks",
+    });
+  })
+);
 
 export function getTasksResponseFromJSON(
   jsonString: string,

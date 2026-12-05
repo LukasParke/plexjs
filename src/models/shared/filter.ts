@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -57,15 +58,17 @@ export type Filter = {
 };
 
 /** @internal */
-export const FilterPivot$inboundSchema: z.ZodType<FilterPivot, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    type: types.optional(types.string()),
-    context: types.optional(types.string()),
-    id: types.optional(types.string()),
-    key: types.optional(types.string()),
-    symbol: types.optional(types.string()),
-  });
+export const FilterPivot$inboundSchema: z.ZodType<FilterPivot, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      context: types.optional(types.string()),
+      id: types.optional(types.string()),
+      key: types.optional(types.string()),
+      symbol: types.optional(types.string()),
+    })
+  );
 
 export function filterPivotFromJSON(
   jsonString: string,
@@ -79,32 +82,34 @@ export function filterPivotFromJSON(
 
 /** @internal */
 export const Filter$inboundSchema: z.ZodType<Filter, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.optional(types.string()),
-      type: types.optional(types.string()),
-      art: types.optional(types.string()),
-      content: types.optional(types.boolean()),
-      filter: types.optional(types.string()),
-      hasPrefs: types.optional(types.boolean()),
-      hasStoreServices: types.optional(types.boolean()),
-      hubKey: types.optional(types.string()),
-      identifier: types.optional(types.string()),
-      key: types.optional(types.string()),
-      lastAccessedAt: types.optional(types.number()),
-      Pivot: types.optional(z.array(z.lazy(() => FilterPivot$inboundSchema))),
-      share: types.optional(types.number()),
-      thumb: types.optional(types.string()),
-      titleBar: types.optional(types.string()),
-      filterType: types.optional(types.string()),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "Pivot": "pivot",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        type: types.optional(types.string()),
+        art: types.optional(types.string()),
+        content: types.optional(types.boolean()),
+        filter: types.optional(types.string()),
+        hasPrefs: types.optional(types.boolean()),
+        hasStoreServices: types.optional(types.boolean()),
+        hubKey: types.optional(types.string()),
+        identifier: types.optional(types.string()),
+        key: types.optional(types.string()),
+        lastAccessedAt: types.optional(types.number()),
+        Pivot: types.optional(z.array(z.lazy(() => FilterPivot$inboundSchema))),
+        share: types.optional(types.number()),
+        thumb: types.optional(types.string()),
+        titleBar: types.optional(types.string()),
+        filterType: types.optional(types.string()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Pivot": "pivot",
+      });
+    })
+  );
 
 export function filterFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export type GetBackgroundTasksResponse = {
 export const GetBackgroundTasksMediaContainer$inboundSchema: z.ZodType<
   GetBackgroundTasksMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  TranscodeJob: types.optional(z.array(shared.TranscodeJob$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "TranscodeJob": "transcodeJob",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    TranscodeJob: types.optional(z.array(shared.TranscodeJob$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "TranscodeJob": "transcodeJob",
+    });
+  })
+);
 
 export function getBackgroundTasksMediaContainerFromJSON(
   jsonString: string,
@@ -68,15 +70,17 @@ export function getBackgroundTasksMediaContainerFromJSON(
 export const GetBackgroundTasksResponse$inboundSchema: z.ZodType<
   GetBackgroundTasksResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetBackgroundTasksMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetBackgroundTasksMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getBackgroundTasksResponseFromJSON(
   jsonString: string,

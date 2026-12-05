@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * JSON Web Key for device authentication
@@ -34,12 +35,15 @@ export type Jwk$Outbound = {
 };
 
 /** @internal */
-export const Jwk$outboundSchema: z.ZodType<Jwk$Outbound, Jwk> = z.object({
-  crv: z.string().optional(),
-  kid: z.string().optional(),
-  kty: z.string().optional(),
-  x: z.string().optional(),
-});
+export const Jwk$outboundSchema: z.ZodType<Jwk$Outbound, Jwk> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      crv: z.string().optional(),
+      kid: z.string().optional(),
+      kty: z.string().optional(),
+      x: z.string().optional(),
+    })
+  );
 
 export function jwkToJSON(jwk: Jwk): string {
   return JSON.stringify(Jwk$outboundSchema.parse(jwk));
@@ -55,10 +59,12 @@ export type JWKRegistrationRequest$Outbound = {
 export const JWKRegistrationRequest$outboundSchema: z.ZodType<
   JWKRegistrationRequest$Outbound,
   JWKRegistrationRequest
-> = z.object({
-  jwk: z.lazy(() => Jwk$outboundSchema).optional(),
-  strong: z.boolean().default(false),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    jwk: z.lazy(() => Jwk$outboundSchema).optional(),
+    strong: z.boolean().default(false),
+  })
+);
 
 export function jwkRegistrationRequestToJSON(
   jwkRegistrationRequest: JWKRegistrationRequest,

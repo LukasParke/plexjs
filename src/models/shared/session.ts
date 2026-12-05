@@ -5,6 +5,7 @@
 import * as z from "zod/v4";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -64,22 +65,24 @@ export type Session = {
 export const SessionLocation$inboundSchema: z.ZodType<
   SessionLocationOpen,
   unknown
-> = openEnums.inboundSchema(SessionLocation);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SessionLocation));
 
 /** @internal */
 export const Session$inboundSchema: z.ZodType<Session, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.optional(types.string()),
-      bandwidth: types.optional(types.number()),
-      id: types.optional(types.string()),
-      location: types.optional(SessionLocation$inboundSchema),
-      sessionKey: types.optional(types.string()),
-      userID: types.optional(types.number()),
-      uuid: types.optional(types.string()),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        bandwidth: types.optional(types.number()),
+        id: types.optional(types.string()),
+        location: types.optional(SessionLocation$inboundSchema),
+        sessionKey: types.optional(types.string()),
+        userID: types.optional(types.number()),
+        uuid: types.optional(types.string()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    )
   );
 
 export function sessionFromJSON(

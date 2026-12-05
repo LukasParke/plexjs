@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -41,23 +41,25 @@ export type TranscodeJob = {
 /** @internal */
 export const TranscodeJobType$inboundSchema: z.ZodEnum<
   typeof TranscodeJobType
-> = z.enum(TranscodeJobType);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(TranscodeJobType));
 
 /** @internal */
-export const TranscodeJob$inboundSchema: z.ZodType<TranscodeJob, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    type: types.optional(TranscodeJobType$inboundSchema),
-    generatorID: types.optional(types.number()),
-    key: types.optional(types.string()),
-    progress: types.optional(types.number()),
-    ratingKey: types.optional(types.string()),
-    remaining: types.optional(types.number()),
-    size: types.optional(types.number()),
-    speed: types.optional(types.number()),
-    targetTagID: types.optional(types.number()),
-    thumb: types.optional(types.string()),
-  });
+export const TranscodeJob$inboundSchema: z.ZodType<TranscodeJob, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(TranscodeJobType$inboundSchema),
+      generatorID: types.optional(types.number()),
+      key: types.optional(types.string()),
+      progress: types.optional(types.number()),
+      ratingKey: types.optional(types.string()),
+      remaining: types.optional(types.number()),
+      size: types.optional(types.number()),
+      speed: types.optional(types.number()),
+      targetTagID: types.optional(types.number()),
+      thumb: types.optional(types.string()),
+    })
+  );
 
 export function transcodeJobFromJSON(
   jsonString: string,

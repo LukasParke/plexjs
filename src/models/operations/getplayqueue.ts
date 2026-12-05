@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type GetPlayQueueGlobals = {
@@ -149,38 +150,42 @@ export type GetPlayQueueRequest$Outbound = {
 export const GetPlayQueueRequest$outboundSchema: z.ZodType<
   GetPlayQueueRequest$Outbound,
   GetPlayQueueRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  playQueueId: z.int(),
-  own: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  center: z.string().optional(),
-  window: z.int().optional(),
-  includeBefore: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeAfter: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    playQueueId: z.int(),
+    own: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    center: z.string().optional(),
+    window: z.int().optional(),
+    includeBefore: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeAfter: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getPlayQueueRequestToJSON(
   getPlayQueueRequest: GetPlayQueueRequest,

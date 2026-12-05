@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import * as shared from "../shared/index.js";
 
@@ -125,15 +126,17 @@ export type UploadPosterFile$Outbound = {
 export const UploadPosterFile$outboundSchema: z.ZodType<
   UploadPosterFile$Outbound,
   UploadPosterFile
-> = z.object({
-  fileName: z.string(),
-  content: z.union([
-    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-    z.custom<Blob>(x => x instanceof Blob),
-    z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
-    z.custom<Uint8Array>(x => x instanceof Uint8Array),
-  ]),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fileName: z.string(),
+    content: z.union([
+      z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+      z.custom<Blob>(x => x instanceof Blob),
+      z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
+      z.custom<Uint8Array>(x => x instanceof Uint8Array),
+    ]),
+  })
+);
 
 export function uploadPosterFileToJSON(
   uploadPosterFile: UploadPosterFile,
@@ -152,10 +155,12 @@ export type UploadPosterRequestBody$Outbound = {
 export const UploadPosterRequestBody$outboundSchema: z.ZodType<
   UploadPosterRequestBody$Outbound,
   UploadPosterRequestBody
-> = z.object({
-  file: z.lazy(() => UploadPosterFile$outboundSchema).or(blobLikeSchema)
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    file: z.lazy(() => UploadPosterFile$outboundSchema).or(blobLikeSchema)
+      .optional(),
+  })
+);
 
 export function uploadPosterRequestBodyToJSON(
   uploadPosterRequestBody: UploadPosterRequestBody,
@@ -186,35 +191,40 @@ export type UploadPosterRequest$Outbound = {
 export const UploadPosterRequest$outboundSchema: z.ZodType<
   UploadPosterRequest$Outbound,
   UploadPosterRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  id: z.int(),
-  requestBody: z.lazy(() => UploadPosterRequestBody$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    id: z.int(),
+    requestBody: z.lazy(() => UploadPosterRequestBody$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function uploadPosterRequestToJSON(
   uploadPosterRequest: UploadPosterRequest,

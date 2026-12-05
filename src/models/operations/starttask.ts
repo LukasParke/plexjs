@@ -5,7 +5,7 @@
 import * as z from "zod/v4";
 import * as b64$ from "../../lib/base64.js";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { smartUnion } from "../../types/smartUnion.js";
@@ -143,7 +143,7 @@ export type StartTaskResponse = Uint8Array | string | string;
 /** @internal */
 export const StartTaskButlerTask$outboundSchema: z.ZodEnum<
   typeof StartTaskButlerTask
-> = z.enum(StartTaskButlerTask);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(StartTaskButlerTask));
 
 /** @internal */
 export type StartTaskRequest$Outbound = {
@@ -165,33 +165,37 @@ export type StartTaskRequest$Outbound = {
 export const StartTaskRequest$outboundSchema: z.ZodType<
   StartTaskRequest$Outbound,
   StartTaskRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  butlerTask: StartTaskButlerTask$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    butlerTask: StartTaskButlerTask$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function startTaskRequestToJSON(
   startTaskRequest: StartTaskRequest,
@@ -205,7 +209,9 @@ export function startTaskRequestToJSON(
 export const StartTaskResponse$inboundSchema: z.ZodType<
   StartTaskResponse,
   unknown
-> = smartUnion([b64$.zodInbound, types.string()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([b64$.zodInbound, types.string()])
+);
 
 export function startTaskResponseFromJSON(
   jsonString: string,

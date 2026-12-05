@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -70,38 +70,42 @@ export type MediaSubscription = {
 
 /** @internal */
 export const AiringsType$inboundSchema: z.ZodType<AiringsTypeOpen, unknown> =
-  openEnums.inboundSchema(AiringsType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AiringsType));
 
 /** @internal */
 export const MediaSubscription$inboundSchema: z.ZodType<
   MediaSubscription,
   unknown
-> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.number()),
-  airingsType: types.optional(AiringsType$inboundSchema),
-  createdAt: types.optional(types.number()),
-  Directory: types.optional(z.record(z.string(), z.any())),
-  durationTotal: types.optional(types.number()),
-  key: types.optional(types.string()),
-  librarySectionTitle: types.optional(types.string()),
-  locationPath: types.optional(types.string()),
-  MediaGrabOperation: types.optional(z.array(MediaGrabOperation$inboundSchema)),
-  Playlist: types.optional(z.record(z.string(), z.any())),
-  Setting: types.optional(z.array(Setting$inboundSchema)),
-  storageTotal: types.optional(types.number()),
-  targetLibrarySectionID: types.optional(types.number()),
-  targetSectionLocationID: types.optional(types.number()),
-  Video: types.optional(z.record(z.string(), z.any())),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-    "MediaGrabOperation": "mediaGrabOperation",
-    "Playlist": "playlist",
-    "Setting": "setting",
-    "Video": "video",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: types.optional(types.string()),
+    type: types.optional(types.number()),
+    airingsType: types.optional(AiringsType$inboundSchema),
+    createdAt: types.optional(types.number()),
+    Directory: types.optional(z.record(z.string(), z.any())),
+    durationTotal: types.optional(types.number()),
+    key: types.optional(types.string()),
+    librarySectionTitle: types.optional(types.string()),
+    locationPath: types.optional(types.string()),
+    MediaGrabOperation: types.optional(
+      z.array(MediaGrabOperation$inboundSchema),
+    ),
+    Playlist: types.optional(z.record(z.string(), z.any())),
+    Setting: types.optional(z.array(Setting$inboundSchema)),
+    storageTotal: types.optional(types.number()),
+    targetLibrarySectionID: types.optional(types.number()),
+    targetSectionLocationID: types.optional(types.number()),
+    Video: types.optional(z.record(z.string(), z.any())),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+      "MediaGrabOperation": "mediaGrabOperation",
+      "Playlist": "playlist",
+      "Setting": "setting",
+      "Video": "video",
+    });
+  })
+);
 
 export function mediaSubscriptionFromJSON(
   jsonString: string,

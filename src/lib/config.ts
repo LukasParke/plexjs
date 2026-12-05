@@ -156,7 +156,7 @@ export function serverURLFromOptions(options: SDKOptions): URL | null {
 export const SDK_METADATA = {
   language: "typescript",
   openapiDocVersion: "1.1.1",
-  sdkVersion: "0.46.5",
-  genVersion: "2.948.4",
-  userAgent: "speakeasy-sdk/typescript 0.46.5 2.948.4 1.1.1 @parke.dev/plexjs",
+  sdkVersion: "0.46.6",
+  genVersion: "2.969.7",
+  userAgent: "speakeasy-sdk/typescript 0.46.6 2.969.7 1.1.1 @parke.dev/plexjs",
 } as const;

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -79,24 +79,26 @@ export type PlaybackHistoryMetadata = {
 export const PlaybackHistoryMetadata$inboundSchema: z.ZodType<
   PlaybackHistoryMetadata,
   unknown
-> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  accountID: types.optional(types.number()),
-  deviceID: types.optional(types.number()),
-  grandparentRatingKey: types.optional(types.string()),
-  grandparentTitle: types.optional(types.string()),
-  historyKey: types.optional(types.string()),
-  index: types.optional(types.number()),
-  key: types.optional(types.string()),
-  librarySectionID: types.optional(types.string()),
-  originallyAvailableAt: types.optional(types.string()),
-  parentIndex: types.optional(types.number()),
-  parentTitle: types.optional(types.string()),
-  ratingKey: types.optional(types.string()),
-  thumb: types.optional(types.string()),
-  viewedAt: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: types.optional(types.string()),
+    type: types.optional(types.string()),
+    accountID: types.optional(types.number()),
+    deviceID: types.optional(types.number()),
+    grandparentRatingKey: types.optional(types.string()),
+    grandparentTitle: types.optional(types.string()),
+    historyKey: types.optional(types.string()),
+    index: types.optional(types.number()),
+    key: types.optional(types.string()),
+    librarySectionID: types.optional(types.string()),
+    originallyAvailableAt: types.optional(types.string()),
+    parentIndex: types.optional(types.number()),
+    parentTitle: types.optional(types.string()),
+    ratingKey: types.optional(types.string()),
+    thumb: types.optional(types.string()),
+    viewedAt: types.optional(types.number()),
+  })
+);
 
 export function playbackHistoryMetadataFromJSON(
   jsonString: string,

@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -52,6 +53,21 @@ export type MetadataSkipParentEnumOpen = OpenEnum<
  * When present on an episode or track item, indicates parent should be skipped in favor of grandparent (show).
  */
 export type MetadataSkipParentUnion = boolean | MetadataSkipParentEnumOpen;
+
+export enum MetadataUseOriginalTitleEnum {
+  Zero = "0",
+  One = "1",
+}
+export type MetadataUseOriginalTitleEnumOpen = OpenEnum<
+  typeof MetadataUseOriginalTitleEnum
+>;
+
+/**
+ * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
+ */
+export type MetadataUseOriginalTitleUnion =
+  | boolean
+  | MetadataUseOriginalTitleEnumOpen;
 
 /**
  * Items in a library are referred to as "metadata items." These metadata items are distinct from "media items" which represent actual instances of media that can be consumed. Consider a TV library that has a single video file in it for a particular episode of a show. The library has a single media item, but it has three metadata items: one for the show, one for the season, and one for the episode. Consider a movie library that has two video files in it: the same movie, but two different resolutions. The library has a single metadata item for the movie, but that metadata item has two media items, one for each resolution. Additionally a "media item" will have one or more "media parts" where the the parts are intended to be watched together, such as a CD1 and CD2 parts of the same movie.
@@ -350,9 +366,9 @@ export type Metadata = {
    */
   updatedAt?: number | undefined;
   /**
-   * Whether to display the original title.
+   * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
    */
-  useOriginalTitle?: boolean | undefined;
+  useOriginalTitle?: boolean | MetadataUseOriginalTitleEnumOpen | undefined;
   /**
    * When the user has rated an item, this contains the user rating
    */
@@ -378,10 +394,12 @@ export type Metadata = {
 };
 
 /** @internal */
-export const MetadataGuid$inboundSchema: z.ZodType<MetadataGuid, unknown> = z
-  .object({
-    id: types.string(),
-  });
+export const MetadataGuid$inboundSchema: z.ZodType<MetadataGuid, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.string(),
+    })
+  );
 
 export function metadataGuidFromJSON(
   jsonString: string,
@@ -397,13 +415,17 @@ export function metadataGuidFromJSON(
 export const MetadataSkipChildrenEnum$inboundSchema: z.ZodType<
   MetadataSkipChildrenEnumOpen,
   unknown
-> = openEnums.inboundSchema(MetadataSkipChildrenEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MetadataSkipChildrenEnum)
+);
 
 /** @internal */
 export const MetadataSkipChildrenUnion$inboundSchema: z.ZodType<
   MetadataSkipChildrenUnion,
   unknown
-> = smartUnion([types.boolean(), MetadataSkipChildrenEnum$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), MetadataSkipChildrenEnum$inboundSchema])
+);
 
 export function metadataSkipChildrenUnionFromJSON(
   jsonString: string,
@@ -419,13 +441,17 @@ export function metadataSkipChildrenUnionFromJSON(
 export const MetadataSkipParentEnum$inboundSchema: z.ZodType<
   MetadataSkipParentEnumOpen,
   unknown
-> = openEnums.inboundSchema(MetadataSkipParentEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MetadataSkipParentEnum)
+);
 
 /** @internal */
 export const MetadataSkipParentUnion$inboundSchema: z.ZodType<
   MetadataSkipParentUnion,
   unknown
-> = smartUnion([types.boolean(), MetadataSkipParentEnum$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), MetadataSkipParentEnum$inboundSchema])
+);
 
 export function metadataSkipParentUnionFromJSON(
   jsonString: string,
@@ -438,117 +464,150 @@ export function metadataSkipParentUnionFromJSON(
 }
 
 /** @internal */
+export const MetadataUseOriginalTitleEnum$inboundSchema: z.ZodType<
+  MetadataUseOriginalTitleEnumOpen,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MetadataUseOriginalTitleEnum)
+);
+
+/** @internal */
+export const MetadataUseOriginalTitleUnion$inboundSchema: z.ZodType<
+  MetadataUseOriginalTitleUnion,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), MetadataUseOriginalTitleEnum$inboundSchema])
+);
+
+export function metadataUseOriginalTitleUnionFromJSON(
+  jsonString: string,
+): SafeParseResult<MetadataUseOriginalTitleUnion, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MetadataUseOriginalTitleUnion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MetadataUseOriginalTitleUnion' from JSON`,
+  );
+}
+
+/** @internal */
 export const Metadata$inboundSchema: z.ZodType<Metadata, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.string(),
-      type: types.optional(types.string()),
-      absoluteIndex: types.optional(types.number()),
-      addedAt: types.optional(types.number()),
-      art: types.optional(types.string()),
-      artBlurHash: types.optional(types.string()),
-      audienceRating: types.optional(types.number()),
-      audienceRatingImage: types.optional(types.string()),
-      Autotag: types.optional(z.array(Tag$inboundSchema)),
-      banner: types.optional(types.string()),
-      chapterSource: types.optional(types.string()),
-      childCount: types.optional(types.number()),
-      composite: types.optional(types.string()),
-      contentRating: types.optional(types.string()),
-      Country: types.optional(z.array(Tag$inboundSchema)),
-      Director: types.optional(z.array(Tag$inboundSchema)),
-      distance: types.optional(types.number()),
-      duration: types.optional(types.number()),
-      editionTitle: types.optional(types.string()),
-      enableCreditsMarkerGeneration: types.optional(types.boolean()),
-      Filter: types.optional(z.array(Filter$inboundSchema)),
-      Genre: types.optional(z.array(Tag$inboundSchema)),
-      grandparentArt: types.optional(types.string()),
-      grandparentGuid: types.optional(types.string()),
-      grandparentHero: types.optional(types.string()),
-      grandparentKey: types.optional(types.string()),
-      grandparentRatingKey: types.optional(types.string()),
-      grandparentTheme: types.optional(types.string()),
-      grandparentThumb: types.optional(types.string()),
-      grandparentTitle: types.optional(types.string()),
-      guid: types.optional(types.string()),
-      Guid: types.optional(z.array(z.lazy(() => MetadataGuid$inboundSchema))),
-      hero: types.optional(types.string()),
-      Image: types.optional(z.array(Image$inboundSchema)),
-      index: types.optional(types.number()),
-      key: types.string(),
-      languageOverride: types.optional(types.string()),
-      lastRatedAt: types.optional(types.number()),
-      lastViewedAt: types.optional(types.number()),
-      leafCount: types.optional(types.number()),
-      librarySectionID: types.optional(types.number()),
-      Media: types.optional(z.array(Media$inboundSchema)),
-      musicAnalysisVersion: types.optional(types.number()),
-      originallyAvailableAt: types.optional(types.string()),
-      originalTitle: types.optional(types.string()),
-      parentGuid: types.optional(types.string()),
-      parentHero: types.optional(types.string()),
-      parentIndex: types.optional(types.number()),
-      parentKey: types.optional(types.string()),
-      parentRatingKey: types.optional(types.string()),
-      parentThumb: types.optional(types.string()),
-      parentTitle: types.optional(types.string()),
-      playlistItemID: types.optional(types.number()),
-      primaryExtraKey: types.optional(types.string()),
-      prompt: types.optional(types.string()),
-      rating: types.optional(types.number()),
-      Rating: types.optional(z.array(Tag$inboundSchema)),
-      ratingCount: types.optional(types.number()),
-      ratingImage: types.optional(types.string()),
-      ratingKey: types.optional(types.string()),
-      Role: types.optional(z.array(Tag$inboundSchema)),
-      search: types.optional(types.boolean()),
-      secondary: types.optional(types.boolean()),
-      skipChildren: types.optional(
-        smartUnion([types.boolean(), MetadataSkipChildrenEnum$inboundSchema]),
-      ),
-      skipCount: types.optional(types.number()),
-      skipParent: types.optional(
-        smartUnion([types.boolean(), MetadataSkipParentEnum$inboundSchema]),
-      ),
-      slug: types.optional(types.string()),
-      Sort: types.optional(z.array(Sort$inboundSchema)),
-      sourceURI: types.optional(types.string()),
-      studio: types.optional(types.string()),
-      subtype: types.optional(types.string()),
-      summary: types.optional(types.string()),
-      tagline: types.optional(types.string()),
-      theme: types.optional(types.string()),
-      thumb: types.optional(types.string()),
-      thumbBlurHash: types.optional(types.string()),
-      titleSort: types.optional(types.string()),
-      updatedAt: types.optional(types.number()),
-      useOriginalTitle: types.optional(types.boolean()),
-      userRating: types.optional(types.number()),
-      viewCount: types.optional(types.number()),
-      viewedLeafCount: types.optional(types.number()),
-      viewOffset: types.optional(types.number()),
-      Writer: types.optional(z.array(Tag$inboundSchema)),
-      year: types.optional(types.number()),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "Autotag": "autotag",
-      "Country": "country",
-      "Director": "director",
-      "Filter": "filter",
-      "Genre": "genre",
-      "Guid": "guids",
-      "Image": "image",
-      "Media": "media",
-      "Rating": "ratingArray",
-      "Role": "role",
-      "Sort": "sort",
-      "Writer": "writer",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.string(),
+        type: types.optional(types.string()),
+        absoluteIndex: types.optional(types.number()),
+        addedAt: types.optional(types.number()),
+        art: types.optional(types.string()),
+        artBlurHash: types.optional(types.string()),
+        audienceRating: types.optional(types.number()),
+        audienceRatingImage: types.optional(types.string()),
+        Autotag: types.optional(z.array(Tag$inboundSchema)),
+        banner: types.optional(types.string()),
+        chapterSource: types.optional(types.string()),
+        childCount: types.optional(types.number()),
+        composite: types.optional(types.string()),
+        contentRating: types.optional(types.string()),
+        Country: types.optional(z.array(Tag$inboundSchema)),
+        Director: types.optional(z.array(Tag$inboundSchema)),
+        distance: types.optional(types.number()),
+        duration: types.optional(types.number()),
+        editionTitle: types.optional(types.string()),
+        enableCreditsMarkerGeneration: types.optional(types.boolean()),
+        Filter: types.optional(z.array(Filter$inboundSchema)),
+        Genre: types.optional(z.array(Tag$inboundSchema)),
+        grandparentArt: types.optional(types.string()),
+        grandparentGuid: types.optional(types.string()),
+        grandparentHero: types.optional(types.string()),
+        grandparentKey: types.optional(types.string()),
+        grandparentRatingKey: types.optional(types.string()),
+        grandparentTheme: types.optional(types.string()),
+        grandparentThumb: types.optional(types.string()),
+        grandparentTitle: types.optional(types.string()),
+        guid: types.optional(types.string()),
+        Guid: types.optional(z.array(z.lazy(() => MetadataGuid$inboundSchema))),
+        hero: types.optional(types.string()),
+        Image: types.optional(z.array(Image$inboundSchema)),
+        index: types.optional(types.number()),
+        key: types.string(),
+        languageOverride: types.optional(types.string()),
+        lastRatedAt: types.optional(types.number()),
+        lastViewedAt: types.optional(types.number()),
+        leafCount: types.optional(types.number()),
+        librarySectionID: types.optional(types.number()),
+        Media: types.optional(z.array(Media$inboundSchema)),
+        musicAnalysisVersion: types.optional(types.number()),
+        originallyAvailableAt: types.optional(types.string()),
+        originalTitle: types.optional(types.string()),
+        parentGuid: types.optional(types.string()),
+        parentHero: types.optional(types.string()),
+        parentIndex: types.optional(types.number()),
+        parentKey: types.optional(types.string()),
+        parentRatingKey: types.optional(types.string()),
+        parentThumb: types.optional(types.string()),
+        parentTitle: types.optional(types.string()),
+        playlistItemID: types.optional(types.number()),
+        primaryExtraKey: types.optional(types.string()),
+        prompt: types.optional(types.string()),
+        rating: types.optional(types.number()),
+        Rating: types.optional(z.array(Tag$inboundSchema)),
+        ratingCount: types.optional(types.number()),
+        ratingImage: types.optional(types.string()),
+        ratingKey: types.optional(types.string()),
+        Role: types.optional(z.array(Tag$inboundSchema)),
+        search: types.optional(types.boolean()),
+        secondary: types.optional(types.boolean()),
+        skipChildren: types.optional(
+          smartUnion([types.boolean(), MetadataSkipChildrenEnum$inboundSchema]),
+        ),
+        skipCount: types.optional(types.number()),
+        skipParent: types.optional(
+          smartUnion([types.boolean(), MetadataSkipParentEnum$inboundSchema]),
+        ),
+        slug: types.optional(types.string()),
+        Sort: types.optional(z.array(Sort$inboundSchema)),
+        sourceURI: types.optional(types.string()),
+        studio: types.optional(types.string()),
+        subtype: types.optional(types.string()),
+        summary: types.optional(types.string()),
+        tagline: types.optional(types.string()),
+        theme: types.optional(types.string()),
+        thumb: types.optional(types.string()),
+        thumbBlurHash: types.optional(types.string()),
+        titleSort: types.optional(types.string()),
+        updatedAt: types.optional(types.number()),
+        useOriginalTitle: types.optional(
+          smartUnion([
+            types.boolean(),
+            MetadataUseOriginalTitleEnum$inboundSchema,
+          ]),
+        ),
+        userRating: types.optional(types.number()),
+        viewCount: types.optional(types.number()),
+        viewedLeafCount: types.optional(types.number()),
+        viewOffset: types.optional(types.number()),
+        Writer: types.optional(z.array(Tag$inboundSchema)),
+        year: types.optional(types.number()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Autotag": "autotag",
+        "Country": "country",
+        "Director": "director",
+        "Filter": "filter",
+        "Genre": "genre",
+        "Guid": "guids",
+        "Image": "image",
+        "Media": "media",
+        "Rating": "ratingArray",
+        "Role": "role",
+        "Sort": "sort",
+        "Writer": "writer",
+      });
+    })
+  );
 
 export function metadataFromJSON(
   jsonString: string,

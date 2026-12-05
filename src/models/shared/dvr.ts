@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,17 +19,20 @@ export type Dvr = {
 };
 
 /** @internal */
-export const Dvr$inboundSchema: z.ZodType<Dvr, unknown> = z.object({
-  Device: types.optional(z.array(Device$inboundSchema)),
-  key: types.optional(types.string()),
-  language: types.optional(types.string()),
-  lineup: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Device": "device",
-  });
-});
+export const Dvr$inboundSchema: z.ZodType<Dvr, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Device: types.optional(z.array(Device$inboundSchema)),
+      key: types.optional(types.string()),
+      language: types.optional(types.string()),
+      lineup: types.optional(types.string()),
+      uuid: types.optional(types.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "Device": "device",
+      });
+    })
+  );
 
 export function dvrFromJSON(
   jsonString: string,

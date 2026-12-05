@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -161,34 +161,38 @@ export type GetSourceConnectionInformationRequest$Outbound = {
 export const GetSourceConnectionInformationRequest$outboundSchema: z.ZodType<
   GetSourceConnectionInformationRequest$Outbound,
   GetSourceConnectionInformationRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  source: z.string(),
-  refresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    source: z.string(),
+    refresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getSourceConnectionInformationRequestToJSON(
   getSourceConnectionInformationRequest: GetSourceConnectionInformationRequest,
@@ -202,17 +206,20 @@ export function getSourceConnectionInformationRequestToJSON(
 
 /** @internal */
 export const GetSourceConnectionInformationMediaContainer$inboundSchema:
-  z.ZodType<GetSourceConnectionInformationMediaContainer, unknown> = z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    Device: types.optional(shared.ConnectionInfo$inboundSchema),
-  }).transform((v) => {
-    return remap$(v, {
-      "Device": "device",
-    });
-  });
+  z.ZodType<GetSourceConnectionInformationMediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        Device: types.optional(shared.ConnectionInfo$inboundSchema),
+      }).transform((v) => {
+        return remap$(v, {
+          "Device": "device",
+        });
+      })
+    );
 
 export function getSourceConnectionInformationMediaContainerFromJSON(
   jsonString: string,
@@ -234,15 +241,17 @@ export function getSourceConnectionInformationMediaContainerFromJSON(
 export const GetSourceConnectionInformationResponse$inboundSchema: z.ZodType<
   GetSourceConnectionInformationResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetSourceConnectionInformationMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetSourceConnectionInformationMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getSourceConnectionInformationResponseFromJSON(
   jsonString: string,

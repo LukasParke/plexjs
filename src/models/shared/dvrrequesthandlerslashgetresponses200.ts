@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -56,13 +56,15 @@ export const DvrRequestHandlerSlashGetResponses200MediaContainerMediaContainer$i
   z.ZodType<
     DvrRequestHandlerSlashGetResponses200MediaContainerMediaContainer,
     unknown
-  > = z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    status: types.optional(types.number()),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      identifier: types.optional(types.string()),
+      offset: types.optional(types.number()),
+      size: types.optional(types.number()),
+      totalSize: types.optional(types.number()),
+      status: types.optional(types.number()),
+    })
+  );
 
 export function dvrRequestHandlerSlashGetResponses200MediaContainerMediaContainerFromJSON(
   jsonString: string,
@@ -81,20 +83,20 @@ export function dvrRequestHandlerSlashGetResponses200MediaContainerMediaContaine
 
 /** @internal */
 export const DvrRequestHandlerSlashGetResponses200MediaContainer$inboundSchema:
-  z.ZodType<DvrRequestHandlerSlashGetResponses200MediaContainer, unknown> = z
-    .object({
-      MediaContainer: types.optional(
-        z.lazy(() =>
+  z.ZodType<DvrRequestHandlerSlashGetResponses200MediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        MediaContainer: types.optional(z.lazy(() =>
           DvrRequestHandlerSlashGetResponses200MediaContainerMediaContainer$inboundSchema
-        ),
-      ),
-      DVR: types.optional(z.array(Dvr$inboundSchema)),
-    }).transform((v) => {
-      return remap$(v, {
-        "MediaContainer": "mediaContainer",
-        "DVR": "dvr",
-      });
-    });
+        )),
+        DVR: types.optional(z.array(Dvr$inboundSchema)),
+      }).transform((v) => {
+        return remap$(v, {
+          "MediaContainer": "mediaContainer",
+          "DVR": "dvr",
+        });
+      })
+    );
 
 export function dvrRequestHandlerSlashGetResponses200MediaContainerFromJSON(
   jsonString: string,
@@ -116,17 +118,17 @@ export function dvrRequestHandlerSlashGetResponses200MediaContainerFromJSON(
 export const DvrRequestHandlerSlashGetResponses200$inboundSchema: z.ZodType<
   DvrRequestHandlerSlashGetResponses200,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(z.lazy(() =>
       DvrRequestHandlerSlashGetResponses200MediaContainer$inboundSchema
-    ),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+    )),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function dvrRequestHandlerSlashGetResponses200FromJSON(
   jsonString: string,

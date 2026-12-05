@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,12 +19,14 @@ export type CloudServerResponse = {
 export const CloudServerResponse$inboundSchema: z.ZodType<
   CloudServerResponse,
   unknown
-> = z.object({
-  address: types.optional(types.string()),
-  name: types.optional(types.string()),
-  port: types.optional(types.number()),
-  scheme: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    address: types.optional(types.string()),
+    name: types.optional(types.string()),
+    port: types.optional(types.number()),
+    scheme: types.optional(types.string()),
+  })
+);
 
 export function cloudServerResponseFromJSON(
   jsonString: string,

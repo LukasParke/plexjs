@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -30,12 +30,14 @@ export type MediaContainer = {
 
 /** @internal */
 export const MediaContainer$inboundSchema: z.ZodType<MediaContainer, unknown> =
-  z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      identifier: types.optional(types.string()),
+      offset: types.optional(types.number()),
+      size: types.optional(types.number()),
+      totalSize: types.optional(types.number()),
+    })
+  );
 
 export function mediaContainerFromJSON(
   jsonString: string,

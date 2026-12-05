@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -178,34 +178,38 @@ export type GetLibraryDetailsRequest$Outbound = {
 export const GetLibraryDetailsRequest$outboundSchema: z.ZodType<
   GetLibraryDetailsRequest$Outbound,
   GetLibraryDetailsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  sectionId: z.string(),
-  includeDetails: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    sectionId: z.string(),
+    includeDetails: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getLibraryDetailsRequestToJSON(
   getLibraryDetailsRequest: GetLibraryDetailsRequest,
@@ -219,11 +223,15 @@ export function getLibraryDetailsRequestToJSON(
 export const GetLibraryDetailsAllowSyncEnum$inboundSchema: z.ZodType<
   GetLibraryDetailsAllowSyncEnumOpen,
   unknown
-> = openEnums.inboundSchema(GetLibraryDetailsAllowSyncEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(GetLibraryDetailsAllowSyncEnum)
+);
 
 /** @internal */
 export const AllowSync$inboundSchema: z.ZodType<AllowSync, unknown> =
-  smartUnion([types.boolean(), GetLibraryDetailsAllowSyncEnum$inboundSchema]);
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.boolean(), GetLibraryDetailsAllowSyncEnum$inboundSchema])
+  );
 
 export function allowSyncFromJSON(
   jsonString: string,
@@ -239,28 +247,33 @@ export function allowSyncFromJSON(
 export const GetLibraryDetailsMediaContainer$inboundSchema: z.ZodType<
   GetLibraryDetailsMediaContainer,
   unknown
-> = z.object({
-  allowSync: types.optional(
-    smartUnion([types.boolean(), GetLibraryDetailsAllowSyncEnum$inboundSchema]),
-  ),
-  art: types.optional(types.string()),
-  content: types.optional(types.string()),
-  Directory: types.optional(z.array(shared.Metadata$inboundSchema)),
-  identifier: types.optional(types.string()),
-  librarySectionID: types.optional(types.number()),
-  mediaTagPrefix: types.optional(types.string()),
-  mediaTagVersion: types.optional(types.number()),
-  size: types.optional(types.number()),
-  sortAsc: types.optional(types.boolean()),
-  thumb: types.optional(types.string()),
-  title1: types.optional(types.string()),
-  viewGroup: types.optional(types.string()),
-  viewMode: types.optional(types.number()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allowSync: types.optional(
+      smartUnion([
+        types.boolean(),
+        GetLibraryDetailsAllowSyncEnum$inboundSchema,
+      ]),
+    ),
+    art: types.optional(types.string()),
+    content: types.optional(types.string()),
+    Directory: types.optional(z.array(shared.Metadata$inboundSchema)),
+    identifier: types.optional(types.string()),
+    librarySectionID: types.optional(types.number()),
+    mediaTagPrefix: types.optional(types.string()),
+    mediaTagVersion: types.optional(types.number()),
+    size: types.optional(types.number()),
+    sortAsc: types.optional(types.boolean()),
+    thumb: types.optional(types.string()),
+    title1: types.optional(types.string()),
+    viewGroup: types.optional(types.string()),
+    viewMode: types.optional(types.number()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getLibraryDetailsMediaContainerFromJSON(
   jsonString: string,
@@ -276,15 +289,17 @@ export function getLibraryDetailsMediaContainerFromJSON(
 export const GetLibraryDetailsResponse$inboundSchema: z.ZodType<
   GetLibraryDetailsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetLibraryDetailsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetLibraryDetailsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getLibraryDetailsResponseFromJSON(
   jsonString: string,

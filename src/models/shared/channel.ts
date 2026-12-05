@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -36,20 +36,23 @@ export type Channel = {
 };
 
 /** @internal */
-export const Channel$inboundSchema: z.ZodType<Channel, unknown> = z.object({
-  title: types.optional(types.string()),
-  callSign: types.optional(types.string()),
-  channelVcn: types.optional(types.string()),
-  drm: types.optional(types.boolean()),
-  favorite: types.optional(types.boolean()),
-  hd: types.optional(types.boolean()),
-  identifier: types.optional(types.string()),
-  key: types.optional(types.string()),
-  language: types.optional(types.string()),
-  signalQuality: types.optional(types.number()),
-  signalStrength: types.optional(types.number()),
-  thumb: types.optional(types.string()),
-});
+export const Channel$inboundSchema: z.ZodType<Channel, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      callSign: types.optional(types.string()),
+      channelVcn: types.optional(types.string()),
+      drm: types.optional(types.boolean()),
+      favorite: types.optional(types.boolean()),
+      hd: types.optional(types.boolean()),
+      identifier: types.optional(types.string()),
+      key: types.optional(types.string()),
+      language: types.optional(types.string()),
+      signalQuality: types.optional(types.number()),
+      signalStrength: types.optional(types.number()),
+      thumb: types.optional(types.string()),
+    })
+  );
 
 export function channelFromJSON(
   jsonString: string,

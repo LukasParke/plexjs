@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v4";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -291,68 +294,76 @@ export type AddDownloadQueueItemsRequest$Outbound = {
 export const AddDownloadQueueItemsRequest$outboundSchema: z.ZodType<
   AddDownloadQueueItemsRequest$Outbound,
   AddDownloadQueueItemsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  advancedSubtitles: shared.AdvancedSubtitles$outboundSchema.optional(),
-  audioBoost: z.int().optional(),
-  audioChannelCount: z.int().optional(),
-  autoAdjustQuality: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  autoAdjustSubtitle: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  directPlay: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  directStream: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  directStreamAudio: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  disableResolutionRotation: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  hasMDE: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  location: shared.LocationParameter$outboundSchema.optional(),
-  mediaBufferSize: z.int().optional(),
-  mediaIndex: z.int().optional(),
-  musicBitrate: z.int().optional(),
-  offset: z.number().optional(),
-  partIndex: z.int().optional(),
-  path: z.string().optional(),
-  peakBitrate: z.int().optional(),
-  photoResolution: z.string().optional(),
-  protocol: shared.ProtocolParameter$outboundSchema.optional(),
-  secondsPerSegment: z.int().optional(),
-  subtitleSize: z.int().optional(),
-  subtitles: shared.Subtitles$outboundSchema.optional(),
-  videoBitrate: z.int().optional(),
-  videoQuality: z.int().optional(),
-  videoResolution: z.string().optional(),
-  queueId: z.int(),
-  keys: z.array(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    advancedSubtitles: shared.AdvancedSubtitles$outboundSchema.optional(),
+    audioBoost: z.int().optional(),
+    audioChannelCount: z.int().optional(),
+    autoAdjustQuality: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    autoAdjustSubtitle: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    directPlay: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    directStream: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    directStreamAudio: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    disableResolutionRotation: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    hasMDE: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    location: shared.LocationParameter$outboundSchema.optional(),
+    mediaBufferSize: z.int().optional(),
+    mediaIndex: z.int().optional(),
+    musicBitrate: z.int().optional(),
+    offset: z.number().optional(),
+    partIndex: z.int().optional(),
+    path: z.string().optional(),
+    peakBitrate: z.int().optional(),
+    photoResolution: z.string().refine(matchesPattern$("^\\d+[x:]\\d+$"), {
+      message: "Value must match pattern ^\\d+[x:]\\d+$",
+    }).optional(),
+    protocol: shared.ProtocolParameter$outboundSchema.optional(),
+    secondsPerSegment: z.int().optional(),
+    subtitleSize: z.int().optional(),
+    subtitles: shared.Subtitles$outboundSchema.optional(),
+    videoBitrate: z.int().optional(),
+    videoQuality: z.int().optional(),
+    videoResolution: z.string().refine(matchesPattern$("^\\d+[x:]\\d+$"), {
+      message: "Value must match pattern ^\\d+[x:]\\d+$",
+    }).optional(),
+    queueId: z.int(),
+    keys: z.array(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function addDownloadQueueItemsRequestToJSON(
   addDownloadQueueItemsRequest: AddDownloadQueueItemsRequest,
@@ -368,17 +379,21 @@ export function addDownloadQueueItemsRequestToJSON(
 export const AddDownloadQueueItemsMediaContainer$inboundSchema: z.ZodType<
   AddDownloadQueueItemsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  AddedQueueItems: types.optional(z.array(shared.AddedQueueItem$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "AddedQueueItems": "addedQueueItems",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    AddedQueueItems: types.optional(
+      z.array(shared.AddedQueueItem$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "AddedQueueItems": "addedQueueItems",
+    });
+  })
+);
 
 export function addDownloadQueueItemsMediaContainerFromJSON(
   jsonString: string,
@@ -395,15 +410,17 @@ export function addDownloadQueueItemsMediaContainerFromJSON(
 export const AddDownloadQueueItemsResponse$inboundSchema: z.ZodType<
   AddDownloadQueueItemsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => AddDownloadQueueItemsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => AddDownloadQueueItemsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function addDownloadQueueItemsResponseFromJSON(
   jsonString: string,

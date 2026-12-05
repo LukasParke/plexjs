@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -232,61 +232,67 @@ export type GetMetadataItemRequest$Outbound = {
 export const GetMetadataItemRequest$outboundSchema: z.ZodType<
   GetMetadataItemRequest$Outbound,
   GetMetadataItemRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  ids: z.array(z.string()),
-  asyncCheckFiles: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  asyncRefreshLocalMediaAgent: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  asyncRefreshAnalysis: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  checkFiles: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  skipRefresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  checkFileAvailability: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  asyncAugmentMetadata: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  augmentCount: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeMarkers: z.boolean().optional(),
-  includeGuids: z.boolean().optional(),
-  includeChapters: z.boolean().optional(),
-  includeExternalMedia: z.boolean().optional(),
-  includeExtras: z.boolean().optional(),
-  includeRelated: z.boolean().optional(),
-  includeOnDeck: z.boolean().optional(),
-  includePopularLeaves: z.boolean().optional(),
-  includeReviews: z.boolean().optional(),
-  includeStations: z.boolean().optional(),
-  excludeElements: z.string().optional(),
-  excludeFields: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    ids: z.array(z.string()),
+    asyncCheckFiles: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    asyncRefreshLocalMediaAgent: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    asyncRefreshAnalysis: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    checkFiles: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    skipRefresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    checkFileAvailability: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    asyncAugmentMetadata: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    augmentCount: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeMarkers: z.boolean().optional(),
+    includeGuids: z.boolean().optional(),
+    includeChapters: z.boolean().optional(),
+    includeExternalMedia: z.boolean().optional(),
+    includeExtras: z.boolean().optional(),
+    includeRelated: z.boolean().optional(),
+    includeOnDeck: z.boolean().optional(),
+    includePopularLeaves: z.boolean().optional(),
+    includeReviews: z.boolean().optional(),
+    includeStations: z.boolean().optional(),
+    excludeElements: z.string().optional(),
+    excludeFields: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getMetadataItemRequestToJSON(
   getMetadataItemRequest: GetMetadataItemRequest,
@@ -300,15 +306,17 @@ export function getMetadataItemRequestToJSON(
 export const GetMetadataItemResponse$inboundSchema: z.ZodType<
   GetMetadataItemResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: shared.MediaContainerWithMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: shared.MediaContainerWithMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getMetadataItemResponseFromJSON(
   jsonString: string,

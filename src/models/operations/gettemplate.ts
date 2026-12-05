@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -229,35 +229,39 @@ export type GetTemplateRequest$Outbound = {
 export const GetTemplateRequest$outboundSchema: z.ZodType<
   GetTemplateRequest$Outbound,
   GetTemplateRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  guid: z.string().optional(),
-  mediaType: z.string().optional(),
-  targetLibrarySectionID: z.int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    guid: z.string().optional(),
+    mediaType: z.string().optional(),
+    targetLibrarySectionID: z.int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getTemplateRequestToJSON(
   getTemplateRequest: GetTemplateRequest,
@@ -271,36 +275,38 @@ export function getTemplateRequestToJSON(
 export const MediaSubscription$inboundSchema: z.ZodType<
   MediaSubscription,
   unknown
-> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.number()),
-  airingsType: types.optional(types.string()),
-  createdAt: types.optional(types.number()),
-  Directory: types.optional(z.record(z.string(), z.any())),
-  durationTotal: types.optional(types.number()),
-  key: types.optional(types.string()),
-  librarySectionTitle: types.optional(types.string()),
-  locationPath: types.optional(types.string()),
-  MediaGrabOperation: types.optional(
-    z.array(shared.MediaGrabOperation$inboundSchema),
-  ),
-  Playlist: types.optional(z.record(z.string(), z.any())),
-  Setting: types.optional(z.array(shared.Setting$inboundSchema)),
-  storageTotal: types.optional(types.number()),
-  targetLibrarySectionID: types.optional(types.number()),
-  targetSectionLocationID: types.optional(types.number()),
-  Video: types.optional(z.record(z.string(), z.any())),
-  parameters: types.optional(types.string()),
-  selected: types.optional(types.boolean()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-    "MediaGrabOperation": "mediaGrabOperation",
-    "Playlist": "playlist",
-    "Setting": "setting",
-    "Video": "video",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: types.optional(types.string()),
+    type: types.optional(types.number()),
+    airingsType: types.optional(types.string()),
+    createdAt: types.optional(types.number()),
+    Directory: types.optional(z.record(z.string(), z.any())),
+    durationTotal: types.optional(types.number()),
+    key: types.optional(types.string()),
+    librarySectionTitle: types.optional(types.string()),
+    locationPath: types.optional(types.string()),
+    MediaGrabOperation: types.optional(
+      z.array(shared.MediaGrabOperation$inboundSchema),
+    ),
+    Playlist: types.optional(z.record(z.string(), z.any())),
+    Setting: types.optional(z.array(shared.Setting$inboundSchema)),
+    storageTotal: types.optional(types.number()),
+    targetLibrarySectionID: types.optional(types.number()),
+    targetSectionLocationID: types.optional(types.number()),
+    Video: types.optional(z.record(z.string(), z.any())),
+    parameters: types.optional(types.string()),
+    selected: types.optional(types.boolean()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+      "MediaGrabOperation": "mediaGrabOperation",
+      "Playlist": "playlist",
+      "Setting": "setting",
+      "Video": "video",
+    });
+  })
+);
 
 export function mediaSubscriptionFromJSON(
   jsonString: string,
@@ -316,15 +322,17 @@ export function mediaSubscriptionFromJSON(
 export const SubscriptionTemplate$inboundSchema: z.ZodType<
   SubscriptionTemplate,
   unknown
-> = z.object({
-  MediaSubscription: types.optional(
-    z.array(z.lazy(() => MediaSubscription$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaSubscription": "mediaSubscription",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaSubscription: types.optional(
+      z.array(z.lazy(() => MediaSubscription$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaSubscription": "mediaSubscription",
+    });
+  })
+);
 
 export function subscriptionTemplateFromJSON(
   jsonString: string,
@@ -340,19 +348,21 @@ export function subscriptionTemplateFromJSON(
 export const GetTemplateMediaContainer$inboundSchema: z.ZodType<
   GetTemplateMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  SubscriptionTemplate: types.optional(
-    z.array(z.lazy(() => SubscriptionTemplate$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "SubscriptionTemplate": "subscriptionTemplate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    SubscriptionTemplate: types.optional(
+      z.array(z.lazy(() => SubscriptionTemplate$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "SubscriptionTemplate": "subscriptionTemplate",
+    });
+  })
+);
 
 export function getTemplateMediaContainerFromJSON(
   jsonString: string,
@@ -368,15 +378,17 @@ export function getTemplateMediaContainerFromJSON(
 export const GetTemplateResponseBody$inboundSchema: z.ZodType<
   GetTemplateResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetTemplateMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetTemplateMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getTemplateResponseBodyFromJSON(
   jsonString: string,
@@ -392,15 +404,17 @@ export function getTemplateResponseBodyFromJSON(
 export const GetTemplateResponse$inboundSchema: z.ZodType<
   GetTemplateResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => GetTemplateResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => GetTemplateResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getTemplateResponseFromJSON(
   jsonString: string,

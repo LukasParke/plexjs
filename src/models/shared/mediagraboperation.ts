@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -56,29 +56,33 @@ export type MediaGrabOperation = {
 export const MediaGrabOperationStatus$inboundSchema: z.ZodType<
   MediaGrabOperationStatusOpen,
   unknown
-> = openEnums.inboundSchema(MediaGrabOperationStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaGrabOperationStatus)
+);
 
 /** @internal */
 export const MediaGrabOperation$inboundSchema: z.ZodType<
   MediaGrabOperation,
   unknown
-> = z.object({
-  currentSize: types.optional(types.number()),
-  grabberIdentifier: types.optional(types.string()),
-  grabberProtocol: types.optional(types.string()),
-  id: types.optional(types.string()),
-  key: types.optional(types.string()),
-  mediaIndex: types.optional(types.number()),
-  mediaSubscriptionID: types.optional(types.number()),
-  Metadata: types.optional(Metadata$inboundSchema),
-  percent: types.optional(types.number()),
-  provider: types.optional(types.string()),
-  status: types.optional(MediaGrabOperationStatus$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    currentSize: types.optional(types.number()),
+    grabberIdentifier: types.optional(types.string()),
+    grabberProtocol: types.optional(types.string()),
+    id: types.optional(types.string()),
+    key: types.optional(types.string()),
+    mediaIndex: types.optional(types.number()),
+    mediaSubscriptionID: types.optional(types.number()),
+    Metadata: types.optional(Metadata$inboundSchema),
+    percent: types.optional(types.number()),
+    provider: types.optional(types.string()),
+    status: types.optional(MediaGrabOperationStatus$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function mediaGrabOperationFromJSON(
   jsonString: string,

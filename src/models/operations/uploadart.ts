@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import * as shared from "../shared/index.js";
 
@@ -125,15 +126,17 @@ export type UploadArtFile$Outbound = {
 export const UploadArtFile$outboundSchema: z.ZodType<
   UploadArtFile$Outbound,
   UploadArtFile
-> = z.object({
-  fileName: z.string(),
-  content: z.union([
-    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-    z.custom<Blob>(x => x instanceof Blob),
-    z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
-    z.custom<Uint8Array>(x => x instanceof Uint8Array),
-  ]),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fileName: z.string(),
+    content: z.union([
+      z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+      z.custom<Blob>(x => x instanceof Blob),
+      z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
+      z.custom<Uint8Array>(x => x instanceof Uint8Array),
+    ]),
+  })
+);
 
 export function uploadArtFileToJSON(uploadArtFile: UploadArtFile): string {
   return JSON.stringify(UploadArtFile$outboundSchema.parse(uploadArtFile));
@@ -148,10 +151,12 @@ export type UploadArtRequestBody$Outbound = {
 export const UploadArtRequestBody$outboundSchema: z.ZodType<
   UploadArtRequestBody$Outbound,
   UploadArtRequestBody
-> = z.object({
-  file: z.lazy(() => UploadArtFile$outboundSchema).or(blobLikeSchema)
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    file: z.lazy(() => UploadArtFile$outboundSchema).or(blobLikeSchema)
+      .optional(),
+  })
+);
 
 export function uploadArtRequestBodyToJSON(
   uploadArtRequestBody: UploadArtRequestBody,
@@ -182,35 +187,39 @@ export type UploadArtRequest$Outbound = {
 export const UploadArtRequest$outboundSchema: z.ZodType<
   UploadArtRequest$Outbound,
   UploadArtRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  id: z.int(),
-  requestBody: z.lazy(() => UploadArtRequestBody$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    id: z.int(),
+    requestBody: z.lazy(() => UploadArtRequestBody$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function uploadArtRequestToJSON(
   uploadArtRequest: UploadArtRequest,

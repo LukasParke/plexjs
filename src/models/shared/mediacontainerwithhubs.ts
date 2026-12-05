@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -39,17 +39,19 @@ export type MediaContainerWithHubs = {
 export const MediaContainerWithHubsMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithHubsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Hub: types.optional(z.array(Hub$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Hub": "hub",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Hub: types.optional(z.array(Hub$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Hub": "hub",
+    });
+  })
+);
 
 export function mediaContainerWithHubsMediaContainerFromJSON(
   jsonString: string,
@@ -66,15 +68,17 @@ export function mediaContainerWithHubsMediaContainerFromJSON(
 export const MediaContainerWithHubs$inboundSchema: z.ZodType<
   MediaContainerWithHubs,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithHubsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithHubsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithHubsFromJSON(
   jsonString: string,

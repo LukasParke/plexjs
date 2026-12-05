@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -16,12 +16,15 @@ export type EPGRegion = {
 };
 
 /** @internal */
-export const EPGRegion$inboundSchema: z.ZodType<EPGRegion, unknown> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  key: types.optional(types.string()),
-  national: types.optional(types.boolean()),
-});
+export const EPGRegion$inboundSchema: z.ZodType<EPGRegion, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      key: types.optional(types.string()),
+      national: types.optional(types.boolean()),
+    })
+  );
 
 export function epgRegionFromJSON(
   jsonString: string,

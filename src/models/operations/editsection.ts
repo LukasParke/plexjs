@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type EditSectionGlobals = {
@@ -144,7 +145,7 @@ export type EditSectionPrefs$Outbound = {};
 export const EditSectionPrefs$outboundSchema: z.ZodType<
   EditSectionPrefs$Outbound,
   EditSectionPrefs
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function editSectionPrefsToJSON(
   editSectionPrefs: EditSectionPrefs,
@@ -181,40 +182,44 @@ export type EditSectionRequest$Outbound = {
 export const EditSectionRequest$outboundSchema: z.ZodType<
   EditSectionRequest$Outbound,
   EditSectionRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  sectionId: z.string(),
-  name: z.string().optional(),
-  scanner: z.string().optional(),
-  agent: z.string(),
-  metadataAgentProviderGroupId: z.string().optional(),
-  language: z.string().optional(),
-  locations: z.array(z.string()).optional(),
-  prefs: z.lazy(() => EditSectionPrefs$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    sectionId: z.string(),
+    name: z.string().optional(),
+    scanner: z.string().optional(),
+    agent: z.string(),
+    metadataAgentProviderGroupId: z.string().optional(),
+    language: z.string().optional(),
+    locations: z.array(z.string()).optional(),
+    prefs: z.lazy(() => EditSectionPrefs$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function editSectionRequestToJSON(
   editSectionRequest: EditSectionRequest,

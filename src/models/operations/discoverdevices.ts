@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Protocol to filter discovery.
@@ -27,7 +28,7 @@ export type DiscoverDevicesRequest = {
 /** @internal */
 export const DiscoverDevicesProtocol$outboundSchema: z.ZodEnum<
   typeof DiscoverDevicesProtocol
-> = z.enum(DiscoverDevicesProtocol);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(DiscoverDevicesProtocol));
 
 /** @internal */
 export type DiscoverDevicesRequest$Outbound = {
@@ -39,10 +40,12 @@ export type DiscoverDevicesRequest$Outbound = {
 export const DiscoverDevicesRequest$outboundSchema: z.ZodType<
   DiscoverDevicesRequest$Outbound,
   DiscoverDevicesRequest
-> = z.object({
-  protocol: DiscoverDevicesProtocol$outboundSchema.optional(),
-  grabberIdentifier: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    protocol: DiscoverDevicesProtocol$outboundSchema.optional(),
+    grabberIdentifier: z.string().optional(),
+  })
+);
 
 export function discoverDevicesRequestToJSON(
   discoverDevicesRequest: DiscoverDevicesRequest,

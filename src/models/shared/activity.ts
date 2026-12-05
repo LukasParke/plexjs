@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -54,26 +55,28 @@ export type Activity = {
 
 /** @internal */
 export const Activity$inboundSchema: z.ZodType<Activity, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.optional(types.string()),
-      type: types.optional(types.string()),
-      cancellable: types.optional(types.boolean()),
-      Context: types.optional(z.record(z.string(), z.any())),
-      progress: types.optional(types.number()),
-      Response: types.optional(z.record(z.string(), z.any())),
-      subtitle: types.optional(types.string()),
-      userID: types.optional(types.number()),
-      uuid: types.optional(types.string()),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "Context": "context",
-      "Response": "response",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        type: types.optional(types.string()),
+        cancellable: types.optional(types.boolean()),
+        Context: types.optional(z.record(z.string(), z.any())),
+        progress: types.optional(types.number()),
+        Response: types.optional(z.record(z.string(), z.any())),
+        subtitle: types.optional(types.string()),
+        userID: types.optional(types.number()),
+        uuid: types.optional(types.string()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Context": "context",
+        "Response": "response",
+      });
+    })
+  );
 
 export function activityFromJSON(
   jsonString: string,

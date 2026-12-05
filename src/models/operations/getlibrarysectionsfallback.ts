@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export type GetLibrarySectionsFallbackResponse = {
 export const GetLibrarySectionsFallbackMediaContainer$inboundSchema: z.ZodType<
   GetLibrarySectionsFallbackMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Directory: types.optional(z.array(shared.LibrarySection$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Directory: types.optional(z.array(shared.LibrarySection$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getLibrarySectionsFallbackMediaContainerFromJSON(
   jsonString: string,
@@ -74,15 +76,17 @@ export function getLibrarySectionsFallbackMediaContainerFromJSON(
 export const GetLibrarySectionsFallbackResponse$inboundSchema: z.ZodType<
   GetLibrarySectionsFallbackResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetLibrarySectionsFallbackMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetLibrarySectionsFallbackMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getLibrarySectionsFallbackResponseFromJSON(
   jsonString: string,

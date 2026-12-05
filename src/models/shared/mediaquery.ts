@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { MediaType, MediaType$outboundSchema } from "./mediatype.js";
 
 /**
@@ -68,13 +69,15 @@ export type MediaQuery$Outbound = {
 export const MediaQuery$outboundSchema: z.ZodType<
   MediaQuery$Outbound,
   MediaQuery
-> = z.object({
-  type: MediaType$outboundSchema.optional(),
-  group: z.string().optional(),
-  limit: z.int().optional(),
-  sort: z.string().optional(),
-  sourceType: z.int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: MediaType$outboundSchema.optional(),
+    group: z.string().optional(),
+    limit: z.int().optional(),
+    sort: z.string().optional(),
+    sourceType: z.int().optional(),
+  })
+);
 
 export function mediaQueryToJSON(mediaQuery: MediaQuery): string {
   return JSON.stringify(MediaQuery$outboundSchema.parse(mediaQuery));

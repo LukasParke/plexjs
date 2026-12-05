@@ -2,11 +2,12 @@
 
 {
   "name": "@parke.dev/plexjs",
-  "version": "0.46.5",
+  "version": "0.46.6",
   "exports": {
-    ".": "./src/index.ts",    
-    "./models/errors": "./src/models/errors/index.ts",    
-    "./models/shared": "./src/models/shared/index.ts",    
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./models/errors": "./src/models/errors/index.ts",
+    "./models/shared": "./src/models/shared/index.ts",
     "./models/operations": "./src/models/operations/index.ts",
     "./lib/config": "./src/lib/config.ts",
     "./lib/http": "./src/lib/http.ts",

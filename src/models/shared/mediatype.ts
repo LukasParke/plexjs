@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * The type of media to retrieve or filter by.
@@ -46,6 +47,5 @@ export enum MediaType {
 }
 
 /** @internal */
-export const MediaType$outboundSchema: z.ZodEnum<typeof MediaType> = z.enum(
-  MediaType,
-);
+export const MediaType$outboundSchema: z.ZodEnum<typeof MediaType> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(MediaType));

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -72,11 +72,14 @@ export type WebhookPayload = {
 };
 
 /** @internal */
-export const Account$inboundSchema: z.ZodType<Account, unknown> = z.object({
-  title: types.optional(types.string()),
-  id: types.optional(types.number()),
-  thumb: types.optional(types.string()),
-});
+export const Account$inboundSchema: z.ZodType<Account, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      id: types.optional(types.number()),
+      thumb: types.optional(types.string()),
+    })
+  );
 
 export function accountFromJSON(
   jsonString: string,
@@ -89,14 +92,14 @@ export function accountFromJSON(
 }
 
 /** @internal */
-export const Event$inboundSchema: z.ZodType<EventOpen, unknown> = openEnums
-  .inboundSchema(Event);
+export const Event$inboundSchema: z.ZodType<EventOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Event));
 
 /** @internal */
 export const WebhookPayloadMetadata$inboundSchema: z.ZodType<
   WebhookPayloadMetadata,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function webhookPayloadMetadataFromJSON(
   jsonString: string,
@@ -112,12 +115,14 @@ export function webhookPayloadMetadataFromJSON(
 export const WebhookPayloadPlayer$inboundSchema: z.ZodType<
   WebhookPayloadPlayer,
   unknown
-> = z.object({
-  title: types.optional(types.string()),
-  local: types.optional(types.boolean()),
-  publicAddress: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: types.optional(types.string()),
+    local: types.optional(types.boolean()),
+    publicAddress: types.optional(types.string()),
+    uuid: types.optional(types.string()),
+  })
+);
 
 export function webhookPayloadPlayerFromJSON(
   jsonString: string,
@@ -130,10 +135,13 @@ export function webhookPayloadPlayerFromJSON(
 }
 
 /** @internal */
-export const Server$inboundSchema: z.ZodType<Server, unknown> = z.object({
-  title: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-});
+export const Server$inboundSchema: z.ZodType<Server, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      uuid: types.optional(types.string()),
+    })
+  );
 
 export function serverFromJSON(
   jsonString: string,
@@ -147,24 +155,26 @@ export function serverFromJSON(
 
 /** @internal */
 export const WebhookPayload$inboundSchema: z.ZodType<WebhookPayload, unknown> =
-  z.object({
-    Account: types.optional(z.lazy(() => Account$inboundSchema)),
-    event: types.optional(Event$inboundSchema),
-    Metadata: types.optional(
-      z.lazy(() => WebhookPayloadMetadata$inboundSchema),
-    ),
-    owner: types.optional(types.boolean()),
-    Player: types.optional(z.lazy(() => WebhookPayloadPlayer$inboundSchema)),
-    Server: types.optional(z.lazy(() => Server$inboundSchema)),
-    user: types.optional(types.boolean()),
-  }).transform((v) => {
-    return remap$(v, {
-      "Account": "account",
-      "Metadata": "metadata",
-      "Player": "player",
-      "Server": "server",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Account: types.optional(z.lazy(() => Account$inboundSchema)),
+      event: types.optional(Event$inboundSchema),
+      Metadata: types.optional(
+        z.lazy(() => WebhookPayloadMetadata$inboundSchema),
+      ),
+      owner: types.optional(types.boolean()),
+      Player: types.optional(z.lazy(() => WebhookPayloadPlayer$inboundSchema)),
+      Server: types.optional(z.lazy(() => Server$inboundSchema)),
+      user: types.optional(types.boolean()),
+    }).transform((v) => {
+      return remap$(v, {
+        "Account": "account",
+        "Metadata": "metadata",
+        "Player": "player",
+        "Server": "server",
+      });
+    })
+  );
 
 export function webhookPayloadFromJSON(
   jsonString: string,

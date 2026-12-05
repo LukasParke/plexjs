@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export const GetServerResourcesServerList = [
@@ -75,17 +76,16 @@ export type GetServerResourcesRequest = {
 };
 
 /** @internal */
-export const IncludeHttps$outboundSchema: z.ZodEnum<typeof IncludeHttps> = z
-  .enum(IncludeHttps);
+export const IncludeHttps$outboundSchema: z.ZodEnum<typeof IncludeHttps> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(IncludeHttps));
 
 /** @internal */
-export const IncludeRelay$outboundSchema: z.ZodEnum<typeof IncludeRelay> = z
-  .enum(IncludeRelay);
+export const IncludeRelay$outboundSchema: z.ZodEnum<typeof IncludeRelay> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(IncludeRelay));
 
 /** @internal */
-export const IncludeIPv6$outboundSchema: z.ZodEnum<typeof IncludeIPv6> = z.enum(
-  IncludeIPv6,
-);
+export const IncludeIPv6$outboundSchema: z.ZodEnum<typeof IncludeIPv6> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(IncludeIPv6));
 
 /** @internal */
 export type GetServerResourcesRequest$Outbound = {
@@ -100,17 +100,21 @@ export type GetServerResourcesRequest$Outbound = {
 export const GetServerResourcesRequest$outboundSchema: z.ZodType<
   GetServerResourcesRequest$Outbound,
   GetServerResourcesRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  includeHttps: IncludeHttps$outboundSchema.default(IncludeHttps.False),
-  includeRelay: IncludeRelay$outboundSchema.default(IncludeRelay.False),
-  includeIPv6: IncludeIPv6$outboundSchema.default(IncludeIPv6.False),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    includeHttps: IncludeHttps$outboundSchema.default(IncludeHttps.False),
+    includeRelay: IncludeRelay$outboundSchema.default(IncludeRelay.False),
+    includeIPv6: IncludeIPv6$outboundSchema.default(IncludeIPv6.False),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+    });
+  })
+);
 
 export function getServerResourcesRequestToJSON(
   getServerResourcesRequest: GetServerResourcesRequest,

@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -92,14 +93,17 @@ export type Sort = {
 };
 
 /** @internal */
-export const SortPivot$inboundSchema: z.ZodType<SortPivot, unknown> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  context: types.optional(types.string()),
-  id: types.optional(types.string()),
-  key: types.optional(types.string()),
-  symbol: types.optional(types.string()),
-});
+export const SortPivot$inboundSchema: z.ZodType<SortPivot, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      context: types.optional(types.string()),
+      id: types.optional(types.string()),
+      key: types.optional(types.string()),
+      symbol: types.optional(types.string()),
+    })
+  );
 
 export function sortPivotFromJSON(
   jsonString: string,
@@ -113,44 +117,49 @@ export function sortPivotFromJSON(
 
 /** @internal */
 export const DefaultEnum$inboundSchema: z.ZodType<DefaultEnumOpen, unknown> =
-  openEnums.inboundSchema(DefaultEnum);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(DefaultEnum));
 
 /** @internal */
 export const DefaultDirection$inboundSchema: z.ZodType<
   DefaultDirectionOpen,
   unknown
-> = openEnums.inboundSchema(DefaultDirection);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DefaultDirection)
+);
 
 /** @internal */
-export const Sort$inboundSchema: z.ZodType<Sort, unknown> = collectExtraKeys$(
-  z.object({
-    title: types.optional(types.string()),
-    type: types.optional(types.string()),
-    art: types.optional(types.string()),
-    content: types.optional(types.boolean()),
-    filter: types.optional(types.string()),
-    hasPrefs: types.optional(types.boolean()),
-    hasStoreServices: types.optional(types.boolean()),
-    hubKey: types.optional(types.string()),
-    identifier: types.optional(types.string()),
-    key: types.optional(types.string()),
-    lastAccessedAt: types.optional(types.number()),
-    Pivot: types.optional(z.array(z.lazy(() => SortPivot$inboundSchema))),
-    share: types.optional(types.number()),
-    thumb: types.optional(types.string()),
-    titleBar: types.optional(types.string()),
-    default: types.optional(DefaultEnum$inboundSchema),
-    defaultDirection: types.optional(DefaultDirection$inboundSchema),
-    descKey: types.optional(types.string()),
-    firstCharacterKey: types.optional(types.string()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Pivot": "pivot",
-  });
-});
+export const Sort$inboundSchema: z.ZodType<Sort, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        type: types.optional(types.string()),
+        art: types.optional(types.string()),
+        content: types.optional(types.boolean()),
+        filter: types.optional(types.string()),
+        hasPrefs: types.optional(types.boolean()),
+        hasStoreServices: types.optional(types.boolean()),
+        hubKey: types.optional(types.string()),
+        identifier: types.optional(types.string()),
+        key: types.optional(types.string()),
+        lastAccessedAt: types.optional(types.number()),
+        Pivot: types.optional(z.array(z.lazy(() => SortPivot$inboundSchema))),
+        share: types.optional(types.number()),
+        thumb: types.optional(types.string()),
+        titleBar: types.optional(types.string()),
+        default: types.optional(DefaultEnum$inboundSchema),
+        defaultDirection: types.optional(DefaultDirection$inboundSchema),
+        descKey: types.optional(types.string()),
+        firstCharacterKey: types.optional(types.string()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Pivot": "pivot",
+      });
+    })
+  );
 
 export function sortFromJSON(
   jsonString: string,

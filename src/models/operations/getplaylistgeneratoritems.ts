@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -154,6 +155,21 @@ export type GetPlaylistGeneratorItemsSkipParentEnumOpen = OpenEnum<
 export type GetPlaylistGeneratorItemsSkipParentUnion =
   | boolean
   | GetPlaylistGeneratorItemsSkipParentEnumOpen;
+
+export enum GetPlaylistGeneratorItemsUseOriginalTitleEnum {
+  Zero = "0",
+  One = "1",
+}
+export type GetPlaylistGeneratorItemsUseOriginalTitleEnumOpen = OpenEnum<
+  typeof GetPlaylistGeneratorItemsUseOriginalTitleEnum
+>;
+
+/**
+ * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
+ */
+export type GetPlaylistGeneratorItemsUseOriginalTitleUnion =
+  | boolean
+  | GetPlaylistGeneratorItemsUseOriginalTitleEnumOpen;
 
 /**
  * The state of processing if this generator is part of an optimizer playlist
@@ -498,9 +514,12 @@ export type Metadata = {
    */
   updatedAt?: number | undefined;
   /**
-   * Whether to display the original title.
+   * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
    */
-  useOriginalTitle?: boolean | undefined;
+  useOriginalTitle?:
+    | boolean
+    | GetPlaylistGeneratorItemsUseOriginalTitleEnumOpen
+    | undefined;
   /**
    * When the user has rated an item, this contains the user rating
    */
@@ -582,34 +601,38 @@ export type GetPlaylistGeneratorItemsRequest$Outbound = {
 export const GetPlaylistGeneratorItemsRequest$outboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsRequest$Outbound,
   GetPlaylistGeneratorItemsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  playlistId: z.int(),
-  generatorId: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    playlistId: z.int(),
+    generatorId: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getPlaylistGeneratorItemsRequestToJSON(
   getPlaylistGeneratorItemsRequest: GetPlaylistGeneratorItemsRequest,
@@ -625,9 +648,11 @@ export function getPlaylistGeneratorItemsRequestToJSON(
 export const GetPlaylistGeneratorItemsGuid$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsGuid,
   unknown
-> = z.object({
-  id: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+  })
+);
 
 export function getPlaylistGeneratorItemsGuidFromJSON(
   jsonString: string,
@@ -643,14 +668,19 @@ export function getPlaylistGeneratorItemsGuidFromJSON(
 export const GetPlaylistGeneratorItemsSkipChildrenEnum$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsSkipChildrenEnumOpen,
   unknown
-> = openEnums.inboundSchema(GetPlaylistGeneratorItemsSkipChildrenEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(GetPlaylistGeneratorItemsSkipChildrenEnum)
+);
 
 /** @internal */
 export const GetPlaylistGeneratorItemsSkipChildrenUnion$inboundSchema:
-  z.ZodType<GetPlaylistGeneratorItemsSkipChildrenUnion, unknown> = smartUnion([
-    types.boolean(),
-    GetPlaylistGeneratorItemsSkipChildrenEnum$inboundSchema,
-  ]);
+  z.ZodType<GetPlaylistGeneratorItemsSkipChildrenUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        GetPlaylistGeneratorItemsSkipChildrenEnum$inboundSchema,
+      ])
+    );
 
 export function getPlaylistGeneratorItemsSkipChildrenUnionFromJSON(
   jsonString: string,
@@ -672,16 +702,20 @@ export function getPlaylistGeneratorItemsSkipChildrenUnionFromJSON(
 export const GetPlaylistGeneratorItemsSkipParentEnum$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsSkipParentEnumOpen,
   unknown
-> = openEnums.inboundSchema(GetPlaylistGeneratorItemsSkipParentEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(GetPlaylistGeneratorItemsSkipParentEnum)
+);
 
 /** @internal */
 export const GetPlaylistGeneratorItemsSkipParentUnion$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsSkipParentUnion,
   unknown
-> = smartUnion([
-  types.boolean(),
-  GetPlaylistGeneratorItemsSkipParentEnum$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.boolean(),
+    GetPlaylistGeneratorItemsSkipParentEnum$inboundSchema,
+  ])
+);
 
 export function getPlaylistGeneratorItemsSkipParentUnionFromJSON(
   jsonString: string,
@@ -700,141 +734,183 @@ export function getPlaylistGeneratorItemsSkipParentUnionFromJSON(
 }
 
 /** @internal */
+export const GetPlaylistGeneratorItemsUseOriginalTitleEnum$inboundSchema:
+  z.ZodType<GetPlaylistGeneratorItemsUseOriginalTitleEnumOpen, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(GetPlaylistGeneratorItemsUseOriginalTitleEnum)
+    );
+
+/** @internal */
+export const GetPlaylistGeneratorItemsUseOriginalTitleUnion$inboundSchema:
+  z.ZodType<GetPlaylistGeneratorItemsUseOriginalTitleUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        GetPlaylistGeneratorItemsUseOriginalTitleEnum$inboundSchema,
+      ])
+    );
+
+export function getPlaylistGeneratorItemsUseOriginalTitleUnionFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  GetPlaylistGeneratorItemsUseOriginalTitleUnion,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      GetPlaylistGeneratorItemsUseOriginalTitleUnion$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetPlaylistGeneratorItemsUseOriginalTitleUnion' from JSON`,
+  );
+}
+
+/** @internal */
 export const ProcessingState$inboundSchema: z.ZodType<
   ProcessingStateOpen,
   unknown
-> = openEnums.inboundSchema(ProcessingState);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ProcessingState));
 
 /** @internal */
 export const ProcessingStateContext$inboundSchema: z.ZodType<
   ProcessingStateContextOpen,
   unknown
-> = openEnums.inboundSchema(ProcessingStateContext);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ProcessingStateContext)
+);
 
 /** @internal */
 export const Metadata$inboundSchema: z.ZodType<Metadata, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.string(),
-      type: types.optional(types.string()),
-      absoluteIndex: types.optional(types.number()),
-      addedAt: types.optional(types.number()),
-      art: types.optional(types.string()),
-      artBlurHash: types.optional(types.string()),
-      audienceRating: types.optional(types.number()),
-      audienceRatingImage: types.optional(types.string()),
-      Autotag: types.optional(z.array(shared.Tag$inboundSchema)),
-      banner: types.optional(types.string()),
-      chapterSource: types.optional(types.string()),
-      childCount: types.optional(types.number()),
-      composite: types.optional(types.string()),
-      contentRating: types.optional(types.string()),
-      Country: types.optional(z.array(shared.Tag$inboundSchema)),
-      Director: types.optional(z.array(shared.Tag$inboundSchema)),
-      distance: types.optional(types.number()),
-      duration: types.optional(types.number()),
-      editionTitle: types.optional(types.string()),
-      enableCreditsMarkerGeneration: types.optional(types.boolean()),
-      Filter: types.optional(z.array(shared.Filter$inboundSchema)),
-      Genre: types.optional(z.array(shared.Tag$inboundSchema)),
-      grandparentArt: types.optional(types.string()),
-      grandparentGuid: types.optional(types.string()),
-      grandparentHero: types.optional(types.string()),
-      grandparentKey: types.optional(types.string()),
-      grandparentRatingKey: types.optional(types.string()),
-      grandparentTheme: types.optional(types.string()),
-      grandparentThumb: types.optional(types.string()),
-      grandparentTitle: types.optional(types.string()),
-      guid: types.optional(types.string()),
-      Guid: types.optional(
-        z.array(z.lazy(() => GetPlaylistGeneratorItemsGuid$inboundSchema)),
-      ),
-      hero: types.optional(types.string()),
-      Image: types.optional(z.array(shared.Image$inboundSchema)),
-      index: types.optional(types.number()),
-      key: types.string(),
-      languageOverride: types.optional(types.string()),
-      lastRatedAt: types.optional(types.number()),
-      lastViewedAt: types.optional(types.number()),
-      leafCount: types.optional(types.number()),
-      librarySectionID: types.optional(types.number()),
-      Media: types.optional(z.array(shared.Media$inboundSchema)),
-      musicAnalysisVersion: types.optional(types.number()),
-      originallyAvailableAt: types.optional(types.string()),
-      originalTitle: types.optional(types.string()),
-      parentGuid: types.optional(types.string()),
-      parentHero: types.optional(types.string()),
-      parentIndex: types.optional(types.number()),
-      parentKey: types.optional(types.string()),
-      parentRatingKey: types.optional(types.string()),
-      parentThumb: types.optional(types.string()),
-      parentTitle: types.optional(types.string()),
-      playlistItemID: types.optional(types.number()),
-      primaryExtraKey: types.optional(types.string()),
-      prompt: types.optional(types.string()),
-      rating: types.optional(types.number()),
-      Rating: types.optional(z.array(shared.Tag$inboundSchema)),
-      ratingCount: types.optional(types.number()),
-      ratingImage: types.optional(types.string()),
-      ratingKey: types.optional(types.string()),
-      Role: types.optional(z.array(shared.Tag$inboundSchema)),
-      search: types.optional(types.boolean()),
-      secondary: types.optional(types.boolean()),
-      skipChildren: types.optional(
-        smartUnion([
-          types.boolean(),
-          GetPlaylistGeneratorItemsSkipChildrenEnum$inboundSchema,
-        ]),
-      ),
-      skipCount: types.optional(types.number()),
-      skipParent: types.optional(
-        smartUnion([
-          types.boolean(),
-          GetPlaylistGeneratorItemsSkipParentEnum$inboundSchema,
-        ]),
-      ),
-      slug: types.optional(types.string()),
-      Sort: types.optional(z.array(shared.Sort$inboundSchema)),
-      sourceURI: types.optional(types.string()),
-      studio: types.optional(types.string()),
-      subtype: types.optional(types.string()),
-      summary: types.optional(types.string()),
-      tagline: types.optional(types.string()),
-      theme: types.optional(types.string()),
-      thumb: types.optional(types.string()),
-      thumbBlurHash: types.optional(types.string()),
-      titleSort: types.optional(types.string()),
-      updatedAt: types.optional(types.number()),
-      useOriginalTitle: types.optional(types.boolean()),
-      userRating: types.optional(types.number()),
-      viewCount: types.optional(types.number()),
-      viewedLeafCount: types.optional(types.number()),
-      viewOffset: types.optional(types.number()),
-      Writer: types.optional(z.array(shared.Tag$inboundSchema)),
-      year: types.optional(types.number()),
-      processingState: types.optional(ProcessingState$inboundSchema),
-      processingStateContext: types.optional(
-        ProcessingStateContext$inboundSchema,
-      ),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "Autotag": "autotag",
-      "Country": "country",
-      "Director": "director",
-      "Filter": "filter",
-      "Genre": "genre",
-      "Guid": "guids",
-      "Image": "image",
-      "Media": "media",
-      "Rating": "ratingArray",
-      "Role": "role",
-      "Sort": "sort",
-      "Writer": "writer",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.string(),
+        type: types.optional(types.string()),
+        absoluteIndex: types.optional(types.number()),
+        addedAt: types.optional(types.number()),
+        art: types.optional(types.string()),
+        artBlurHash: types.optional(types.string()),
+        audienceRating: types.optional(types.number()),
+        audienceRatingImage: types.optional(types.string()),
+        Autotag: types.optional(z.array(shared.Tag$inboundSchema)),
+        banner: types.optional(types.string()),
+        chapterSource: types.optional(types.string()),
+        childCount: types.optional(types.number()),
+        composite: types.optional(types.string()),
+        contentRating: types.optional(types.string()),
+        Country: types.optional(z.array(shared.Tag$inboundSchema)),
+        Director: types.optional(z.array(shared.Tag$inboundSchema)),
+        distance: types.optional(types.number()),
+        duration: types.optional(types.number()),
+        editionTitle: types.optional(types.string()),
+        enableCreditsMarkerGeneration: types.optional(types.boolean()),
+        Filter: types.optional(z.array(shared.Filter$inboundSchema)),
+        Genre: types.optional(z.array(shared.Tag$inboundSchema)),
+        grandparentArt: types.optional(types.string()),
+        grandparentGuid: types.optional(types.string()),
+        grandparentHero: types.optional(types.string()),
+        grandparentKey: types.optional(types.string()),
+        grandparentRatingKey: types.optional(types.string()),
+        grandparentTheme: types.optional(types.string()),
+        grandparentThumb: types.optional(types.string()),
+        grandparentTitle: types.optional(types.string()),
+        guid: types.optional(types.string()),
+        Guid: types.optional(
+          z.array(z.lazy(() => GetPlaylistGeneratorItemsGuid$inboundSchema)),
+        ),
+        hero: types.optional(types.string()),
+        Image: types.optional(z.array(shared.Image$inboundSchema)),
+        index: types.optional(types.number()),
+        key: types.string(),
+        languageOverride: types.optional(types.string()),
+        lastRatedAt: types.optional(types.number()),
+        lastViewedAt: types.optional(types.number()),
+        leafCount: types.optional(types.number()),
+        librarySectionID: types.optional(types.number()),
+        Media: types.optional(z.array(shared.Media$inboundSchema)),
+        musicAnalysisVersion: types.optional(types.number()),
+        originallyAvailableAt: types.optional(types.string()),
+        originalTitle: types.optional(types.string()),
+        parentGuid: types.optional(types.string()),
+        parentHero: types.optional(types.string()),
+        parentIndex: types.optional(types.number()),
+        parentKey: types.optional(types.string()),
+        parentRatingKey: types.optional(types.string()),
+        parentThumb: types.optional(types.string()),
+        parentTitle: types.optional(types.string()),
+        playlistItemID: types.optional(types.number()),
+        primaryExtraKey: types.optional(types.string()),
+        prompt: types.optional(types.string()),
+        rating: types.optional(types.number()),
+        Rating: types.optional(z.array(shared.Tag$inboundSchema)),
+        ratingCount: types.optional(types.number()),
+        ratingImage: types.optional(types.string()),
+        ratingKey: types.optional(types.string()),
+        Role: types.optional(z.array(shared.Tag$inboundSchema)),
+        search: types.optional(types.boolean()),
+        secondary: types.optional(types.boolean()),
+        skipChildren: types.optional(
+          smartUnion([
+            types.boolean(),
+            GetPlaylistGeneratorItemsSkipChildrenEnum$inboundSchema,
+          ]),
+        ),
+        skipCount: types.optional(types.number()),
+        skipParent: types.optional(
+          smartUnion([
+            types.boolean(),
+            GetPlaylistGeneratorItemsSkipParentEnum$inboundSchema,
+          ]),
+        ),
+        slug: types.optional(types.string()),
+        Sort: types.optional(z.array(shared.Sort$inboundSchema)),
+        sourceURI: types.optional(types.string()),
+        studio: types.optional(types.string()),
+        subtype: types.optional(types.string()),
+        summary: types.optional(types.string()),
+        tagline: types.optional(types.string()),
+        theme: types.optional(types.string()),
+        thumb: types.optional(types.string()),
+        thumbBlurHash: types.optional(types.string()),
+        titleSort: types.optional(types.string()),
+        updatedAt: types.optional(types.number()),
+        useOriginalTitle: types.optional(
+          smartUnion([
+            types.boolean(),
+            GetPlaylistGeneratorItemsUseOriginalTitleEnum$inboundSchema,
+          ]),
+        ),
+        userRating: types.optional(types.number()),
+        viewCount: types.optional(types.number()),
+        viewedLeafCount: types.optional(types.number()),
+        viewOffset: types.optional(types.number()),
+        Writer: types.optional(z.array(shared.Tag$inboundSchema)),
+        year: types.optional(types.number()),
+        processingState: types.optional(ProcessingState$inboundSchema),
+        processingStateContext: types.optional(
+          ProcessingStateContext$inboundSchema,
+        ),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Autotag": "autotag",
+        "Country": "country",
+        "Director": "director",
+        "Filter": "filter",
+        "Genre": "genre",
+        "Guid": "guids",
+        "Image": "image",
+        "Media": "media",
+        "Rating": "ratingArray",
+        "Role": "role",
+        "Sort": "sort",
+        "Writer": "writer",
+      });
+    })
+  );
 
 export function metadataFromJSON(
   jsonString: string,
@@ -850,17 +926,19 @@ export function metadataFromJSON(
 export const GetPlaylistGeneratorItemsMediaContainer$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Metadata: types.optional(z.lazy(() => Metadata$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Metadata: types.optional(z.lazy(() => Metadata$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function getPlaylistGeneratorItemsMediaContainerFromJSON(
   jsonString: string,
@@ -882,15 +960,17 @@ export function getPlaylistGeneratorItemsMediaContainerFromJSON(
 export const GetPlaylistGeneratorItemsResponse$inboundSchema: z.ZodType<
   GetPlaylistGeneratorItemsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetPlaylistGeneratorItemsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetPlaylistGeneratorItemsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getPlaylistGeneratorItemsResponseFromJSON(
   jsonString: string,

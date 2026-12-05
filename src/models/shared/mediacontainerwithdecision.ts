@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -615,6 +616,21 @@ export type MediaContainerWithDecisionSkipParentUnion =
   | boolean
   | MediaContainerWithDecisionSkipParentEnumOpen;
 
+export enum MediaContainerWithDecisionUseOriginalTitleEnum {
+  Zero = "0",
+  One = "1",
+}
+export type MediaContainerWithDecisionUseOriginalTitleEnumOpen = OpenEnum<
+  typeof MediaContainerWithDecisionUseOriginalTitleEnum
+>;
+
+/**
+ * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
+ */
+export type MediaContainerWithDecisionUseOriginalTitleUnion =
+  | boolean
+  | MediaContainerWithDecisionUseOriginalTitleEnumOpen;
+
 /**
  * Items in a library are referred to as "metadata items." These metadata items are distinct from "media items" which represent actual instances of media that can be consumed. Consider a TV library that has a single video file in it for a particular episode of a show. The library has a single media item, but it has three metadata items: one for the show, one for the season, and one for the episode. Consider a movie library that has two video files in it: the same movie, but two different resolutions. The library has a single metadata item for the movie, but that metadata item has two media items, one for each resolution. Additionally a "media item" will have one or more "media parts" where the the parts are intended to be watched together, such as a CD1 and CD2 parts of the same movie.
  *
@@ -918,9 +934,12 @@ export type MediaContainerWithDecisionMetadatum = {
    */
   updatedAt?: number | undefined;
   /**
-   * Whether to display the original title.
+   * Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true).
    */
-  useOriginalTitle?: boolean | undefined;
+  useOriginalTitle?:
+    | boolean
+    | MediaContainerWithDecisionUseOriginalTitleEnumOpen
+    | undefined;
   /**
    * When the user has rated an item, this contains the user rating
    */
@@ -1002,9 +1021,11 @@ export type MediaContainerWithDecision = {
 export const MediaContainerWithDecisionGuid$inboundSchema: z.ZodType<
   MediaContainerWithDecisionGuid,
   unknown
-> = z.object({
-  id: types.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: types.string(),
+  })
+);
 
 export function mediaContainerWithDecisionGuidFromJSON(
   jsonString: string,
@@ -1019,15 +1040,19 @@ export function mediaContainerWithDecisionGuidFromJSON(
 /** @internal */
 export const MediaContainerWithDecisionHasVoiceActivityEnum$inboundSchema:
   z.ZodType<MediaContainerWithDecisionHasVoiceActivityEnumOpen, unknown> =
-    openEnums.inboundSchema(MediaContainerWithDecisionHasVoiceActivityEnum);
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(MediaContainerWithDecisionHasVoiceActivityEnum)
+    );
 
 /** @internal */
 export const MediaContainerWithDecisionHasVoiceActivityUnion$inboundSchema:
   z.ZodType<MediaContainerWithDecisionHasVoiceActivityUnion, unknown> =
-    smartUnion([
-      types.boolean(),
-      MediaContainerWithDecisionHasVoiceActivityEnum$inboundSchema,
-    ]);
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        MediaContainerWithDecisionHasVoiceActivityEnum$inboundSchema,
+      ])
+    );
 
 export function mediaContainerWithDecisionHasVoiceActivityUnionFromJSON(
   jsonString: string,
@@ -1048,26 +1073,37 @@ export function mediaContainerWithDecisionHasVoiceActivityUnionFromJSON(
 /** @internal */
 export const MediaContainerWithDecisionOptimizedForStreaming$inboundSchema:
   z.ZodType<MediaContainerWithDecisionOptimizedForStreamingOpen, unknown> =
-    openEnums.inboundSchemaInt(MediaContainerWithDecisionOptimizedForStreaming);
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchemaInt(
+        MediaContainerWithDecisionOptimizedForStreaming,
+      )
+    );
 
 /** @internal */
 export const MediaContainerWithDecisionBitrateMode$inboundSchema: z.ZodType<
   MediaContainerWithDecisionBitrateModeOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionBitrateMode);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionBitrateMode)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionCanAutoSyncEnum$inboundSchema: z.ZodType<
   MediaContainerWithDecisionCanAutoSyncEnumOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionCanAutoSyncEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionCanAutoSyncEnum)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionCanAutoSyncUnion$inboundSchema:
-  z.ZodType<MediaContainerWithDecisionCanAutoSyncUnion, unknown> = smartUnion([
-    types.boolean(),
-    MediaContainerWithDecisionCanAutoSyncEnum$inboundSchema,
-  ]);
+  z.ZodType<MediaContainerWithDecisionCanAutoSyncUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        MediaContainerWithDecisionCanAutoSyncEnum$inboundSchema,
+      ])
+    );
 
 export function mediaContainerWithDecisionCanAutoSyncUnionFromJSON(
   jsonString: string,
@@ -1089,7 +1125,9 @@ export function mediaContainerWithDecisionCanAutoSyncUnionFromJSON(
 export const MediaContainerWithDecisionLoudness$inboundSchema: z.ZodType<
   MediaContainerWithDecisionLoudness,
   unknown
-> = smartUnion([types.number(), types.string()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.number(), types.string()])
+);
 
 export function mediaContainerWithDecisionLoudnessFromJSON(
   jsonString: string,
@@ -1106,7 +1144,9 @@ export function mediaContainerWithDecisionLoudnessFromJSON(
 export const MediaContainerWithDecisionPeak$inboundSchema: z.ZodType<
   MediaContainerWithDecisionPeak,
   unknown
-> = smartUnion([types.number(), types.string()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.number(), types.string()])
+);
 
 export function mediaContainerWithDecisionPeakFromJSON(
   jsonString: string,
@@ -1120,15 +1160,20 @@ export function mediaContainerWithDecisionPeakFromJSON(
 
 /** @internal */
 export const MediaContainerWithDecisionPerfectMatchEnum$inboundSchema:
-  z.ZodType<MediaContainerWithDecisionPerfectMatchEnumOpen, unknown> = openEnums
-    .inboundSchema(MediaContainerWithDecisionPerfectMatchEnum);
+  z.ZodType<MediaContainerWithDecisionPerfectMatchEnumOpen, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(MediaContainerWithDecisionPerfectMatchEnum)
+    );
 
 /** @internal */
 export const MediaContainerWithDecisionPerfectMatchUnion$inboundSchema:
-  z.ZodType<MediaContainerWithDecisionPerfectMatchUnion, unknown> = smartUnion([
-    types.boolean(),
-    MediaContainerWithDecisionPerfectMatchEnum$inboundSchema,
-  ]);
+  z.ZodType<MediaContainerWithDecisionPerfectMatchUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        MediaContainerWithDecisionPerfectMatchEnum$inboundSchema,
+      ])
+    );
 
 export function mediaContainerWithDecisionPerfectMatchUnionFromJSON(
   jsonString: string,
@@ -1150,22 +1195,28 @@ export function mediaContainerWithDecisionPerfectMatchUnionFromJSON(
 export const MediaContainerWithDecisionStreamType$inboundSchema: z.ZodType<
   MediaContainerWithDecisionStreamTypeOpen,
   unknown
-> = openEnums.inboundSchemaInt(MediaContainerWithDecisionStreamType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(MediaContainerWithDecisionStreamType)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionTimedEnum$inboundSchema: z.ZodType<
   MediaContainerWithDecisionTimedEnumOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionTimedEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionTimedEnum)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionTimedUnion$inboundSchema: z.ZodType<
   MediaContainerWithDecisionTimedUnion,
   unknown
-> = smartUnion([
-  types.boolean(),
-  MediaContainerWithDecisionTimedEnum$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.boolean(),
+    MediaContainerWithDecisionTimedEnum$inboundSchema,
+  ])
+);
 
 export function mediaContainerWithDecisionTimedUnionFromJSON(
   jsonString: string,
@@ -1182,16 +1233,20 @@ export function mediaContainerWithDecisionTimedUnionFromJSON(
 export const MediaContainerWithDecisionTransientEnum$inboundSchema: z.ZodType<
   MediaContainerWithDecisionTransientEnumOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionTransientEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionTransientEnum)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionTransientUnion$inboundSchema: z.ZodType<
   MediaContainerWithDecisionTransientUnion,
   unknown
-> = smartUnion([
-  types.boolean(),
-  MediaContainerWithDecisionTransientEnum$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.boolean(),
+    MediaContainerWithDecisionTransientEnum$inboundSchema,
+  ])
+);
 
 export function mediaContainerWithDecisionTransientUnionFromJSON(
   jsonString: string,
@@ -1213,131 +1268,137 @@ export function mediaContainerWithDecisionTransientUnionFromJSON(
 export const StreamDecision$inboundSchema: z.ZodType<
   StreamDecisionOpen,
   unknown
-> = openEnums.inboundSchema(StreamDecision);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(StreamDecision));
 
 /** @internal */
 export const MediaContainerWithDecisionLocation$inboundSchema: z.ZodType<
   MediaContainerWithDecisionLocationOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionLocation);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionLocation)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionStream$inboundSchema: z.ZodType<
   MediaContainerWithDecisionStream,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    title: types.optional(types.string()),
-    format: types.optional(types.string()),
-    default: types.optional(types.boolean()),
-    albumGain: types.optional(types.number()),
-    albumPeak: types.optional(types.number()),
-    albumRange: types.optional(types.number()),
-    audioChannelLayout: types.optional(types.string()),
-    bitDepth: types.optional(types.number()),
-    bitrate: types.optional(types.number()),
-    bitrateMode: types.optional(
-      MediaContainerWithDecisionBitrateMode$inboundSchema,
-    ),
-    canAutoSync: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionCanAutoSyncEnum$inboundSchema,
-      ]),
-    ),
-    channels: types.optional(types.number()),
-    chromaLocation: types.optional(types.string()),
-    chromaSubsampling: types.optional(types.string()),
-    closedCaptions: types.optional(types.boolean()),
-    codec: types.string(),
-    codedHeight: types.optional(types.number()),
-    codedWidth: types.optional(types.number()),
-    colorPrimaries: types.optional(types.string()),
-    colorRange: types.optional(types.string()),
-    colorSpace: types.optional(types.string()),
-    colorTrc: types.optional(types.string()),
-    displayTitle: types.string(),
-    DOVIBLCompatID: types.optional(types.number()),
-    DOVIBLPresent: types.optional(types.boolean()),
-    DOVIELPresent: types.optional(types.boolean()),
-    DOVILevel: types.optional(types.number()),
-    DOVIPresent: types.optional(types.boolean()),
-    DOVIProfile: types.optional(types.number()),
-    DOVIRPUPresent: types.optional(types.boolean()),
-    DOVIVersion: types.optional(types.string()),
-    dub: types.optional(types.boolean()),
-    embeddedInVideo: types.optional(types.string()),
-    endRamp: types.optional(types.string()),
-    extendedDisplayTitle: types.optional(types.string()),
-    forced: types.optional(types.boolean()),
-    frameRate: types.optional(types.number()),
-    gain: types.optional(types.number()),
-    hasScalingMatrix: types.optional(types.boolean()),
-    headerCompression: types.optional(types.boolean()),
-    hearingImpaired: types.optional(types.boolean()),
-    height: types.optional(types.number()),
-    id: types.number(),
-    index: types.optional(types.number()),
-    key: types.string(),
-    language: types.optional(types.string()),
-    languageCode: types.optional(types.string()),
-    languageTag: types.optional(types.string()),
-    level: types.optional(types.number()),
-    loudness: types.optional(smartUnion([types.number(), types.string()])),
-    lra: types.optional(types.number()),
-    minLines: types.optional(types.number()),
-    original: types.optional(types.boolean()),
-    peak: types.optional(smartUnion([types.number(), types.string()])),
-    perfectMatch: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionPerfectMatchEnum$inboundSchema,
-      ]),
-    ),
-    profile: types.optional(types.string()),
-    provider: types.optional(types.string()),
-    providerTitle: types.optional(types.string()),
-    refFrames: types.optional(types.number()),
-    samplingRate: types.optional(types.number()),
-    scanType: types.optional(types.string()),
-    score: types.optional(types.number()),
-    selected: types.optional(types.boolean()),
-    sourceKey: types.optional(types.string()),
-    startRamp: types.optional(types.string()),
-    streamIdentifier: types.optional(types.number()),
-    streamType: MediaContainerWithDecisionStreamType$inboundSchema,
-    timed: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionTimedEnum$inboundSchema,
-      ]),
-    ),
-    transient: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionTransientEnum$inboundSchema,
-      ]),
-    ),
-    userID: types.optional(types.number()),
-    visualImpaired: types.optional(types.boolean()),
-    width: types.optional(types.number()),
-    decision: types.optional(StreamDecision$inboundSchema),
-    location: types.optional(MediaContainerWithDecisionLocation$inboundSchema),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "DOVIBLCompatID": "doviblCompatID",
-    "DOVIBLPresent": "doviblPresent",
-    "DOVIELPresent": "dovielPresent",
-    "DOVILevel": "doviLevel",
-    "DOVIPresent": "doviPresent",
-    "DOVIProfile": "doviProfile",
-    "DOVIRPUPresent": "dovirpuPresent",
-    "DOVIVersion": "doviVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      title: types.optional(types.string()),
+      format: types.optional(types.string()),
+      default: types.optional(types.boolean()),
+      albumGain: types.optional(types.number()),
+      albumPeak: types.optional(types.number()),
+      albumRange: types.optional(types.number()),
+      audioChannelLayout: types.optional(types.string()),
+      bitDepth: types.optional(types.number()),
+      bitrate: types.optional(types.number()),
+      bitrateMode: types.optional(
+        MediaContainerWithDecisionBitrateMode$inboundSchema,
+      ),
+      canAutoSync: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionCanAutoSyncEnum$inboundSchema,
+        ]),
+      ),
+      channels: types.optional(types.number()),
+      chromaLocation: types.optional(types.string()),
+      chromaSubsampling: types.optional(types.string()),
+      closedCaptions: types.optional(types.boolean()),
+      codec: types.string(),
+      codedHeight: types.optional(types.number()),
+      codedWidth: types.optional(types.number()),
+      colorPrimaries: types.optional(types.string()),
+      colorRange: types.optional(types.string()),
+      colorSpace: types.optional(types.string()),
+      colorTrc: types.optional(types.string()),
+      displayTitle: types.string(),
+      DOVIBLCompatID: types.optional(types.number()),
+      DOVIBLPresent: types.optional(types.boolean()),
+      DOVIELPresent: types.optional(types.boolean()),
+      DOVILevel: types.optional(types.number()),
+      DOVIPresent: types.optional(types.boolean()),
+      DOVIProfile: types.optional(types.number()),
+      DOVIRPUPresent: types.optional(types.boolean()),
+      DOVIVersion: types.optional(types.string()),
+      dub: types.optional(types.boolean()),
+      embeddedInVideo: types.optional(types.string()),
+      endRamp: types.optional(types.string()),
+      extendedDisplayTitle: types.optional(types.string()),
+      forced: types.optional(types.boolean()),
+      frameRate: types.optional(types.number()),
+      gain: types.optional(types.number()),
+      hasScalingMatrix: types.optional(types.boolean()),
+      headerCompression: types.optional(types.boolean()),
+      hearingImpaired: types.optional(types.boolean()),
+      height: types.optional(types.number()),
+      id: types.number(),
+      index: types.optional(types.number()),
+      key: types.string(),
+      language: types.optional(types.string()),
+      languageCode: types.optional(types.string()),
+      languageTag: types.optional(types.string()),
+      level: types.optional(types.number()),
+      loudness: types.optional(smartUnion([types.number(), types.string()])),
+      lra: types.optional(types.number()),
+      minLines: types.optional(types.number()),
+      original: types.optional(types.boolean()),
+      peak: types.optional(smartUnion([types.number(), types.string()])),
+      perfectMatch: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionPerfectMatchEnum$inboundSchema,
+        ]),
+      ),
+      profile: types.optional(types.string()),
+      provider: types.optional(types.string()),
+      providerTitle: types.optional(types.string()),
+      refFrames: types.optional(types.number()),
+      samplingRate: types.optional(types.number()),
+      scanType: types.optional(types.string()),
+      score: types.optional(types.number()),
+      selected: types.optional(types.boolean()),
+      sourceKey: types.optional(types.string()),
+      startRamp: types.optional(types.string()),
+      streamIdentifier: types.optional(types.number()),
+      streamType: MediaContainerWithDecisionStreamType$inboundSchema,
+      timed: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionTimedEnum$inboundSchema,
+        ]),
+      ),
+      transient: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionTransientEnum$inboundSchema,
+        ]),
+      ),
+      userID: types.optional(types.number()),
+      visualImpaired: types.optional(types.boolean()),
+      width: types.optional(types.number()),
+      decision: types.optional(StreamDecision$inboundSchema),
+      location: types.optional(
+        MediaContainerWithDecisionLocation$inboundSchema,
+      ),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "DOVIBLCompatID": "doviblCompatID",
+      "DOVIBLPresent": "doviblPresent",
+      "DOVIELPresent": "dovielPresent",
+      "DOVILevel": "doviLevel",
+      "DOVIPresent": "doviPresent",
+      "DOVIProfile": "doviProfile",
+      "DOVIRPUPresent": "dovirpuPresent",
+      "DOVIVersion": "doviVersion",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionStreamFromJSON(
   jsonString: string,
@@ -1351,46 +1412,48 @@ export function mediaContainerWithDecisionStreamFromJSON(
 
 /** @internal */
 export const Decision$inboundSchema: z.ZodType<DecisionOpen, unknown> =
-  openEnums.inboundSchema(Decision);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Decision));
 
 /** @internal */
 export const MediaContainerWithDecisionPart$inboundSchema: z.ZodType<
   MediaContainerWithDecisionPart,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    accessible: types.optional(types.boolean()),
-    audioProfile: types.optional(types.string()),
-    container: types.optional(types.string()),
-    deepAnalysisVersion: types.optional(types.number()),
-    duration: types.optional(types.number()),
-    exists: types.optional(types.boolean()),
-    file: types.optional(types.string()),
-    has64bitOffsets: types.optional(types.boolean()),
-    id: types.number(),
-    indexes: types.optional(types.string()),
-    key: types.string(),
-    optimizedForStreaming: types.optional(types.boolean()),
-    packetLength: types.optional(types.number()),
-    protocol: types.optional(types.string()),
-    requiredBandwidths: types.optional(types.string()),
-    size: types.optional(types.number()),
-    Stream: types.optional(
-      z.array(z.lazy(() => MediaContainerWithDecisionStream$inboundSchema)),
-    ),
-    syncItemId: types.optional(types.number()),
-    syncState: types.optional(types.string()),
-    videoProfile: types.optional(types.string()),
-    decision: types.optional(Decision$inboundSchema),
-    selected: types.optional(types.boolean()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Stream": "stream",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      accessible: types.optional(types.boolean()),
+      audioProfile: types.optional(types.string()),
+      container: types.optional(types.string()),
+      deepAnalysisVersion: types.optional(types.number()),
+      duration: types.optional(types.number()),
+      exists: types.optional(types.boolean()),
+      file: types.optional(types.string()),
+      has64bitOffsets: types.optional(types.boolean()),
+      id: types.number(),
+      indexes: types.optional(types.string()),
+      key: types.string(),
+      optimizedForStreaming: types.optional(types.boolean()),
+      packetLength: types.optional(types.number()),
+      protocol: types.optional(types.string()),
+      requiredBandwidths: types.optional(types.string()),
+      size: types.optional(types.number()),
+      Stream: types.optional(
+        z.array(z.lazy(() => MediaContainerWithDecisionStream$inboundSchema)),
+      ),
+      syncItemId: types.optional(types.number()),
+      syncState: types.optional(types.string()),
+      videoProfile: types.optional(types.string()),
+      decision: types.optional(Decision$inboundSchema),
+      selected: types.optional(types.boolean()),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "Stream": "stream",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionPartFromJSON(
   jsonString: string,
@@ -1406,47 +1469,49 @@ export function mediaContainerWithDecisionPartFromJSON(
 export const MediaContainerWithDecisionMedia$inboundSchema: z.ZodType<
   MediaContainerWithDecisionMedia,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    aspectRatio: types.optional(types.number()),
-    audioChannels: types.optional(types.number()),
-    audioCodec: types.optional(types.string()),
-    audioProfile: types.optional(types.string()),
-    bitrate: types.optional(types.number()),
-    container: types.optional(types.string()),
-    duration: types.optional(types.number()),
-    has64bitOffsets: types.optional(types.boolean()),
-    hasVoiceActivity: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionHasVoiceActivityEnum$inboundSchema,
-      ]),
-    ),
-    height: types.optional(types.number()),
-    id: types.number(),
-    optimizedForStreaming: types.optional(
-      MediaContainerWithDecisionOptimizedForStreaming$inboundSchema,
-    ),
-    Part: types.optional(
-      z.array(z.lazy(() => MediaContainerWithDecisionPart$inboundSchema)),
-    ),
-    selected: types.optional(types.boolean()),
-    uuid: types.optional(types.string()),
-    videoCodec: types.optional(types.string()),
-    videoFrameRate: types.optional(types.string()),
-    videoProfile: types.optional(types.string()),
-    videoResolution: types.optional(types.string()),
-    width: types.optional(types.number()),
-    abr: types.optional(types.boolean()),
-    resourceSession: types.optional(types.string()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Part": "part",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      aspectRatio: types.optional(types.number()),
+      audioChannels: types.optional(types.number()),
+      audioCodec: types.optional(types.string()),
+      audioProfile: types.optional(types.string()),
+      bitrate: types.optional(types.number()),
+      container: types.optional(types.string()),
+      duration: types.optional(types.number()),
+      has64bitOffsets: types.optional(types.boolean()),
+      hasVoiceActivity: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionHasVoiceActivityEnum$inboundSchema,
+        ]),
+      ),
+      height: types.optional(types.number()),
+      id: types.number(),
+      optimizedForStreaming: types.optional(
+        MediaContainerWithDecisionOptimizedForStreaming$inboundSchema,
+      ),
+      Part: types.optional(
+        z.array(z.lazy(() => MediaContainerWithDecisionPart$inboundSchema)),
+      ),
+      selected: types.optional(types.boolean()),
+      uuid: types.optional(types.string()),
+      videoCodec: types.optional(types.string()),
+      videoFrameRate: types.optional(types.string()),
+      videoProfile: types.optional(types.string()),
+      videoResolution: types.optional(types.string()),
+      width: types.optional(types.number()),
+      abr: types.optional(types.boolean()),
+      resourceSession: types.optional(types.string()),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "Part": "part",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionMediaFromJSON(
   jsonString: string,
@@ -1460,15 +1525,20 @@ export function mediaContainerWithDecisionMediaFromJSON(
 
 /** @internal */
 export const MediaContainerWithDecisionSkipChildrenEnum$inboundSchema:
-  z.ZodType<MediaContainerWithDecisionSkipChildrenEnumOpen, unknown> = openEnums
-    .inboundSchema(MediaContainerWithDecisionSkipChildrenEnum);
+  z.ZodType<MediaContainerWithDecisionSkipChildrenEnumOpen, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(MediaContainerWithDecisionSkipChildrenEnum)
+    );
 
 /** @internal */
 export const MediaContainerWithDecisionSkipChildrenUnion$inboundSchema:
-  z.ZodType<MediaContainerWithDecisionSkipChildrenUnion, unknown> = smartUnion([
-    types.boolean(),
-    MediaContainerWithDecisionSkipChildrenEnum$inboundSchema,
-  ]);
+  z.ZodType<MediaContainerWithDecisionSkipChildrenUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        MediaContainerWithDecisionSkipChildrenEnum$inboundSchema,
+      ])
+    );
 
 export function mediaContainerWithDecisionSkipChildrenUnionFromJSON(
   jsonString: string,
@@ -1490,16 +1560,20 @@ export function mediaContainerWithDecisionSkipChildrenUnionFromJSON(
 export const MediaContainerWithDecisionSkipParentEnum$inboundSchema: z.ZodType<
   MediaContainerWithDecisionSkipParentEnumOpen,
   unknown
-> = openEnums.inboundSchema(MediaContainerWithDecisionSkipParentEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MediaContainerWithDecisionSkipParentEnum)
+);
 
 /** @internal */
 export const MediaContainerWithDecisionSkipParentUnion$inboundSchema: z.ZodType<
   MediaContainerWithDecisionSkipParentUnion,
   unknown
-> = smartUnion([
-  types.boolean(),
-  MediaContainerWithDecisionSkipParentEnum$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    types.boolean(),
+    MediaContainerWithDecisionSkipParentEnum$inboundSchema,
+  ])
+);
 
 export function mediaContainerWithDecisionSkipParentUnionFromJSON(
   jsonString: string,
@@ -1518,129 +1592,169 @@ export function mediaContainerWithDecisionSkipParentUnionFromJSON(
 }
 
 /** @internal */
+export const MediaContainerWithDecisionUseOriginalTitleEnum$inboundSchema:
+  z.ZodType<MediaContainerWithDecisionUseOriginalTitleEnumOpen, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(MediaContainerWithDecisionUseOriginalTitleEnum)
+    );
+
+/** @internal */
+export const MediaContainerWithDecisionUseOriginalTitleUnion$inboundSchema:
+  z.ZodType<MediaContainerWithDecisionUseOriginalTitleUnion, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([
+        types.boolean(),
+        MediaContainerWithDecisionUseOriginalTitleEnum$inboundSchema,
+      ])
+    );
+
+export function mediaContainerWithDecisionUseOriginalTitleUnionFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  MediaContainerWithDecisionUseOriginalTitleUnion,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      MediaContainerWithDecisionUseOriginalTitleUnion$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'MediaContainerWithDecisionUseOriginalTitleUnion' from JSON`,
+  );
+}
+
+/** @internal */
 export const MediaContainerWithDecisionMetadatum$inboundSchema: z.ZodType<
   MediaContainerWithDecisionMetadatum,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    title: types.string(),
-    type: types.optional(types.string()),
-    absoluteIndex: types.optional(types.number()),
-    addedAt: types.optional(types.number()),
-    art: types.optional(types.string()),
-    artBlurHash: types.optional(types.string()),
-    audienceRating: types.optional(types.number()),
-    audienceRatingImage: types.optional(types.string()),
-    Autotag: types.optional(z.array(Tag$inboundSchema)),
-    banner: types.optional(types.string()),
-    chapterSource: types.optional(types.string()),
-    childCount: types.optional(types.number()),
-    composite: types.optional(types.string()),
-    contentRating: types.optional(types.string()),
-    Country: types.optional(z.array(Tag$inboundSchema)),
-    Director: types.optional(z.array(Tag$inboundSchema)),
-    distance: types.optional(types.number()),
-    duration: types.optional(types.number()),
-    editionTitle: types.optional(types.string()),
-    enableCreditsMarkerGeneration: types.optional(types.boolean()),
-    Filter: types.optional(z.array(Filter$inboundSchema)),
-    Genre: types.optional(z.array(Tag$inboundSchema)),
-    grandparentArt: types.optional(types.string()),
-    grandparentGuid: types.optional(types.string()),
-    grandparentHero: types.optional(types.string()),
-    grandparentKey: types.optional(types.string()),
-    grandparentRatingKey: types.optional(types.string()),
-    grandparentTheme: types.optional(types.string()),
-    grandparentThumb: types.optional(types.string()),
-    grandparentTitle: types.optional(types.string()),
-    guid: types.optional(types.string()),
-    Guid: types.optional(
-      z.array(z.lazy(() => MediaContainerWithDecisionGuid$inboundSchema)),
-    ),
-    hero: types.optional(types.string()),
-    Image: types.optional(z.array(Image$inboundSchema)),
-    index: types.optional(types.number()),
-    key: types.string(),
-    languageOverride: types.optional(types.string()),
-    lastRatedAt: types.optional(types.number()),
-    lastViewedAt: types.optional(types.number()),
-    leafCount: types.optional(types.number()),
-    librarySectionID: types.optional(types.number()),
-    Media: types.optional(
-      z.array(z.lazy(() => MediaContainerWithDecisionMedia$inboundSchema)),
-    ),
-    musicAnalysisVersion: types.optional(types.number()),
-    originallyAvailableAt: types.optional(types.string()),
-    originalTitle: types.optional(types.string()),
-    parentGuid: types.optional(types.string()),
-    parentHero: types.optional(types.string()),
-    parentIndex: types.optional(types.number()),
-    parentKey: types.optional(types.string()),
-    parentRatingKey: types.optional(types.string()),
-    parentThumb: types.optional(types.string()),
-    parentTitle: types.optional(types.string()),
-    playlistItemID: types.optional(types.number()),
-    primaryExtraKey: types.optional(types.string()),
-    prompt: types.optional(types.string()),
-    rating: types.optional(types.number()),
-    Rating: types.optional(z.array(Tag$inboundSchema)),
-    ratingCount: types.optional(types.number()),
-    ratingImage: types.optional(types.string()),
-    ratingKey: types.optional(types.string()),
-    Role: types.optional(z.array(Tag$inboundSchema)),
-    search: types.optional(types.boolean()),
-    secondary: types.optional(types.boolean()),
-    skipChildren: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionSkipChildrenEnum$inboundSchema,
-      ]),
-    ),
-    skipCount: types.optional(types.number()),
-    skipParent: types.optional(
-      smartUnion([
-        types.boolean(),
-        MediaContainerWithDecisionSkipParentEnum$inboundSchema,
-      ]),
-    ),
-    slug: types.optional(types.string()),
-    Sort: types.optional(z.array(Sort$inboundSchema)),
-    sourceURI: types.optional(types.string()),
-    studio: types.optional(types.string()),
-    subtype: types.optional(types.string()),
-    summary: types.optional(types.string()),
-    tagline: types.optional(types.string()),
-    theme: types.optional(types.string()),
-    thumb: types.optional(types.string()),
-    thumbBlurHash: types.optional(types.string()),
-    titleSort: types.optional(types.string()),
-    updatedAt: types.optional(types.number()),
-    useOriginalTitle: types.optional(types.boolean()),
-    userRating: types.optional(types.number()),
-    viewCount: types.optional(types.number()),
-    viewedLeafCount: types.optional(types.number()),
-    viewOffset: types.optional(types.number()),
-    Writer: types.optional(z.array(Tag$inboundSchema)),
-    year: types.optional(types.number()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Autotag": "autotag",
-    "Country": "country",
-    "Director": "director",
-    "Filter": "filter",
-    "Genre": "genre",
-    "Guid": "guids",
-    "Image": "image",
-    "Media": "media",
-    "Rating": "ratingArray",
-    "Role": "role",
-    "Sort": "sort",
-    "Writer": "writer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      title: types.string(),
+      type: types.optional(types.string()),
+      absoluteIndex: types.optional(types.number()),
+      addedAt: types.optional(types.number()),
+      art: types.optional(types.string()),
+      artBlurHash: types.optional(types.string()),
+      audienceRating: types.optional(types.number()),
+      audienceRatingImage: types.optional(types.string()),
+      Autotag: types.optional(z.array(Tag$inboundSchema)),
+      banner: types.optional(types.string()),
+      chapterSource: types.optional(types.string()),
+      childCount: types.optional(types.number()),
+      composite: types.optional(types.string()),
+      contentRating: types.optional(types.string()),
+      Country: types.optional(z.array(Tag$inboundSchema)),
+      Director: types.optional(z.array(Tag$inboundSchema)),
+      distance: types.optional(types.number()),
+      duration: types.optional(types.number()),
+      editionTitle: types.optional(types.string()),
+      enableCreditsMarkerGeneration: types.optional(types.boolean()),
+      Filter: types.optional(z.array(Filter$inboundSchema)),
+      Genre: types.optional(z.array(Tag$inboundSchema)),
+      grandparentArt: types.optional(types.string()),
+      grandparentGuid: types.optional(types.string()),
+      grandparentHero: types.optional(types.string()),
+      grandparentKey: types.optional(types.string()),
+      grandparentRatingKey: types.optional(types.string()),
+      grandparentTheme: types.optional(types.string()),
+      grandparentThumb: types.optional(types.string()),
+      grandparentTitle: types.optional(types.string()),
+      guid: types.optional(types.string()),
+      Guid: types.optional(
+        z.array(z.lazy(() => MediaContainerWithDecisionGuid$inboundSchema)),
+      ),
+      hero: types.optional(types.string()),
+      Image: types.optional(z.array(Image$inboundSchema)),
+      index: types.optional(types.number()),
+      key: types.string(),
+      languageOverride: types.optional(types.string()),
+      lastRatedAt: types.optional(types.number()),
+      lastViewedAt: types.optional(types.number()),
+      leafCount: types.optional(types.number()),
+      librarySectionID: types.optional(types.number()),
+      Media: types.optional(
+        z.array(z.lazy(() => MediaContainerWithDecisionMedia$inboundSchema)),
+      ),
+      musicAnalysisVersion: types.optional(types.number()),
+      originallyAvailableAt: types.optional(types.string()),
+      originalTitle: types.optional(types.string()),
+      parentGuid: types.optional(types.string()),
+      parentHero: types.optional(types.string()),
+      parentIndex: types.optional(types.number()),
+      parentKey: types.optional(types.string()),
+      parentRatingKey: types.optional(types.string()),
+      parentThumb: types.optional(types.string()),
+      parentTitle: types.optional(types.string()),
+      playlistItemID: types.optional(types.number()),
+      primaryExtraKey: types.optional(types.string()),
+      prompt: types.optional(types.string()),
+      rating: types.optional(types.number()),
+      Rating: types.optional(z.array(Tag$inboundSchema)),
+      ratingCount: types.optional(types.number()),
+      ratingImage: types.optional(types.string()),
+      ratingKey: types.optional(types.string()),
+      Role: types.optional(z.array(Tag$inboundSchema)),
+      search: types.optional(types.boolean()),
+      secondary: types.optional(types.boolean()),
+      skipChildren: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionSkipChildrenEnum$inboundSchema,
+        ]),
+      ),
+      skipCount: types.optional(types.number()),
+      skipParent: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionSkipParentEnum$inboundSchema,
+        ]),
+      ),
+      slug: types.optional(types.string()),
+      Sort: types.optional(z.array(Sort$inboundSchema)),
+      sourceURI: types.optional(types.string()),
+      studio: types.optional(types.string()),
+      subtype: types.optional(types.string()),
+      summary: types.optional(types.string()),
+      tagline: types.optional(types.string()),
+      theme: types.optional(types.string()),
+      thumb: types.optional(types.string()),
+      thumbBlurHash: types.optional(types.string()),
+      titleSort: types.optional(types.string()),
+      updatedAt: types.optional(types.number()),
+      useOriginalTitle: types.optional(
+        smartUnion([
+          types.boolean(),
+          MediaContainerWithDecisionUseOriginalTitleEnum$inboundSchema,
+        ]),
+      ),
+      userRating: types.optional(types.number()),
+      viewCount: types.optional(types.number()),
+      viewedLeafCount: types.optional(types.number()),
+      viewOffset: types.optional(types.number()),
+      Writer: types.optional(z.array(Tag$inboundSchema)),
+      year: types.optional(types.number()),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "Autotag": "autotag",
+      "Country": "country",
+      "Director": "director",
+      "Filter": "filter",
+      "Genre": "genre",
+      "Guid": "guids",
+      "Image": "image",
+      "Media": "media",
+      "Rating": "ratingArray",
+      "Role": "role",
+      "Sort": "sort",
+      "Writer": "writer",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionMetadatumFromJSON(
   jsonString: string,
@@ -1657,28 +1771,30 @@ export function mediaContainerWithDecisionMetadatumFromJSON(
 export const MediaContainerWithDecisionMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithDecisionMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  availableBandwidth: types.optional(types.number()),
-  directPlayDecisionCode: types.optional(types.number()),
-  directPlayDecisionText: types.optional(types.string()),
-  generalDecisionCode: types.optional(types.number()),
-  generalDecisionText: types.optional(types.string()),
-  mdeDecisionCode: types.optional(types.number()),
-  mdeDecisionText: types.optional(types.string()),
-  Metadata: types.optional(
-    z.array(z.lazy(() => MediaContainerWithDecisionMetadatum$inboundSchema)),
-  ),
-  transcodeDecisionCode: types.optional(types.number()),
-  transcodeDecisionText: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    availableBandwidth: types.optional(types.number()),
+    directPlayDecisionCode: types.optional(types.number()),
+    directPlayDecisionText: types.optional(types.string()),
+    generalDecisionCode: types.optional(types.number()),
+    generalDecisionText: types.optional(types.string()),
+    mdeDecisionCode: types.optional(types.number()),
+    mdeDecisionText: types.optional(types.string()),
+    Metadata: types.optional(
+      z.array(z.lazy(() => MediaContainerWithDecisionMetadatum$inboundSchema)),
+    ),
+    transcodeDecisionCode: types.optional(types.number()),
+    transcodeDecisionText: types.optional(types.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionMediaContainerFromJSON(
   jsonString: string,
@@ -1700,15 +1816,17 @@ export function mediaContainerWithDecisionMediaContainerFromJSON(
 export const MediaContainerWithDecision$inboundSchema: z.ZodType<
   MediaContainerWithDecision,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithDecisionMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithDecisionMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithDecisionFromJSON(
   jsonString: string,

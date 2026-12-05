@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { smartUnion } from "../../types/smartUnion.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -135,7 +135,7 @@ export type GetItemArtworkResponse =
 /** @internal */
 export const GetItemArtworkElement$outboundSchema: z.ZodEnum<
   typeof GetItemArtworkElement
-> = z.enum(GetItemArtworkElement);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(GetItemArtworkElement));
 
 /** @internal */
 export type GetItemArtworkRequest$Outbound = {
@@ -159,35 +159,39 @@ export type GetItemArtworkRequest$Outbound = {
 export const GetItemArtworkRequest$outboundSchema: z.ZodType<
   GetItemArtworkRequest$Outbound,
   GetItemArtworkRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  ids: z.string(),
-  element: GetItemArtworkElement$outboundSchema,
-  timestamp: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    ids: z.string(),
+    element: GetItemArtworkElement$outboundSchema,
+    timestamp: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getItemArtworkRequestToJSON(
   getItemArtworkRequest: GetItemArtworkRequest,
@@ -201,10 +205,12 @@ export function getItemArtworkRequestToJSON(
 export const GetItemArtworkResponse$inboundSchema: z.ZodType<
   GetItemArtworkResponse,
   unknown
-> = smartUnion([
-  z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-  z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+  ])
+);
 
 export function getItemArtworkResponseFromJSON(
   jsonString: string,

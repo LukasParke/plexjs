@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,25 +43,29 @@ export type NotificationContainer = {
 export const NotificationContainer$inboundSchema: z.ZodType<
   NotificationContainer,
   unknown
-> = z.object({
-  type: types.optional(types.string()),
-  PlaySessionStateNotification: types.optional(
-    z.array(PlaySessionStateNotification$inboundSchema),
-  ),
-  ReachabilityNotification: types.optional(
-    z.array(ReachabilityNotification$inboundSchema),
-  ),
-  size: types.optional(types.number()),
-  StatusNotification: types.optional(z.array(StatusNotification$inboundSchema)),
-  TimelineEntry: types.optional(z.array(TimelineEntry$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "PlaySessionStateNotification": "playSessionStateNotification",
-    "ReachabilityNotification": "reachabilityNotification",
-    "StatusNotification": "statusNotification",
-    "TimelineEntry": "timelineEntry",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.optional(types.string()),
+    PlaySessionStateNotification: types.optional(
+      z.array(PlaySessionStateNotification$inboundSchema),
+    ),
+    ReachabilityNotification: types.optional(
+      z.array(ReachabilityNotification$inboundSchema),
+    ),
+    size: types.optional(types.number()),
+    StatusNotification: types.optional(
+      z.array(StatusNotification$inboundSchema),
+    ),
+    TimelineEntry: types.optional(z.array(TimelineEntry$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "PlaySessionStateNotification": "playSessionStateNotification",
+      "ReachabilityNotification": "reachabilityNotification",
+      "StatusNotification": "statusNotification",
+      "TimelineEntry": "timelineEntry",
+    });
+  })
+);
 
 export function notificationContainerFromJSON(
   jsonString: string,

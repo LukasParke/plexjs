@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -57,20 +58,22 @@ export type MediaContainerWithArtwork = {
 /** @internal */
 export const MediaContainerWithArtworkType$inboundSchema: z.ZodEnum<
   typeof MediaContainerWithArtworkType
-> = z.enum(MediaContainerWithArtworkType);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(MediaContainerWithArtworkType));
 
 /** @internal */
 export const MediaContainerWithArtworkMetadatum$inboundSchema: z.ZodType<
   MediaContainerWithArtworkMetadatum,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    title: types.optional(types.string()),
-    type: types.optional(MediaContainerWithArtworkType$inboundSchema),
-    key: types.optional(types.string()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(MediaContainerWithArtworkType$inboundSchema),
+      key: types.optional(types.string()),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  )
 );
 
 export function mediaContainerWithArtworkMetadatumFromJSON(
@@ -88,19 +91,21 @@ export function mediaContainerWithArtworkMetadatumFromJSON(
 export const MediaContainerWithArtworkMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithArtworkMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Metadata: types.optional(
-    z.array(z.lazy(() => MediaContainerWithArtworkMetadatum$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Metadata: types.optional(
+      z.array(z.lazy(() => MediaContainerWithArtworkMetadatum$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function mediaContainerWithArtworkMediaContainerFromJSON(
   jsonString: string,
@@ -122,15 +127,17 @@ export function mediaContainerWithArtworkMediaContainerFromJSON(
 export const MediaContainerWithArtwork$inboundSchema: z.ZodType<
   MediaContainerWithArtwork,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithArtworkMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithArtworkMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithArtworkFromJSON(
   jsonString: string,

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
@@ -35,4 +36,4 @@ export type MediaTypeStringOpen = OpenEnum<typeof MediaTypeString>;
 export const MediaTypeString$inboundSchema: z.ZodType<
   MediaTypeStringOpen,
   unknown
-> = openEnums.inboundSchema(MediaTypeString);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(MediaTypeString));

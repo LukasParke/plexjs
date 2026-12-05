@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type ModifyPlaylistGeneratorGlobals = {
@@ -157,9 +158,11 @@ export type ModifyPlaylistGeneratorLocation$Outbound = {
 export const ModifyPlaylistGeneratorLocation$outboundSchema: z.ZodType<
   ModifyPlaylistGeneratorLocation$Outbound,
   ModifyPlaylistGeneratorLocation
-> = z.object({
-  uri: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uri: z.string().optional(),
+  })
+);
 
 export function modifyPlaylistGeneratorLocationToJSON(
   modifyPlaylistGeneratorLocation: ModifyPlaylistGeneratorLocation,
@@ -174,7 +177,7 @@ export function modifyPlaylistGeneratorLocationToJSON(
 /** @internal */
 export const ModifyPlaylistGeneratorScope$outboundSchema: z.ZodEnum<
   typeof ModifyPlaylistGeneratorScope
-> = z.enum(ModifyPlaylistGeneratorScope);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ModifyPlaylistGeneratorScope));
 
 /** @internal */
 export type ModifyPlaylistGeneratorPolicy$Outbound = {
@@ -187,11 +190,13 @@ export type ModifyPlaylistGeneratorPolicy$Outbound = {
 export const ModifyPlaylistGeneratorPolicy$outboundSchema: z.ZodType<
   ModifyPlaylistGeneratorPolicy$Outbound,
   ModifyPlaylistGeneratorPolicy
-> = z.object({
-  scope: ModifyPlaylistGeneratorScope$outboundSchema.optional(),
-  unwatched: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  value: z.int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    scope: ModifyPlaylistGeneratorScope$outboundSchema.optional(),
+    unwatched: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    value: z.int().optional(),
+  })
+);
 
 export function modifyPlaylistGeneratorPolicyToJSON(
   modifyPlaylistGeneratorPolicy: ModifyPlaylistGeneratorPolicy,
@@ -218,21 +223,24 @@ export type ModifyPlaylistGeneratorItem$Outbound = {
 export const ModifyPlaylistGeneratorItem$outboundSchema: z.ZodType<
   ModifyPlaylistGeneratorItem$Outbound,
   ModifyPlaylistGeneratorItem
-> = z.object({
-  title: z.string().optional(),
-  type: z.int().optional(),
-  location: z.lazy(() => ModifyPlaylistGeneratorLocation$outboundSchema)
-    .optional(),
-  locationID: z.int().optional(),
-  policy: z.lazy(() => ModifyPlaylistGeneratorPolicy$outboundSchema).optional(),
-  target: z.string().optional(),
-  targetTagID: z.int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    location: "Location",
-    policy: "Policy",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string().optional(),
+    type: z.int().optional(),
+    location: z.lazy(() => ModifyPlaylistGeneratorLocation$outboundSchema)
+      .optional(),
+    locationID: z.int().optional(),
+    policy: z.lazy(() => ModifyPlaylistGeneratorPolicy$outboundSchema)
+      .optional(),
+    target: z.string().optional(),
+    targetTagID: z.int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      location: "Location",
+      policy: "Policy",
+    });
+  })
+);
 
 export function modifyPlaylistGeneratorItemToJSON(
   modifyPlaylistGeneratorItem: ModifyPlaylistGeneratorItem,
@@ -266,36 +274,40 @@ export type ModifyPlaylistGeneratorRequest$Outbound = {
 export const ModifyPlaylistGeneratorRequest$outboundSchema: z.ZodType<
   ModifyPlaylistGeneratorRequest$Outbound,
   ModifyPlaylistGeneratorRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  playlistId: z.int(),
-  generatorId: z.int(),
-  item: z.lazy(() => ModifyPlaylistGeneratorItem$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    item: "Item",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    playlistId: z.int(),
+    generatorId: z.int(),
+    item: z.lazy(() => ModifyPlaylistGeneratorItem$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      item: "Item",
+    });
+  })
+);
 
 export function modifyPlaylistGeneratorRequestToJSON(
   modifyPlaylistGeneratorRequest: ModifyPlaylistGeneratorRequest,

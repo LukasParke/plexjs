@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -438,12 +439,14 @@ export type PostUsersSignInDataRequestBody$Outbound = {
 export const PostUsersSignInDataRequestBody$outboundSchema: z.ZodType<
   PostUsersSignInDataRequestBody$Outbound,
   PostUsersSignInDataRequestBody
-> = z.object({
-  login: z.string(),
-  password: z.string(),
-  rememberMe: z.boolean().default(false),
-  verificationCode: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    login: z.string(),
+    password: z.string(),
+    rememberMe: z.boolean().default(false),
+    verificationCode: z.string().optional(),
+  })
+);
 
 export function postUsersSignInDataRequestBodyToJSON(
   postUsersSignInDataRequestBody: PostUsersSignInDataRequestBody,
@@ -475,35 +478,39 @@ export type PostUsersSignInDataRequest$Outbound = {
 export const PostUsersSignInDataRequest$outboundSchema: z.ZodType<
   PostUsersSignInDataRequest$Outbound,
   PostUsersSignInDataRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  requestBody: z.lazy(() => PostUsersSignInDataRequestBody$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    requestBody: z.lazy(() => PostUsersSignInDataRequestBody$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postUsersSignInDataRequestToJSON(
   postUsersSignInDataRequest: PostUsersSignInDataRequest,
@@ -517,22 +524,27 @@ export function postUsersSignInDataRequestToJSON(
 export const MailingListStatus$inboundSchema: z.ZodType<
   MailingListStatusOpen,
   unknown
-> = openEnums.inboundSchema(MailingListStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(MailingListStatus)
+);
 
 /** @internal */
 export const ServiceStatus$inboundSchema: z.ZodType<
   ServiceStatusOpen,
   unknown
-> = openEnums.inboundSchema(ServiceStatus);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ServiceStatus));
 
 /** @internal */
-export const Service$inboundSchema: z.ZodType<Service, unknown> = z.object({
-  endpoint: types.string(),
-  identifier: types.string(),
-  secret: types.nullable(types.string()),
-  status: ServiceStatus$inboundSchema,
-  token: types.nullable(types.string()),
-});
+export const Service$inboundSchema: z.ZodType<Service, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      endpoint: types.string(),
+      identifier: types.string(),
+      secret: types.nullable(types.string()),
+      status: ServiceStatus$inboundSchema,
+      token: types.nullable(types.string()),
+    })
+  );
 
 export function serviceFromJSON(
   jsonString: string,
@@ -548,18 +560,22 @@ export function serviceFromJSON(
 export const SubscriptionStatus1$inboundSchema: z.ZodType<
   SubscriptionStatus1Open,
   unknown
-> = openEnums.inboundSchema(SubscriptionStatus1);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SubscriptionStatus1)
+);
 
 /** @internal */
-export const Subscription1$inboundSchema: z.ZodType<Subscription1, unknown> = z
-  .object({
-    active: types.optional(types.boolean()),
-    features: types.optional(z.array(types.string())),
-    paymentService: z.nullable(types.string()).optional(),
-    plan: z.nullable(types.string()).optional(),
-    status: types.optional(SubscriptionStatus1$inboundSchema),
-    subscribedAt: z.nullable(types.string()).optional(),
-  });
+export const Subscription1$inboundSchema: z.ZodType<Subscription1, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: types.optional(types.boolean()),
+      features: types.optional(z.array(types.string())),
+      paymentService: z.nullable(types.string()).optional(),
+      plan: z.nullable(types.string()).optional(),
+      status: types.optional(SubscriptionStatus1$inboundSchema),
+      subscribedAt: z.nullable(types.string()).optional(),
+    })
+  );
 
 export function subscription1FromJSON(
   jsonString: string,
@@ -575,18 +591,22 @@ export function subscription1FromJSON(
 export const SubscriptionStatus2$inboundSchema: z.ZodType<
   SubscriptionStatus2Open,
   unknown
-> = openEnums.inboundSchema(SubscriptionStatus2);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SubscriptionStatus2)
+);
 
 /** @internal */
-export const Subscription2$inboundSchema: z.ZodType<Subscription2, unknown> = z
-  .object({
-    active: types.optional(types.boolean()),
-    features: types.optional(z.array(types.string())),
-    paymentService: z.nullable(types.string()).optional(),
-    plan: z.nullable(types.string()).optional(),
-    status: types.optional(SubscriptionStatus2$inboundSchema),
-    subscribedAt: z.nullable(types.string()).optional(),
-  });
+export const Subscription2$inboundSchema: z.ZodType<Subscription2, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      active: types.optional(types.boolean()),
+      features: types.optional(z.array(types.string())),
+      paymentService: z.nullable(types.string()).optional(),
+      plan: z.nullable(types.string()).optional(),
+      status: types.optional(SubscriptionStatus2$inboundSchema),
+      subscribedAt: z.nullable(types.string()).optional(),
+    })
+  );
 
 export function subscription2FromJSON(
   jsonString: string,
@@ -602,7 +622,7 @@ export function subscription2FromJSON(
 export const InternalPaymentMethod$inboundSchema: z.ZodType<
   InternalPaymentMethod,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function internalPaymentMethodFromJSON(
   jsonString: string,
@@ -615,10 +635,13 @@ export function internalPaymentMethodFromJSON(
 }
 
 /** @internal */
-export const Billing$inboundSchema: z.ZodType<Billing, unknown> = z.object({
-  internalPaymentMethod: z.lazy(() => InternalPaymentMethod$inboundSchema),
-  paymentMethodId: types.nullable(types.number()),
-});
+export const Billing$inboundSchema: z.ZodType<Billing, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      internalPaymentMethod: z.lazy(() => InternalPaymentMethod$inboundSchema),
+      paymentMethodId: types.nullable(types.number()),
+    })
+  );
 
 export function billingFromJSON(
   jsonString: string,
@@ -634,29 +657,33 @@ export function billingFromJSON(
 export const PostUsersSignInDataState$inboundSchema: z.ZodType<
   PostUsersSignInDataStateOpen,
   unknown
-> = openEnums.inboundSchema(PostUsersSignInDataState);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PostUsersSignInDataState)
+);
 
 /** @internal */
 export const PastSubscription$inboundSchema: z.ZodType<
   PastSubscription,
   unknown
-> = z.object({
-  type: types.string(),
-  billing: z.lazy(() => Billing$inboundSchema),
-  canceled: types.boolean().default(false),
-  canConvert: types.boolean().default(false),
-  canDowngrade: types.boolean().default(false),
-  canReactivate: types.boolean().default(false),
-  canUpgrade: types.boolean().default(false),
-  endsAt: types.nullable(types.number()),
-  gracePeriod: types.boolean().default(false),
-  id: types.nullable(types.string()),
-  mode: types.nullable(types.string()),
-  onHold: types.boolean().default(false),
-  renewsAt: types.nullable(types.number()),
-  state: PostUsersSignInDataState$inboundSchema,
-  transfer: types.nullable(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.string(),
+    billing: z.lazy(() => Billing$inboundSchema),
+    canceled: types.boolean().default(false),
+    canConvert: types.boolean().default(false),
+    canDowngrade: types.boolean().default(false),
+    canReactivate: types.boolean().default(false),
+    canUpgrade: types.boolean().default(false),
+    endsAt: types.nullable(types.number()),
+    gracePeriod: types.boolean().default(false),
+    id: types.nullable(types.string()),
+    mode: types.nullable(types.string()),
+    onHold: types.boolean().default(false),
+    renewsAt: types.nullable(types.number()),
+    state: PostUsersSignInDataState$inboundSchema,
+    transfer: types.nullable(types.string()),
+  })
+);
 
 export function pastSubscriptionFromJSON(
   jsonString: string,
@@ -669,7 +696,8 @@ export function pastSubscriptionFromJSON(
 }
 
 /** @internal */
-export const Trial$inboundSchema: z.ZodType<Trial, unknown> = z.object({});
+export const Trial$inboundSchema: z.ZodType<Trial, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function trialFromJSON(
   jsonString: string,
@@ -685,56 +713,58 @@ export function trialFromJSON(
 export const UserPlexAccount$inboundSchema: z.ZodType<
   UserPlexAccount,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    title: types.string(),
-    adsConsent: z.nullable(types.boolean()).optional(),
-    adsConsentReminderAt: z.nullable(types.number()).optional(),
-    adsConsentSetAt: z.nullable(types.number()).optional(),
-    anonymous: z.nullable(types.boolean().default(false)),
-    attributionPartner: z.nullable(types.string()).optional(),
-    authToken: types.string(),
-    backupCodesCreated: types.boolean().default(false),
-    confirmed: types.boolean().default(false),
-    country: types.optional(types.string()),
-    email: types.string(),
-    emailOnlyAuth: types.boolean().default(false),
-    entitlements: types.optional(z.array(types.string())),
-    experimentalFeatures: types.boolean().default(false),
-    friendlyName: types.string(),
-    guest: types.boolean().default(false),
-    hasPassword: types.boolean().default(true),
-    home: types.boolean().default(false),
-    homeAdmin: types.boolean().default(false),
-    homeSize: types.optional(types.number()),
-    id: types.number(),
-    joinedAt: types.number(),
-    locale: z.nullable(types.string()).optional(),
-    mailingListActive: types.boolean().default(false),
-    mailingListStatus: types.optional(MailingListStatus$inboundSchema),
-    maxHomeSize: types.optional(types.number()),
-    pin: types.optional(types.string()),
-    profile: types.optional(shared.UserProfile$inboundSchema),
-    protected: types.boolean().default(false),
-    rememberExpiresAt: types.optional(types.number()),
-    restricted: types.boolean().default(false),
-    roles: types.optional(z.array(types.string())),
-    scrobbleTypes: types.optional(types.string()),
-    services: types.optional(z.array(z.lazy(() => Service$inboundSchema))),
-    subscription: types.optional(z.lazy(() => Subscription1$inboundSchema)),
-    subscriptionDescription: z.nullable(types.string()).optional(),
-    subscriptions: types.optional(
-      z.array(z.lazy(() => Subscription2$inboundSchema)),
-    ),
-    thumb: types.optional(types.string()),
-    twoFactorEnabled: types.boolean().default(false),
-    username: types.string(),
-    uuid: types.string(),
-    pastSubscriptions: z.array(z.lazy(() => PastSubscription$inboundSchema)),
-    trials: z.array(z.lazy(() => Trial$inboundSchema)),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      title: types.string(),
+      adsConsent: z.nullable(types.boolean()).optional(),
+      adsConsentReminderAt: z.nullable(types.number()).optional(),
+      adsConsentSetAt: z.nullable(types.number()).optional(),
+      anonymous: z.nullable(types.boolean().default(false)),
+      attributionPartner: z.nullable(types.string()).optional(),
+      authToken: types.string(),
+      backupCodesCreated: types.boolean().default(false),
+      confirmed: types.boolean().default(false),
+      country: types.optional(types.string()),
+      email: types.string(),
+      emailOnlyAuth: types.boolean().default(false),
+      entitlements: types.optional(z.array(types.string())),
+      experimentalFeatures: types.boolean().default(false),
+      friendlyName: types.string(),
+      guest: types.boolean().default(false),
+      hasPassword: types.boolean().default(true),
+      home: types.boolean().default(false),
+      homeAdmin: types.boolean().default(false),
+      homeSize: types.optional(types.number()),
+      id: types.number(),
+      joinedAt: types.number(),
+      locale: z.nullable(types.string()).optional(),
+      mailingListActive: types.boolean().default(false),
+      mailingListStatus: types.optional(MailingListStatus$inboundSchema),
+      maxHomeSize: types.optional(types.number()),
+      pin: types.optional(types.string()),
+      profile: types.optional(shared.UserProfile$inboundSchema),
+      protected: types.boolean().default(false),
+      rememberExpiresAt: types.optional(types.number()),
+      restricted: types.boolean().default(false),
+      roles: types.optional(z.array(types.string())),
+      scrobbleTypes: types.optional(types.string()),
+      services: types.optional(z.array(z.lazy(() => Service$inboundSchema))),
+      subscription: types.optional(z.lazy(() => Subscription1$inboundSchema)),
+      subscriptionDescription: z.nullable(types.string()).optional(),
+      subscriptions: types.optional(
+        z.array(z.lazy(() => Subscription2$inboundSchema)),
+      ),
+      thumb: types.optional(types.string()),
+      twoFactorEnabled: types.boolean().default(false),
+      username: types.string(),
+      uuid: types.string(),
+      pastSubscriptions: z.array(z.lazy(() => PastSubscription$inboundSchema)),
+      trials: z.array(z.lazy(() => Trial$inboundSchema)),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  )
 );
 
 export function userPlexAccountFromJSON(

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type UpdateItemsGlobals = {
@@ -189,57 +190,61 @@ export type UpdateItemsRequest$Outbound = {
 export const UpdateItemsRequest$outboundSchema: z.ZodType<
   UpdateItemsRequest$Outbound,
   UpdateItemsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  sectionId: z.string(),
-  mediaType: z.string().optional(),
-  filters: z.string().optional(),
-  fieldValue: z.string().optional(),
-  fieldLocked: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  titleValue: z.string().optional(),
-  artistTitleValue: z.string().optional(),
-  artistTitleId: z.string().optional(),
-  albumTitleValue: z.string().optional(),
-  albumTitleId: z.string().optional(),
-  tagtypeIdxTagTag: z.string().optional(),
-  tagtypeIdxTaggingObject: z.string().optional(),
-  tagtypeTagTag: z.string().optional(),
-  tagtypeTag: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    fieldValue: "field.value",
-    fieldLocked: "field.locked",
-    titleValue: "title.value",
-    artistTitleValue: "artist.title.value",
-    artistTitleId: "artist.title.id",
-    albumTitleValue: "album.title.value",
-    albumTitleId: "album.title.id",
-    tagtypeIdxTagTag: "tagtype[idx].tag.tag",
-    tagtypeIdxTaggingObject: "tagtype[idx].tagging.object",
-    tagtypeTagTag: "tagtype[].tag.tag-",
-    tagtypeTag: "tagtype[].tag",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    sectionId: z.string(),
+    mediaType: z.string().optional(),
+    filters: z.string().optional(),
+    fieldValue: z.string().optional(),
+    fieldLocked: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    titleValue: z.string().optional(),
+    artistTitleValue: z.string().optional(),
+    artistTitleId: z.string().optional(),
+    albumTitleValue: z.string().optional(),
+    albumTitleId: z.string().optional(),
+    tagtypeIdxTagTag: z.string().optional(),
+    tagtypeIdxTaggingObject: z.string().optional(),
+    tagtypeTagTag: z.string().optional(),
+    tagtypeTag: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      fieldValue: "field.value",
+      fieldLocked: "field.locked",
+      titleValue: "title.value",
+      artistTitleValue: "artist.title.value",
+      artistTitleId: "artist.title.id",
+      albumTitleValue: "album.title.value",
+      albumTitleId: "album.title.id",
+      tagtypeIdxTagTag: "tagtype[idx].tag.tag",
+      tagtypeIdxTaggingObject: "tagtype[idx].tagging.object",
+      tagtypeTagTag: "tagtype[].tag.tag-",
+      tagtypeTag: "tagtype[].tag",
+    });
+  })
+);
 
 export function updateItemsRequestToJSON(
   updateItemsRequest: UpdateItemsRequest,

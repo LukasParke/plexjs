@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -15,12 +15,14 @@ export type MediaGrabber = {
 };
 
 /** @internal */
-export const MediaGrabber$inboundSchema: z.ZodType<MediaGrabber, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    identifier: types.optional(types.string()),
-    protocol: types.optional(types.string()),
-  });
+export const MediaGrabber$inboundSchema: z.ZodType<MediaGrabber, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      identifier: types.optional(types.string()),
+      protocol: types.optional(types.string()),
+    })
+  );
 
 export function mediaGrabberFromJSON(
   jsonString: string,

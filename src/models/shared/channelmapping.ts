@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -17,12 +17,14 @@ export type ChannelMapping = {
 
 /** @internal */
 export const ChannelMapping$inboundSchema: z.ZodType<ChannelMapping, unknown> =
-  z.object({
-    channelKey: types.optional(types.string()),
-    deviceIdentifier: types.optional(types.string()),
-    enabled: types.optional(types.string()),
-    lineupIdentifier: types.optional(types.string()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      channelKey: types.optional(types.string()),
+      deviceIdentifier: types.optional(types.string()),
+      enabled: types.optional(types.string()),
+      lineupIdentifier: types.optional(types.string()),
+    })
+  );
 
 export function channelMappingFromJSON(
   jsonString: string,

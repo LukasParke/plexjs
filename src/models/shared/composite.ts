@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * The image type
@@ -77,15 +78,16 @@ export type Composite = {
 };
 
 /** @internal */
-export const Format$outboundSchema: z.ZodEnum<typeof Format> = z.enum(Format);
+export const Format$outboundSchema: z.ZodEnum<typeof Format> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Format));
 
 /** @internal */
-export const Crop$outboundSchema: z.ZodEnum<typeof Crop> = z.enum(Crop);
+export const Crop$outboundSchema: z.ZodEnum<typeof Crop> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Crop));
 
 /** @internal */
-export const MediaEnum$outboundSchema: z.ZodEnum<typeof MediaEnum> = z.enum(
-  MediaEnum,
-);
+export const MediaEnum$outboundSchema: z.ZodEnum<typeof MediaEnum> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(MediaEnum));
 
 /** @internal */
 export type Composite$Outbound = {
@@ -106,19 +108,21 @@ export type Composite$Outbound = {
 export const Composite$outboundSchema: z.ZodType<
   Composite$Outbound,
   Composite
-> = z.object({
-  type: z.int().optional(),
-  format: Format$outboundSchema.optional(),
-  backgroundColor: z.string().optional(),
-  border: z.int().optional(),
-  cols: z.int().optional(),
-  crop: Crop$outboundSchema.optional(),
-  height: z.int().optional(),
-  media: MediaEnum$outboundSchema.optional(),
-  repeat: z.boolean().optional(),
-  rows: z.int().optional(),
-  width: z.int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.int().optional(),
+    format: Format$outboundSchema.optional(),
+    backgroundColor: z.string().optional(),
+    border: z.int().optional(),
+    cols: z.int().optional(),
+    crop: Crop$outboundSchema.optional(),
+    height: z.int().optional(),
+    media: MediaEnum$outboundSchema.optional(),
+    repeat: z.boolean().optional(),
+    rows: z.int().optional(),
+    width: z.int().optional(),
+  })
+);
 
 export function compositeToJSON(composite: Composite): string {
   return JSON.stringify(Composite$outboundSchema.parse(composite));

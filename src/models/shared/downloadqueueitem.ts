@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -93,12 +93,13 @@ export type DownloadQueueItem = {
 export const DownloadQueueItemStatus$inboundSchema: z.ZodType<
   DownloadQueueItemStatusOpen,
   unknown
-> = openEnums.inboundSchema(DownloadQueueItemStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DownloadQueueItemStatus)
+);
 
 /** @internal */
-export const Transcode$inboundSchema: z.ZodType<Transcode, unknown> = z.object(
-  {},
-);
+export const Transcode$inboundSchema: z.ZodType<Transcode, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function transcodeFromJSON(
   jsonString: string,
@@ -114,21 +115,23 @@ export function transcodeFromJSON(
 export const DownloadQueueItem$inboundSchema: z.ZodType<
   DownloadQueueItem,
   unknown
-> = z.object({
-  DecisionResult: types.optional(DecisionResult$inboundSchema),
-  error: types.optional(types.string()),
-  id: types.optional(types.number()),
-  key: types.optional(types.string()),
-  queueId: types.optional(types.number()),
-  status: types.optional(DownloadQueueItemStatus$inboundSchema),
-  transcode: types.optional(z.lazy(() => Transcode$inboundSchema)),
-  TranscodeSession: types.optional(TranscodeSession$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "DecisionResult": "decisionResult",
-    "TranscodeSession": "transcodeSession",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    DecisionResult: types.optional(DecisionResult$inboundSchema),
+    error: types.optional(types.string()),
+    id: types.optional(types.number()),
+    key: types.optional(types.string()),
+    queueId: types.optional(types.number()),
+    status: types.optional(DownloadQueueItemStatus$inboundSchema),
+    transcode: types.optional(z.lazy(() => Transcode$inboundSchema)),
+    TranscodeSession: types.optional(TranscodeSession$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "DecisionResult": "decisionResult",
+      "TranscodeSession": "transcodeSession",
+    });
+  })
+);
 
 export function downloadQueueItemFromJSON(
   jsonString: string,

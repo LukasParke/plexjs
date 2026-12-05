@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -24,11 +24,13 @@ export type AuthTokenResponse = {
 export const AuthTokenResponse$inboundSchema: z.ZodType<
   AuthTokenResponse,
   unknown
-> = z.object({
-  authToken: types.optional(types.string()),
-  clientIdentifier: types.optional(types.string()),
-  jwt: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authToken: types.optional(types.string()),
+    clientIdentifier: types.optional(types.string()),
+    jwt: types.optional(types.string()),
+  })
+);
 
 export function authTokenResponseFromJSON(
   jsonString: string,

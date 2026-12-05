@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -24,15 +24,17 @@ export type Connection = {
 };
 
 /** @internal */
-export const Connection$inboundSchema: z.ZodType<Connection, unknown> = z
-  .object({
-    address: types.optional(types.string()),
-    local: types.optional(types.boolean()),
-    port: types.optional(types.number()),
-    protocol: types.optional(types.string()),
-    relay: types.optional(types.boolean()),
-    uri: types.optional(types.string()),
-  });
+export const Connection$inboundSchema: z.ZodType<Connection, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      address: types.optional(types.string()),
+      local: types.optional(types.boolean()),
+      port: types.optional(types.number()),
+      protocol: types.optional(types.string()),
+      relay: types.optional(types.boolean()),
+      uri: types.optional(types.string()),
+    })
+  );
 
 export function connectionFromJSON(
   jsonString: string,

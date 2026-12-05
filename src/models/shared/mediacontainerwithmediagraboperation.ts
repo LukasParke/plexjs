@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,20 +42,22 @@ export type MediaContainerWithMediaGrabOperation = {
 
 /** @internal */
 export const MediaContainerWithMediaGrabOperationMediaContainer$inboundSchema:
-  z.ZodType<MediaContainerWithMediaGrabOperationMediaContainer, unknown> = z
-    .object({
-      identifier: types.optional(types.string()),
-      offset: types.optional(types.number()),
-      size: types.optional(types.number()),
-      totalSize: types.optional(types.number()),
-      MediaGrabOperation: types.optional(
-        z.array(MediaGrabOperation$inboundSchema),
-      ),
-    }).transform((v) => {
-      return remap$(v, {
-        "MediaGrabOperation": "mediaGrabOperation",
-      });
-    });
+  z.ZodType<MediaContainerWithMediaGrabOperationMediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        MediaGrabOperation: types.optional(
+          z.array(MediaGrabOperation$inboundSchema),
+        ),
+      }).transform((v) => {
+        return remap$(v, {
+          "MediaGrabOperation": "mediaGrabOperation",
+        });
+      })
+    );
 
 export function mediaContainerWithMediaGrabOperationMediaContainerFromJSON(
   jsonString: string,
@@ -77,17 +79,17 @@ export function mediaContainerWithMediaGrabOperationMediaContainerFromJSON(
 export const MediaContainerWithMediaGrabOperation$inboundSchema: z.ZodType<
   MediaContainerWithMediaGrabOperation,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(z.lazy(() =>
       MediaContainerWithMediaGrabOperationMediaContainer$inboundSchema
-    ),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+    )),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithMediaGrabOperationFromJSON(
   jsonString: string,

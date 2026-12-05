@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -32,22 +32,24 @@ export type TranscodeSession = {
 export const TranscodeSession$inboundSchema: z.ZodType<
   TranscodeSession,
   unknown
-> = z.object({
-  complete: types.optional(types.boolean()),
-  context: types.optional(types.string()),
-  duration: types.optional(types.number()),
-  error: types.optional(types.boolean()),
-  key: types.optional(types.string()),
-  progress: types.optional(types.number()),
-  protocol: types.optional(types.string()),
-  size: types.optional(types.number()),
-  sourceAudioCodec: types.optional(types.string()),
-  sourceVideoCodec: types.optional(types.string()),
-  speed: types.optional(types.number()),
-  throttled: types.optional(types.boolean()),
-  transcodeHwFullPipeline: types.optional(types.boolean()),
-  transcodeHwRequested: types.optional(types.boolean()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    complete: types.optional(types.boolean()),
+    context: types.optional(types.string()),
+    duration: types.optional(types.number()),
+    error: types.optional(types.boolean()),
+    key: types.optional(types.string()),
+    progress: types.optional(types.number()),
+    protocol: types.optional(types.string()),
+    size: types.optional(types.number()),
+    sourceAudioCodec: types.optional(types.string()),
+    sourceVideoCodec: types.optional(types.string()),
+    speed: types.optional(types.number()),
+    throttled: types.optional(types.boolean()),
+    transcodeHwFullPipeline: types.optional(types.boolean()),
+    transcodeHwRequested: types.optional(types.boolean()),
+  })
+);
 
 export function transcodeSessionFromJSON(
   jsonString: string,

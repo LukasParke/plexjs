@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -80,36 +81,39 @@ export type Part = {
 };
 
 /** @internal */
-export const Part$inboundSchema: z.ZodType<Part, unknown> = collectExtraKeys$(
-  z.object({
-    accessible: types.optional(types.boolean()),
-    audioProfile: types.optional(types.string()),
-    container: types.optional(types.string()),
-    deepAnalysisVersion: types.optional(types.number()),
-    duration: types.optional(types.number()),
-    exists: types.optional(types.boolean()),
-    file: types.optional(types.string()),
-    has64bitOffsets: types.optional(types.boolean()),
-    id: types.number(),
-    indexes: types.optional(types.string()),
-    key: types.string(),
-    optimizedForStreaming: types.optional(types.boolean()),
-    packetLength: types.optional(types.number()),
-    protocol: types.optional(types.string()),
-    requiredBandwidths: types.optional(types.string()),
-    size: types.optional(types.number()),
-    Stream: types.optional(z.array(Stream$inboundSchema)),
-    syncItemId: types.optional(types.number()),
-    syncState: types.optional(types.string()),
-    videoProfile: types.optional(types.string()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Stream": "stream",
-  });
-});
+export const Part$inboundSchema: z.ZodType<Part, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        accessible: types.optional(types.boolean()),
+        audioProfile: types.optional(types.string()),
+        container: types.optional(types.string()),
+        deepAnalysisVersion: types.optional(types.number()),
+        duration: types.optional(types.number()),
+        exists: types.optional(types.boolean()),
+        file: types.optional(types.string()),
+        has64bitOffsets: types.optional(types.boolean()),
+        id: types.number(),
+        indexes: types.optional(types.string()),
+        key: types.string(),
+        optimizedForStreaming: types.optional(types.boolean()),
+        packetLength: types.optional(types.number()),
+        protocol: types.optional(types.string()),
+        requiredBandwidths: types.optional(types.string()),
+        size: types.optional(types.number()),
+        Stream: types.optional(z.array(Stream$inboundSchema)),
+        syncItemId: types.optional(types.number()),
+        syncState: types.optional(types.string()),
+        videoProfile: types.optional(types.string()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Stream": "stream",
+      });
+    })
+  );
 
 export function partFromJSON(
   jsonString: string,

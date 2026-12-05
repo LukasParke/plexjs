@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -27,15 +27,17 @@ export type GetFeaturesResponse = {
 export const GetFeaturesResponse$inboundSchema: z.ZodType<
   GetFeaturesResponse,
   unknown
-> = z.object({
-  type: types.optional(types.string()),
-  Directory: types.optional(z.array(shared.Directory$inboundSchema)),
-  key: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.optional(types.string()),
+    Directory: types.optional(z.array(shared.Directory$inboundSchema)),
+    key: types.optional(types.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getFeaturesResponseFromJSON(
   jsonString: string,

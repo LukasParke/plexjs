@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -200,33 +200,37 @@ export type GetTagsRequest$Outbound = {
 export const GetTagsRequest$outboundSchema: z.ZodType<
   GetTagsRequest$Outbound,
   GetTagsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  type: shared.MediaType$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    type: shared.MediaType$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getTagsRequestToJSON(getTagsRequest: GetTagsRequest): string {
   return JSON.stringify(GetTagsRequest$outboundSchema.parse(getTagsRequest));
@@ -236,14 +240,16 @@ export function getTagsRequestToJSON(getTagsRequest: GetTagsRequest): string {
 export const GetTagsDirectory$inboundSchema: z.ZodType<
   GetTagsDirectory,
   unknown
-> = z.object({
-  filter: types.optional(types.string()),
-  id: types.optional(types.number()),
-  tag: types.optional(types.string()),
-  tagKey: types.optional(types.string()),
-  tagType: types.optional(types.number()),
-  thumb: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filter: types.optional(types.string()),
+    id: types.optional(types.number()),
+    tag: types.optional(types.string()),
+    tagKey: types.optional(types.string()),
+    tagType: types.optional(types.number()),
+    thumb: types.optional(types.string()),
+  })
+);
 
 export function getTagsDirectoryFromJSON(
   jsonString: string,
@@ -259,19 +265,21 @@ export function getTagsDirectoryFromJSON(
 export const GetTagsMediaContainer$inboundSchema: z.ZodType<
   GetTagsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Directory: types.optional(
-    z.array(z.lazy(() => GetTagsDirectory$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Directory: types.optional(
+      z.array(z.lazy(() => GetTagsDirectory$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getTagsMediaContainerFromJSON(
   jsonString: string,
@@ -287,15 +295,17 @@ export function getTagsMediaContainerFromJSON(
 export const GetTagsResponse$inboundSchema: z.ZodType<
   GetTagsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetTagsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetTagsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getTagsResponseFromJSON(
   jsonString: string,

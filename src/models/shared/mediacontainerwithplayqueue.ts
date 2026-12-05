@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,21 +37,23 @@ export type MediaContainerWithPlayQueue = {
 export const MediaContainerWithPlayQueue$inboundSchema: z.ZodType<
   MediaContainerWithPlayQueue,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  playQueueID: types.optional(types.number()),
-  playQueueLastAddedItemID: types.optional(types.number()),
-  playQueueSelectedItemID: types.optional(types.number()),
-  playQueueSelectedItemOffset: types.optional(types.number()),
-  playQueueSelectedMetadataItemID: types.optional(types.number()),
-  playQueueShuffled: types.optional(types.boolean()),
-  playQueueSourceURI: types.optional(types.string()),
-  playQueueTotalCount: types.optional(types.number()),
-  playQueueVersion: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    playQueueID: types.optional(types.number()),
+    playQueueLastAddedItemID: types.optional(types.number()),
+    playQueueSelectedItemID: types.optional(types.number()),
+    playQueueSelectedItemOffset: types.optional(types.number()),
+    playQueueSelectedMetadataItemID: types.optional(types.number()),
+    playQueueShuffled: types.optional(types.boolean()),
+    playQueueSourceURI: types.optional(types.string()),
+    playQueueTotalCount: types.optional(types.number()),
+    playQueueVersion: types.optional(types.number()),
+  })
+);
 
 export function mediaContainerWithPlayQueueFromJSON(
   jsonString: string,

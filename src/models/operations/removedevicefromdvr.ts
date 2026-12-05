@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -174,34 +174,38 @@ export type RemoveDeviceFromDVRRequest$Outbound = {
 export const RemoveDeviceFromDVRRequest$outboundSchema: z.ZodType<
   RemoveDeviceFromDVRRequest$Outbound,
   RemoveDeviceFromDVRRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  dvrId: z.int(),
-  deviceId: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    dvrId: z.int(),
+    deviceId: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function removeDeviceFromDVRRequestToJSON(
   removeDeviceFromDVRRequest: RemoveDeviceFromDVRRequest,
@@ -213,14 +217,16 @@ export function removeDeviceFromDVRRequestToJSON(
 
 /** @internal */
 export const RemoveDeviceFromDVRMediaContainerMediaContainer$inboundSchema:
-  z.ZodType<RemoveDeviceFromDVRMediaContainerMediaContainer, unknown> = z
-    .object({
-      identifier: types.optional(types.string()),
-      offset: types.optional(types.number()),
-      size: types.optional(types.number()),
-      totalSize: types.optional(types.number()),
-      status: types.optional(types.number()),
-    });
+  z.ZodType<RemoveDeviceFromDVRMediaContainerMediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        status: types.optional(types.number()),
+      })
+    );
 
 export function removeDeviceFromDVRMediaContainerMediaContainerFromJSON(
   jsonString: string,
@@ -242,17 +248,21 @@ export function removeDeviceFromDVRMediaContainerMediaContainerFromJSON(
 export const RemoveDeviceFromDVRMediaContainer$inboundSchema: z.ZodType<
   RemoveDeviceFromDVRMediaContainer,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => RemoveDeviceFromDVRMediaContainerMediaContainer$inboundSchema),
-  ),
-  DVR: types.optional(z.array(shared.Dvr$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-    "DVR": "dvr",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() =>
+        RemoveDeviceFromDVRMediaContainerMediaContainer$inboundSchema
+      ),
+    ),
+    DVR: types.optional(z.array(shared.Dvr$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+      "DVR": "dvr",
+    });
+  })
+);
 
 export function removeDeviceFromDVRMediaContainerFromJSON(
   jsonString: string,
@@ -268,15 +278,17 @@ export function removeDeviceFromDVRMediaContainerFromJSON(
 export const RemoveDeviceFromDVRResponseBody$inboundSchema: z.ZodType<
   RemoveDeviceFromDVRResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => RemoveDeviceFromDVRMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => RemoveDeviceFromDVRMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function removeDeviceFromDVRResponseBodyFromJSON(
   jsonString: string,
@@ -292,15 +304,17 @@ export function removeDeviceFromDVRResponseBodyFromJSON(
 export const RemoveDeviceFromDVRResponse$inboundSchema: z.ZodType<
   RemoveDeviceFromDVRResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => RemoveDeviceFromDVRResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => RemoveDeviceFromDVRResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function removeDeviceFromDVRResponseFromJSON(
   jsonString: string,

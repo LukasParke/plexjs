@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -51,17 +51,19 @@ export type PlayQueueResponse = {
 export const PlayQueueResponse$inboundSchema: z.ZodType<
   PlayQueueResponse,
   unknown
-> = z.object({
-  playQueueID: types.optional(types.number()),
-  playQueueLastAddedItemID: types.optional(types.string()),
-  playQueueSelectedItemID: types.optional(types.number()),
-  playQueueSelectedItemOffset: types.optional(types.number()),
-  playQueueSelectedMetadataItemID: types.optional(types.number()),
-  playQueueShuffled: types.optional(types.boolean()),
-  playQueueSourceURI: types.optional(types.string()),
-  playQueueTotalCount: types.optional(types.number()),
-  playQueueVersion: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    playQueueID: types.optional(types.number()),
+    playQueueLastAddedItemID: types.optional(types.string()),
+    playQueueSelectedItemID: types.optional(types.number()),
+    playQueueSelectedItemOffset: types.optional(types.number()),
+    playQueueSelectedMetadataItemID: types.optional(types.number()),
+    playQueueShuffled: types.optional(types.boolean()),
+    playQueueSourceURI: types.optional(types.string()),
+    playQueueTotalCount: types.optional(types.number()),
+    playQueueVersion: types.optional(types.number()),
+  })
+);
 
 export function playQueueResponseFromJSON(
   jsonString: string,

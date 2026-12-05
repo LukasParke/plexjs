@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -59,27 +60,29 @@ export type PostResponses200 = {
 
 /** @internal */
 export const TypeResponse$inboundSchema: z.ZodType<TypeResponseOpen, unknown> =
-  openEnums.inboundSchema(TypeResponse);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TypeResponse));
 
 /** @internal */
 export const PostResponses200MediaContainer$inboundSchema: z.ZodType<
   PostResponses200MediaContainer,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    title: types.optional(types.string()),
-    type: types.optional(TypeResponse$inboundSchema),
-    color: types.optional(types.string()),
-    endTimeOffset: types.optional(types.number()),
-    id: types.optional(types.number()),
-    startTimeOffset: types.optional(types.number()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      identifier: types.optional(types.string()),
+      offset: types.optional(types.number()),
+      size: types.optional(types.number()),
+      totalSize: types.optional(types.number()),
+      title: types.optional(types.string()),
+      type: types.optional(TypeResponse$inboundSchema),
+      color: types.optional(types.string()),
+      endTimeOffset: types.optional(types.number()),
+      id: types.optional(types.number()),
+      startTimeOffset: types.optional(types.number()),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  )
 );
 
 export function postResponses200MediaContainerFromJSON(
@@ -96,15 +99,17 @@ export function postResponses200MediaContainerFromJSON(
 export const PostResponses200$inboundSchema: z.ZodType<
   PostResponses200,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => PostResponses200MediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => PostResponses200MediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function postResponses200FromJSON(
   jsonString: string,

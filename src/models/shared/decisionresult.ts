@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -31,17 +31,19 @@ export type DecisionResult = {
 
 /** @internal */
 export const DecisionResult$inboundSchema: z.ZodType<DecisionResult, unknown> =
-  z.object({
-    availableBandwidth: types.optional(types.number()),
-    directPlayDecisionCode: types.optional(types.number()),
-    directPlayDecisionText: types.optional(types.string()),
-    generalDecisionCode: types.optional(types.number()),
-    generalDecisionText: types.optional(types.string()),
-    mdeDecisionCode: types.optional(types.number()),
-    mdeDecisionText: types.optional(types.string()),
-    transcodeDecisionCode: types.optional(types.number()),
-    transcodeDecisionText: types.optional(types.string()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      availableBandwidth: types.optional(types.number()),
+      directPlayDecisionCode: types.optional(types.number()),
+      directPlayDecisionText: types.optional(types.string()),
+      generalDecisionCode: types.optional(types.number()),
+      generalDecisionText: types.optional(types.string()),
+      mdeDecisionCode: types.optional(types.number()),
+      mdeDecisionText: types.optional(types.string()),
+      transcodeDecisionCode: types.optional(types.number()),
+      transcodeDecisionText: types.optional(types.string()),
+    })
+  );
 
 export function decisionResultFromJSON(
   jsonString: string,

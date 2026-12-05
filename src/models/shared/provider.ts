@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -32,16 +32,19 @@ export type Provider = {
 };
 
 /** @internal */
-export const Provider$inboundSchema: z.ZodType<Provider, unknown> = z.object({
-  title: types.optional(types.string()),
-  identifier: types.optional(types.string()),
-  Protocol: types.optional(types.string()),
-  types: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Protocol": "protocol",
-  });
-});
+export const Provider$inboundSchema: z.ZodType<Provider, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      identifier: types.optional(types.string()),
+      Protocol: types.optional(types.string()),
+      types: types.optional(types.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "Protocol": "protocol",
+      });
+    })
+  );
 
 export function providerFromJSON(
   jsonString: string,

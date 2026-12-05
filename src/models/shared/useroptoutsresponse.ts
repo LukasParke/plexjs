@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,11 +19,14 @@ export type UserOptOutsResponse = {
 };
 
 /** @internal */
-export const OptOut$inboundSchema: z.ZodType<OptOut, unknown> = z.object({
-  type: types.optional(types.string()),
-  id: types.optional(types.string()),
-  value: types.optional(types.boolean()),
-});
+export const OptOut$inboundSchema: z.ZodType<OptOut, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.optional(types.string()),
+      id: types.optional(types.string()),
+      value: types.optional(types.boolean()),
+    })
+  );
 
 export function optOutFromJSON(
   jsonString: string,
@@ -39,9 +42,11 @@ export function optOutFromJSON(
 export const UserOptOutsResponse$inboundSchema: z.ZodType<
   UserOptOutsResponse,
   unknown
-> = z.object({
-  optOuts: types.optional(z.array(z.lazy(() => OptOut$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    optOuts: types.optional(z.array(z.lazy(() => OptOut$inboundSchema))),
+  })
+);
 
 export function userOptOutsResponseFromJSON(
   jsonString: string,

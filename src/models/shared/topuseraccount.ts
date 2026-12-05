@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -15,10 +15,12 @@ export type TopUserAccount = {
 
 /** @internal */
 export const TopUserAccount$inboundSchema: z.ZodType<TopUserAccount, unknown> =
-  z.object({
-    globalViewCount: types.optional(types.number()),
-    id: types.optional(types.number()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      globalViewCount: types.optional(types.number()),
+      id: types.optional(types.number()),
+    })
+  );
 
 export function topUserAccountFromJSON(
   jsonString: string,

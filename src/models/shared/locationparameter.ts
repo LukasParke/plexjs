@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum LocationParameter {
   Lan = "lan",
@@ -13,4 +14,4 @@ export enum LocationParameter {
 /** @internal */
 export const LocationParameter$outboundSchema: z.ZodEnum<
   typeof LocationParameter
-> = z.enum(LocationParameter);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(LocationParameter));

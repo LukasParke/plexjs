@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -59,21 +59,23 @@ export type EPGCountry = {
 };
 
 /** @internal */
-export const Flavor$inboundSchema: z.ZodType<FlavorOpen, unknown> = openEnums
-  .inboundSchemaInt(Flavor);
+export const Flavor$inboundSchema: z.ZodType<FlavorOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Flavor));
 
 /** @internal */
-export const EPGCountry$inboundSchema: z.ZodType<EPGCountry, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    type: types.optional(types.string()),
-    example: types.optional(types.string()),
-    code: types.optional(types.string()),
-    flavor: types.optional(Flavor$inboundSchema),
-    key: types.optional(types.string()),
-    language: types.optional(types.string()),
-    languageTitle: types.optional(types.string()),
-  });
+export const EPGCountry$inboundSchema: z.ZodType<EPGCountry, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      example: types.optional(types.string()),
+      code: types.optional(types.string()),
+      flavor: types.optional(Flavor$inboundSchema),
+      key: types.optional(types.string()),
+      language: types.optional(types.string()),
+      languageTitle: types.optional(types.string()),
+    })
+  );
 
 export function epgCountryFromJSON(
   jsonString: string,

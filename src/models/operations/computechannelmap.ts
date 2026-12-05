@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -179,34 +179,38 @@ export type ComputeChannelMapRequest$Outbound = {
 export const ComputeChannelMapRequest$outboundSchema: z.ZodType<
   ComputeChannelMapRequest$Outbound,
   ComputeChannelMapRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  deviceQueryParameter: z.string(),
-  lineup: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    deviceQueryParameter: z.string(),
+    lineup: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function computeChannelMapRequestToJSON(
   computeChannelMapRequest: ComputeChannelMapRequest,
@@ -220,12 +224,14 @@ export function computeChannelMapRequestToJSON(
 export const ComputeChannelMapChannelMapping$inboundSchema: z.ZodType<
   ComputeChannelMapChannelMapping,
   unknown
-> = z.object({
-  channelKey: types.optional(types.string()),
-  deviceIdentifier: types.optional(types.string()),
-  favorite: types.optional(types.boolean()),
-  lineupIdentifier: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    channelKey: types.optional(types.string()),
+    deviceIdentifier: types.optional(types.string()),
+    favorite: types.optional(types.boolean()),
+    lineupIdentifier: types.optional(types.string()),
+  })
+);
 
 export function computeChannelMapChannelMappingFromJSON(
   jsonString: string,
@@ -241,19 +247,21 @@ export function computeChannelMapChannelMappingFromJSON(
 export const ComputeChannelMapMediaContainer$inboundSchema: z.ZodType<
   ComputeChannelMapMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  ChannelMapping: types.optional(
-    z.array(z.lazy(() => ComputeChannelMapChannelMapping$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "ChannelMapping": "channelMapping",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    ChannelMapping: types.optional(
+      z.array(z.lazy(() => ComputeChannelMapChannelMapping$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "ChannelMapping": "channelMapping",
+    });
+  })
+);
 
 export function computeChannelMapMediaContainerFromJSON(
   jsonString: string,
@@ -269,15 +277,17 @@ export function computeChannelMapMediaContainerFromJSON(
 export const ComputeChannelMapResponseBody$inboundSchema: z.ZodType<
   ComputeChannelMapResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => ComputeChannelMapMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => ComputeChannelMapMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function computeChannelMapResponseBodyFromJSON(
   jsonString: string,
@@ -293,15 +303,17 @@ export function computeChannelMapResponseBodyFromJSON(
 export const ComputeChannelMapResponse$inboundSchema: z.ZodType<
   ComputeChannelMapResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => ComputeChannelMapResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => ComputeChannelMapResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function computeChannelMapResponseFromJSON(
   jsonString: string,

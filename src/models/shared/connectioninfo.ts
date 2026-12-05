@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,16 +19,18 @@ export type ConnectionInfo = {
 
 /** @internal */
 export const ConnectionInfo$inboundSchema: z.ZodType<ConnectionInfo, unknown> =
-  z.object({
-    accessToken: types.optional(types.string()),
-    clientIdentifier: types.optional(types.string()),
-    Connection: types.optional(z.array(Connection$inboundSchema)),
-    name: types.optional(types.string()),
-  }).transform((v) => {
-    return remap$(v, {
-      "Connection": "connection",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accessToken: types.optional(types.string()),
+      clientIdentifier: types.optional(types.string()),
+      Connection: types.optional(z.array(Connection$inboundSchema)),
+      name: types.optional(types.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "Connection": "connection",
+      });
+    })
+  );
 
 export function connectionInfoFromJSON(
   jsonString: string,

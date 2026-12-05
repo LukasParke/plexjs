@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type RefreshPlaylistGlobals = {
@@ -126,7 +127,8 @@ export type RefreshPlaylistRequest = {
 };
 
 /** @internal */
-export const Action$outboundSchema: z.ZodEnum<typeof Action> = z.enum(Action);
+export const Action$outboundSchema: z.ZodEnum<typeof Action> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Action));
 
 /** @internal */
 export type RefreshPlaylistRequest$Outbound = {
@@ -151,36 +153,40 @@ export type RefreshPlaylistRequest$Outbound = {
 export const RefreshPlaylistRequest$outboundSchema: z.ZodType<
   RefreshPlaylistRequest$Outbound,
   RefreshPlaylistRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  playlistId: z.int(),
-  generatorId: z.int(),
-  metadataId: z.int(),
-  action: Action$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    playlistId: z.int(),
+    generatorId: z.int(),
+    metadataId: z.int(),
+    action: Action$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function refreshPlaylistRequestToJSON(
   refreshPlaylistRequest: RefreshPlaylistRequest,

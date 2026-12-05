@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -307,9 +307,8 @@ export type ReportResponse = {
 };
 
 /** @internal */
-export const ReportState$outboundSchema: z.ZodEnum<typeof ReportState> = z.enum(
-  ReportState,
-);
+export const ReportState$outboundSchema: z.ZodEnum<typeof ReportState> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(ReportState));
 
 /** @internal */
 export type ReportRequest$Outbound = {
@@ -349,66 +348,72 @@ export type ReportRequest$Outbound = {
 export const ReportRequest$outboundSchema: z.ZodType<
   ReportRequest$Outbound,
   ReportRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  key: z.string().optional(),
-  ratingKey: z.string().optional(),
-  state: ReportState$outboundSchema.optional(),
-  playQueueItemID: z.string().optional(),
-  time: z.int().optional(),
-  duration: z.int().optional(),
-  continuing: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  updated: z.int().optional(),
-  offline: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  timeToFirstFrame: z.int().optional(),
-  timeStalled: z.int().optional(),
-  bandwidth: z.int().optional(),
-  bufferedTime: z.int().optional(),
-  bufferedSize: z.int().optional(),
-  containerKey: z.string().optional(),
-  guid: z.string().optional(),
-  playQueueID: z.int().optional(),
-  url: z.string().optional(),
-  xPlexSessionIdentifier: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    xPlexSessionIdentifier: "X-Plex-Session-Identifier",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    key: z.string().optional(),
+    ratingKey: z.string().optional(),
+    state: ReportState$outboundSchema.optional(),
+    playQueueItemID: z.string().optional(),
+    time: z.int().optional(),
+    duration: z.int().optional(),
+    continuing: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    updated: z.int().optional(),
+    offline: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    timeToFirstFrame: z.int().optional(),
+    timeStalled: z.int().optional(),
+    bandwidth: z.int().optional(),
+    bufferedTime: z.int().optional(),
+    bufferedSize: z.int().optional(),
+    containerKey: z.string().optional(),
+    guid: z.string().optional(),
+    playQueueID: z.int().optional(),
+    url: z.string().optional(),
+    xPlexSessionIdentifier: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      xPlexSessionIdentifier: "X-Plex-Session-Identifier",
+    });
+  })
+);
 
 export function reportRequestToJSON(reportRequest: ReportRequest): string {
   return JSON.stringify(ReportRequest$outboundSchema.parse(reportRequest));
 }
 
 /** @internal */
-export const Bandwidths$inboundSchema: z.ZodType<Bandwidths, unknown> = z
-  .object({
-    Bandwidth: types.optional(z.array(shared.Bandwidth$inboundSchema)),
-  }).transform((v) => {
-    return remap$(v, {
-      "Bandwidth": "bandwidth",
-    });
-  });
+export const Bandwidths$inboundSchema: z.ZodType<Bandwidths, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Bandwidth: types.optional(z.array(shared.Bandwidth$inboundSchema)),
+    }).transform((v) => {
+      return remap$(v, {
+        "Bandwidth": "bandwidth",
+      });
+    })
+  );
 
 export function bandwidthsFromJSON(
   jsonString: string,
@@ -424,68 +429,70 @@ export function bandwidthsFromJSON(
 export const ReportMediaContainer$inboundSchema: z.ZodType<
   ReportMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  allowCameraUpload: types.optional(types.boolean()),
-  allowChannelAccess: types.optional(types.boolean()),
-  allowMediaDeletion: types.optional(types.boolean()),
-  allowSharing: types.optional(types.boolean()),
-  allowSync: types.optional(types.boolean()),
-  allowTuners: types.optional(types.boolean()),
-  backgroundProcessing: types.optional(types.boolean()),
-  certificate: types.optional(types.boolean()),
-  companionProxy: types.optional(types.boolean()),
-  countryCode: types.optional(types.string()),
-  diagnostics: types.optional(z.array(types.string())),
-  eventStream: types.optional(types.boolean()),
-  friendlyName: types.optional(types.string()),
-  hubSearch: types.optional(types.boolean()),
-  itemClusters: types.optional(types.boolean()),
-  livetv: types.optional(types.number()),
-  machineIdentifier: types.optional(z.any()),
-  mediaProviders: types.optional(types.boolean()),
-  multiuser: types.optional(types.boolean()),
-  musicAnalysis: types.optional(types.number()),
-  myPlex: types.optional(types.boolean()),
-  myPlexMappingState: types.optional(z.any()),
-  myPlexSigninState: types.optional(z.any()),
-  myPlexSubscription: types.optional(types.boolean()),
-  myPlexUsername: types.optional(types.string()),
-  offlineTranscode: types.optional(types.number()),
-  ownerFeatures: types.optional(z.array(types.string())),
-  platform: types.optional(types.string()),
-  platformVersion: types.optional(types.string()),
-  pluginHost: types.optional(types.boolean()),
-  pushNotifications: types.optional(types.boolean()),
-  readOnlyLibraries: types.optional(types.boolean()),
-  streamingBrainABRVersion: types.optional(types.number()),
-  streamingBrainVersion: types.optional(types.number()),
-  sync: types.optional(types.boolean()),
-  transcoderActiveVideoSessions: types.optional(types.number()),
-  transcoderAudio: types.optional(types.boolean()),
-  transcoderLyrics: types.optional(types.boolean()),
-  transcoderPhoto: types.optional(types.boolean()),
-  transcoderSubtitles: types.optional(types.boolean()),
-  transcoderVideo: types.optional(types.boolean()),
-  transcoderVideoBitrates: types.optional(z.array(types.string())),
-  transcoderVideoQualities: types.optional(z.array(types.string())),
-  transcoderVideoResolutions: types.optional(z.array(types.string())),
-  updatedAt: types.optional(types.number()),
-  updater: types.optional(types.boolean()),
-  version: types.optional(types.string()),
-  voiceSearch: types.optional(types.boolean()),
-  Bandwidths: types.optional(z.lazy(() => Bandwidths$inboundSchema)),
-  playQueueID: types.optional(types.number()),
-  terminationCode: types.optional(types.number()),
-  terminationText: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Bandwidths": "bandwidths",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    allowCameraUpload: types.optional(types.boolean()),
+    allowChannelAccess: types.optional(types.boolean()),
+    allowMediaDeletion: types.optional(types.boolean()),
+    allowSharing: types.optional(types.boolean()),
+    allowSync: types.optional(types.boolean()),
+    allowTuners: types.optional(types.boolean()),
+    backgroundProcessing: types.optional(types.boolean()),
+    certificate: types.optional(types.boolean()),
+    companionProxy: types.optional(types.boolean()),
+    countryCode: types.optional(types.string()),
+    diagnostics: types.optional(z.array(types.string())),
+    eventStream: types.optional(types.boolean()),
+    friendlyName: types.optional(types.string()),
+    hubSearch: types.optional(types.boolean()),
+    itemClusters: types.optional(types.boolean()),
+    livetv: types.optional(types.number()),
+    machineIdentifier: types.optional(z.any()),
+    mediaProviders: types.optional(types.boolean()),
+    multiuser: types.optional(types.boolean()),
+    musicAnalysis: types.optional(types.number()),
+    myPlex: types.optional(types.boolean()),
+    myPlexMappingState: types.optional(z.any()),
+    myPlexSigninState: types.optional(z.any()),
+    myPlexSubscription: types.optional(types.boolean()),
+    myPlexUsername: types.optional(types.string()),
+    offlineTranscode: types.optional(types.number()),
+    ownerFeatures: types.optional(z.array(types.string())),
+    platform: types.optional(types.string()),
+    platformVersion: types.optional(types.string()),
+    pluginHost: types.optional(types.boolean()),
+    pushNotifications: types.optional(types.boolean()),
+    readOnlyLibraries: types.optional(types.boolean()),
+    streamingBrainABRVersion: types.optional(types.number()),
+    streamingBrainVersion: types.optional(types.number()),
+    sync: types.optional(types.boolean()),
+    transcoderActiveVideoSessions: types.optional(types.number()),
+    transcoderAudio: types.optional(types.boolean()),
+    transcoderLyrics: types.optional(types.boolean()),
+    transcoderPhoto: types.optional(types.boolean()),
+    transcoderSubtitles: types.optional(types.boolean()),
+    transcoderVideo: types.optional(types.boolean()),
+    transcoderVideoBitrates: types.optional(z.array(types.string())),
+    transcoderVideoQualities: types.optional(z.array(types.string())),
+    transcoderVideoResolutions: types.optional(z.array(types.string())),
+    updatedAt: types.optional(types.number()),
+    updater: types.optional(types.boolean()),
+    version: types.optional(types.string()),
+    voiceSearch: types.optional(types.boolean()),
+    Bandwidths: types.optional(z.lazy(() => Bandwidths$inboundSchema)),
+    playQueueID: types.optional(types.number()),
+    terminationCode: types.optional(types.number()),
+    terminationText: types.optional(types.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Bandwidths": "bandwidths",
+    });
+  })
+);
 
 export function reportMediaContainerFromJSON(
   jsonString: string,
@@ -499,15 +506,17 @@ export function reportMediaContainerFromJSON(
 
 /** @internal */
 export const ReportResponse$inboundSchema: z.ZodType<ReportResponse, unknown> =
-  z.object({
-    MediaContainer: types.optional(
-      z.lazy(() => ReportMediaContainer$inboundSchema),
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "MediaContainer": "mediaContainer",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      MediaContainer: types.optional(
+        z.lazy(() => ReportMediaContainer$inboundSchema),
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "MediaContainer": "mediaContainer",
+      });
+    })
+  );
 
 export function reportResponseFromJSON(
   jsonString: string,

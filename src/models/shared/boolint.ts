@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum BoolInt {
   False = 0,
@@ -10,6 +11,5 @@ export enum BoolInt {
 }
 
 /** @internal */
-export const BoolInt$outboundSchema: z.ZodEnum<typeof BoolInt> = z.enum(
-  BoolInt,
-);
+export const BoolInt$outboundSchema: z.ZodEnum<typeof BoolInt> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(BoolInt));

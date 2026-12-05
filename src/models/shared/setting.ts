@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -83,14 +83,13 @@ export type Setting = {
 
 /** @internal */
 export const SettingType$inboundSchema: z.ZodType<SettingTypeOpen, unknown> =
-  openEnums.inboundSchema(SettingType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SettingType));
 
 /** @internal */
-export const Default$inboundSchema: z.ZodType<Default, unknown> = smartUnion([
-  types.string(),
-  types.number(),
-  types.boolean(),
-]);
+export const Default$inboundSchema: z.ZodType<Default, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number(), types.boolean()])
+  );
 
 export function defaultFromJSON(
   jsonString: string,
@@ -103,11 +102,10 @@ export function defaultFromJSON(
 }
 
 /** @internal */
-export const Value$inboundSchema: z.ZodType<Value, unknown> = smartUnion([
-  types.string(),
-  types.number(),
-  types.boolean(),
-]);
+export const Value$inboundSchema: z.ZodType<Value, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.string(), types.number(), types.boolean()])
+  );
 
 export function valueFromJSON(
   jsonString: string,
@@ -120,22 +118,25 @@ export function valueFromJSON(
 }
 
 /** @internal */
-export const Setting$inboundSchema: z.ZodType<Setting, unknown> = z.object({
-  type: types.optional(SettingType$inboundSchema),
-  default: types.optional(
-    smartUnion([types.string(), types.number(), types.boolean()]),
-  ),
-  advanced: types.optional(types.boolean()),
-  enumValues: types.optional(types.string()),
-  group: types.optional(types.string()),
-  hidden: types.optional(types.boolean()),
-  id: types.optional(types.string()),
-  label: types.optional(types.string()),
-  summary: types.optional(types.string()),
-  value: types.optional(
-    smartUnion([types.string(), types.number(), types.boolean()]),
-  ),
-});
+export const Setting$inboundSchema: z.ZodType<Setting, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.optional(SettingType$inboundSchema),
+      default: types.optional(
+        smartUnion([types.string(), types.number(), types.boolean()]),
+      ),
+      advanced: types.optional(types.boolean()),
+      enumValues: types.optional(types.string()),
+      group: types.optional(types.string()),
+      hidden: types.optional(types.boolean()),
+      id: types.optional(types.string()),
+      label: types.optional(types.string()),
+      summary: types.optional(types.string()),
+      value: types.optional(
+        smartUnion([types.string(), types.number(), types.boolean()]),
+      ),
+    })
+  );
 
 export function settingFromJSON(
   jsonString: string,

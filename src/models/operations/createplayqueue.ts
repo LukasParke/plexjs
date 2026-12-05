@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -160,7 +160,7 @@ export type CreatePlayQueueResponse = {
 /** @internal */
 export const CreatePlayQueueType$outboundSchema: z.ZodEnum<
   typeof CreatePlayQueueType
-> = z.enum(CreatePlayQueueType);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(CreatePlayQueueType));
 
 /** @internal */
 export type CreatePlayQueueRequest$Outbound = {
@@ -191,42 +191,46 @@ export type CreatePlayQueueRequest$Outbound = {
 export const CreatePlayQueueRequest$outboundSchema: z.ZodType<
   CreatePlayQueueRequest$Outbound,
   CreatePlayQueueRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  uri: z.string().optional(),
-  playlistID: z.int().optional(),
-  mediaType: CreatePlayQueueType$outboundSchema,
-  key: z.string().optional(),
-  shuffle: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  repeat: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  continuous: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  extrasPrefixCount: z.int().optional(),
-  recursive: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  onDeck: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    uri: z.string().optional(),
+    playlistID: z.int().optional(),
+    mediaType: CreatePlayQueueType$outboundSchema,
+    key: z.string().optional(),
+    shuffle: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    repeat: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    continuous: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    extrasPrefixCount: z.int().optional(),
+    recursive: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    onDeck: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function createPlayQueueRequestToJSON(
   createPlayQueueRequest: CreatePlayQueueRequest,
@@ -240,15 +244,17 @@ export function createPlayQueueRequestToJSON(
 export const CreatePlayQueueResponse$inboundSchema: z.ZodType<
   CreatePlayQueueResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: shared.MediaContainerWithPlayQueue$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: shared.MediaContainerWithPlayQueue$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function createPlayQueueResponseFromJSON(
   jsonString: string,

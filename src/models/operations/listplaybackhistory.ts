@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -226,50 +226,54 @@ export type ListPlaybackHistoryRequest$Outbound = {
 export const ListPlaybackHistoryRequest$outboundSchema: z.ZodType<
   ListPlaybackHistoryRequest$Outbound,
   ListPlaybackHistoryRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  xPlexContainerStart: z.int().optional(),
-  xPlexContainerSize: z.int().optional(),
-  accountID: z.int().optional(),
-  viewedAt: z.int().optional(),
-  librarySectionID: z.int().optional(),
-  metadataItemID: z.int().optional(),
-  sort: z.array(z.string()).optional(),
-  excludeElements: z.string().optional(),
-  excludeFields: z.string().optional(),
-  includeFields: z.string().optional(),
-  includeElements: z.string().optional(),
-  viewedAtGreaterThan: z.int().optional(),
-  viewedAtLessThan: z.int().optional(),
-  deviceID: z.int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    xPlexContainerStart: "X-Plex-Container-Start",
-    xPlexContainerSize: "X-Plex-Container-Size",
-    viewedAtGreaterThan: "viewedAt>",
-    viewedAtLessThan: "viewedAt<",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    xPlexContainerStart: z.int().optional(),
+    xPlexContainerSize: z.int().optional(),
+    accountID: z.int().optional(),
+    viewedAt: z.int().optional(),
+    librarySectionID: z.int().optional(),
+    metadataItemID: z.int().optional(),
+    sort: z.array(z.string()).optional(),
+    excludeElements: z.string().optional(),
+    excludeFields: z.string().optional(),
+    includeFields: z.string().optional(),
+    includeElements: z.string().optional(),
+    viewedAtGreaterThan: z.int().optional(),
+    viewedAtLessThan: z.int().optional(),
+    deviceID: z.int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      xPlexContainerStart: "X-Plex-Container-Start",
+      xPlexContainerSize: "X-Plex-Container-Size",
+      viewedAtGreaterThan: "viewedAt>",
+      viewedAtLessThan: "viewedAt<",
+    });
+  })
+);
 
 export function listPlaybackHistoryRequestToJSON(
   listPlaybackHistoryRequest: ListPlaybackHistoryRequest,
@@ -283,19 +287,21 @@ export function listPlaybackHistoryRequestToJSON(
 export const ListPlaybackHistoryMediaContainer$inboundSchema: z.ZodType<
   ListPlaybackHistoryMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Metadata: types.optional(
-    z.array(shared.PlaybackHistoryMetadata$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Metadata: types.optional(
+      z.array(shared.PlaybackHistoryMetadata$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function listPlaybackHistoryMediaContainerFromJSON(
   jsonString: string,
@@ -311,15 +317,17 @@ export function listPlaybackHistoryMediaContainerFromJSON(
 export const ListPlaybackHistoryResponseBody$inboundSchema: z.ZodType<
   ListPlaybackHistoryResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => ListPlaybackHistoryMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => ListPlaybackHistoryMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function listPlaybackHistoryResponseBodyFromJSON(
   jsonString: string,
@@ -335,15 +343,17 @@ export function listPlaybackHistoryResponseBodyFromJSON(
 export const ListPlaybackHistoryResponse$inboundSchema: z.ZodType<
   ListPlaybackHistoryResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => ListPlaybackHistoryResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => ListPlaybackHistoryResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function listPlaybackHistoryResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -57,13 +57,17 @@ export type SlashGetResponses200 = {
 export const AllowSyncResponseEnum$inboundSchema: z.ZodType<
   AllowSyncResponseEnumOpen,
   unknown
-> = openEnums.inboundSchema(AllowSyncResponseEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AllowSyncResponseEnum)
+);
 
 /** @internal */
 export const AllowSyncResponseUnion$inboundSchema: z.ZodType<
   AllowSyncResponseUnion,
   unknown
-> = smartUnion([types.boolean(), AllowSyncResponseEnum$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), AllowSyncResponseEnum$inboundSchema])
+);
 
 export function allowSyncResponseUnionFromJSON(
   jsonString: string,
@@ -79,28 +83,30 @@ export function allowSyncResponseUnionFromJSON(
 export const SlashGetResponses200MediaContainer$inboundSchema: z.ZodType<
   SlashGetResponses200MediaContainer,
   unknown
-> = z.object({
-  content: types.optional(types.string()),
-  allowSync: types.optional(
-    smartUnion([types.boolean(), AllowSyncResponseEnum$inboundSchema]),
-  ),
-  art: types.optional(types.string()),
-  Directory: types.optional(z.array(Metadata$inboundSchema)),
-  identifier: types.optional(types.string()),
-  librarySectionID: types.optional(types.number()),
-  mediaTagPrefix: types.optional(types.string()),
-  mediaTagVersion: types.optional(types.number()),
-  size: types.optional(types.number()),
-  sortAsc: types.optional(types.boolean()),
-  thumb: types.optional(types.string()),
-  title1: types.optional(types.string()),
-  viewGroup: types.optional(types.string()),
-  viewMode: types.optional(types.number()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    content: types.optional(types.string()),
+    allowSync: types.optional(
+      smartUnion([types.boolean(), AllowSyncResponseEnum$inboundSchema]),
+    ),
+    art: types.optional(types.string()),
+    Directory: types.optional(z.array(Metadata$inboundSchema)),
+    identifier: types.optional(types.string()),
+    librarySectionID: types.optional(types.number()),
+    mediaTagPrefix: types.optional(types.string()),
+    mediaTagVersion: types.optional(types.number()),
+    size: types.optional(types.number()),
+    sortAsc: types.optional(types.boolean()),
+    thumb: types.optional(types.string()),
+    title1: types.optional(types.string()),
+    viewGroup: types.optional(types.string()),
+    viewMode: types.optional(types.number()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function slashGetResponses200MediaContainerFromJSON(
   jsonString: string,
@@ -117,15 +123,17 @@ export function slashGetResponses200MediaContainerFromJSON(
 export const SlashGetResponses200$inboundSchema: z.ZodType<
   SlashGetResponses200,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => SlashGetResponses200MediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => SlashGetResponses200MediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function slashGetResponses200FromJSON(
   jsonString: string,

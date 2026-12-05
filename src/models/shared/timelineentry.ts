@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -21,15 +21,17 @@ export type TimelineEntry = {
 };
 
 /** @internal */
-export const TimelineEntry$inboundSchema: z.ZodType<TimelineEntry, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    type: types.optional(types.number()),
-    itemID: types.optional(types.number()),
-    metadataState: types.optional(types.string()),
-    playQueueItemID: types.optional(types.number()),
-    state: types.optional(types.number()),
-  });
+export const TimelineEntry$inboundSchema: z.ZodType<TimelineEntry, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.number()),
+      itemID: types.optional(types.number()),
+      metadataState: types.optional(types.string()),
+      playQueueItemID: types.optional(types.number()),
+      state: types.optional(types.number()),
+    })
+  );
 
 export function timelineEntryFromJSON(
   jsonString: string,

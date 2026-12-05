@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type PlayerSetParametersGlobals = {
@@ -134,12 +135,12 @@ export type PlayerSetParametersRequest = {
 };
 
 /** @internal */
-export const Shuffle$outboundSchema: z.ZodEnum<typeof Shuffle> = z.enum(
-  Shuffle,
-);
+export const Shuffle$outboundSchema: z.ZodEnum<typeof Shuffle> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Shuffle));
 
 /** @internal */
-export const Repeat$outboundSchema: z.ZodEnum<typeof Repeat> = z.enum(Repeat);
+export const Repeat$outboundSchema: z.ZodEnum<typeof Repeat> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Repeat));
 
 /** @internal */
 export type PlayerSetParametersRequest$Outbound = {
@@ -164,37 +165,41 @@ export type PlayerSetParametersRequest$Outbound = {
 export const PlayerSetParametersRequest$outboundSchema: z.ZodType<
   PlayerSetParametersRequest$Outbound,
   PlayerSetParametersRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  xPlexTargetClientIdentifier: z.string().optional(),
-  shuffle: Shuffle$outboundSchema.optional(),
-  repeat: Repeat$outboundSchema.optional(),
-  volume: z.int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    xPlexTargetClientIdentifier: "X-Plex-Target-Client-Identifier",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    xPlexTargetClientIdentifier: z.string().optional(),
+    shuffle: Shuffle$outboundSchema.optional(),
+    repeat: Repeat$outboundSchema.optional(),
+    volume: z.int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      xPlexTargetClientIdentifier: "X-Plex-Target-Client-Identifier",
+    });
+  })
+);
 
 export function playerSetParametersRequestToJSON(
   playerSetParametersRequest: PlayerSetParametersRequest,

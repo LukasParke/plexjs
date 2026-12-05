@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -23,14 +23,16 @@ export type PlexDownloadsResponse = {
 export const PlexDownloadsResponseMediaContainer$inboundSchema: z.ZodType<
   PlexDownloadsResponseMediaContainer,
   unknown
-> = z.object({
-  Directory: types.optional(z.array(Directory$inboundSchema)),
-  size: types.optional(types.number()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Directory: types.optional(z.array(Directory$inboundSchema)),
+    size: types.optional(types.number()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function plexDownloadsResponseMediaContainerFromJSON(
   jsonString: string,
@@ -47,15 +49,17 @@ export function plexDownloadsResponseMediaContainerFromJSON(
 export const PlexDownloadsResponse$inboundSchema: z.ZodType<
   PlexDownloadsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => PlexDownloadsResponseMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => PlexDownloadsResponseMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function plexDownloadsResponseFromJSON(
   jsonString: string,

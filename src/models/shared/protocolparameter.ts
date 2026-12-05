@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export enum ProtocolParameter {
   Http = "http",
@@ -13,4 +14,4 @@ export enum ProtocolParameter {
 /** @internal */
 export const ProtocolParameter$outboundSchema: z.ZodEnum<
   typeof ProtocolParameter
-> = z.enum(ProtocolParameter);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ProtocolParameter));

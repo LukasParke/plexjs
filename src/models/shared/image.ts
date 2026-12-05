@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -46,14 +46,17 @@ export type Image = {
 
 /** @internal */
 export const ImageType$inboundSchema: z.ZodType<ImageTypeOpen, unknown> =
-  openEnums.inboundSchema(ImageType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ImageType));
 
 /** @internal */
-export const Image$inboundSchema: z.ZodType<Image, unknown> = z.object({
-  type: types.optional(ImageType$inboundSchema),
-  alt: types.optional(types.string()),
-  url: types.optional(types.string()),
-});
+export const Image$inboundSchema: z.ZodType<Image, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: types.optional(ImageType$inboundSchema),
+      alt: types.optional(types.string()),
+      url: types.optional(types.string()),
+    })
+  );
 
 export function imageFromJSON(
   jsonString: string,

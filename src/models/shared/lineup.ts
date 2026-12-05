@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -74,18 +74,21 @@ export type Lineup = {
 
 /** @internal */
 export const LineupType$inboundSchema: z.ZodType<LineupTypeOpen, unknown> =
-  openEnums.inboundSchemaInt(LineupType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(LineupType));
 
 /** @internal */
-export const Lineup$inboundSchema: z.ZodType<Lineup, unknown> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  identifier: types.optional(types.string()),
-  key: types.optional(types.string()),
-  lineupType: types.optional(LineupType$inboundSchema),
-  location: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-});
+export const Lineup$inboundSchema: z.ZodType<Lineup, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      identifier: types.optional(types.string()),
+      key: types.optional(types.string()),
+      lineupType: types.optional(LineupType$inboundSchema),
+      location: types.optional(types.string()),
+      uuid: types.optional(types.string()),
+    })
+  );
 
 export function lineupFromJSON(
   jsonString: string,

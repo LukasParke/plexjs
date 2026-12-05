@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -174,34 +174,38 @@ export type AddDeviceToDVRRequest$Outbound = {
 export const AddDeviceToDVRRequest$outboundSchema: z.ZodType<
   AddDeviceToDVRRequest$Outbound,
   AddDeviceToDVRRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  dvrId: z.int(),
-  deviceId: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    dvrId: z.int(),
+    deviceId: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function addDeviceToDVRRequestToJSON(
   addDeviceToDVRRequest: AddDeviceToDVRRequest,
@@ -213,13 +217,16 @@ export function addDeviceToDVRRequestToJSON(
 
 /** @internal */
 export const AddDeviceToDVRMediaContainerMediaContainer$inboundSchema:
-  z.ZodType<AddDeviceToDVRMediaContainerMediaContainer, unknown> = z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    status: types.optional(types.number()),
-  });
+  z.ZodType<AddDeviceToDVRMediaContainerMediaContainer, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        status: types.optional(types.number()),
+      })
+    );
 
 export function addDeviceToDVRMediaContainerMediaContainerFromJSON(
   jsonString: string,
@@ -241,17 +248,19 @@ export function addDeviceToDVRMediaContainerMediaContainerFromJSON(
 export const AddDeviceToDVRMediaContainer$inboundSchema: z.ZodType<
   AddDeviceToDVRMediaContainer,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => AddDeviceToDVRMediaContainerMediaContainer$inboundSchema),
-  ),
-  DVR: types.optional(z.array(shared.Dvr$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-    "DVR": "dvr",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => AddDeviceToDVRMediaContainerMediaContainer$inboundSchema),
+    ),
+    DVR: types.optional(z.array(shared.Dvr$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+      "DVR": "dvr",
+    });
+  })
+);
 
 export function addDeviceToDVRMediaContainerFromJSON(
   jsonString: string,
@@ -267,15 +276,17 @@ export function addDeviceToDVRMediaContainerFromJSON(
 export const AddDeviceToDVRResponseBody$inboundSchema: z.ZodType<
   AddDeviceToDVRResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => AddDeviceToDVRMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => AddDeviceToDVRMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function addDeviceToDVRResponseBodyFromJSON(
   jsonString: string,
@@ -291,15 +302,17 @@ export function addDeviceToDVRResponseBodyFromJSON(
 export const AddDeviceToDVRResponse$inboundSchema: z.ZodType<
   AddDeviceToDVRResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => AddDeviceToDVRResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => AddDeviceToDVRResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function addDeviceToDVRResponseFromJSON(
   jsonString: string,

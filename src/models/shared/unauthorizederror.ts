@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -18,11 +18,13 @@ export type UnauthorizedError = {
 export const UnauthorizedError$inboundSchema: z.ZodType<
   UnauthorizedError,
   unknown
-> = z.object({
-  code: types.optional(types.number()),
-  message: types.optional(types.string()),
-  status: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: types.optional(types.number()),
+    message: types.optional(types.string()),
+    status: types.optional(types.number()),
+  })
+);
 
 export function unauthorizedErrorFromJSON(
   jsonString: string,

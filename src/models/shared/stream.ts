@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -380,17 +381,19 @@ export type Stream = {
 
 /** @internal */
 export const BitrateMode$inboundSchema: z.ZodType<BitrateModeOpen, unknown> =
-  openEnums.inboundSchema(BitrateMode);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(BitrateMode));
 
 /** @internal */
 export const CanAutoSyncEnum$inboundSchema: z.ZodType<
   CanAutoSyncEnumOpen,
   unknown
-> = openEnums.inboundSchema(CanAutoSyncEnum);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(CanAutoSyncEnum));
 
 /** @internal */
 export const CanAutoSync$inboundSchema: z.ZodType<CanAutoSync, unknown> =
-  smartUnion([types.boolean(), CanAutoSyncEnum$inboundSchema]);
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.boolean(), CanAutoSyncEnum$inboundSchema])
+  );
 
 export function canAutoSyncFromJSON(
   jsonString: string,
@@ -403,10 +406,10 @@ export function canAutoSyncFromJSON(
 }
 
 /** @internal */
-export const Loudness$inboundSchema: z.ZodType<Loudness, unknown> = smartUnion([
-  types.number(),
-  types.string(),
-]);
+export const Loudness$inboundSchema: z.ZodType<Loudness, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.number(), types.string()])
+  );
 
 export function loudnessFromJSON(
   jsonString: string,
@@ -419,10 +422,10 @@ export function loudnessFromJSON(
 }
 
 /** @internal */
-export const Peak$inboundSchema: z.ZodType<Peak, unknown> = smartUnion([
-  types.number(),
-  types.string(),
-]);
+export const Peak$inboundSchema: z.ZodType<Peak, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.number(), types.string()])
+  );
 
 export function peakFromJSON(
   jsonString: string,
@@ -438,11 +441,15 @@ export function peakFromJSON(
 export const PerfectMatchEnum$inboundSchema: z.ZodType<
   PerfectMatchEnumOpen,
   unknown
-> = openEnums.inboundSchema(PerfectMatchEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PerfectMatchEnum)
+);
 
 /** @internal */
 export const PerfectMatch$inboundSchema: z.ZodType<PerfectMatch, unknown> =
-  smartUnion([types.boolean(), PerfectMatchEnum$inboundSchema]);
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.boolean(), PerfectMatchEnum$inboundSchema])
+  );
 
 export function perfectMatchFromJSON(
   jsonString: string,
@@ -456,17 +463,17 @@ export function perfectMatchFromJSON(
 
 /** @internal */
 export const StreamType$inboundSchema: z.ZodType<StreamTypeOpen, unknown> =
-  openEnums.inboundSchemaInt(StreamType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(StreamType));
 
 /** @internal */
 export const TimedEnum$inboundSchema: z.ZodType<TimedEnumOpen, unknown> =
-  openEnums.inboundSchema(TimedEnum);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TimedEnum));
 
 /** @internal */
-export const Timed$inboundSchema: z.ZodType<Timed, unknown> = smartUnion([
-  types.boolean(),
-  TimedEnum$inboundSchema,
-]);
+export const Timed$inboundSchema: z.ZodType<Timed, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.boolean(), TimedEnum$inboundSchema])
+  );
 
 export function timedFromJSON(
   jsonString: string,
@@ -482,11 +489,13 @@ export function timedFromJSON(
 export const TransientEnum$inboundSchema: z.ZodType<
   TransientEnumOpen,
   unknown
-> = openEnums.inboundSchema(TransientEnum);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TransientEnum));
 
 /** @internal */
 export const Transient$inboundSchema: z.ZodType<Transient, unknown> =
-  smartUnion([types.boolean(), TransientEnum$inboundSchema]);
+  /* @__PURE__ */ lazySchema$(() =>
+    smartUnion([types.boolean(), TransientEnum$inboundSchema])
+  );
 
 export function transientFromJSON(
   jsonString: string,
@@ -500,103 +509,105 @@ export function transientFromJSON(
 
 /** @internal */
 export const Stream$inboundSchema: z.ZodType<Stream, unknown> =
-  collectExtraKeys$(
-    z.object({
-      title: types.optional(types.string()),
-      format: types.optional(types.string()),
-      default: types.optional(types.boolean()),
-      albumGain: types.optional(types.number()),
-      albumPeak: types.optional(types.number()),
-      albumRange: types.optional(types.number()),
-      audioChannelLayout: types.optional(types.string()),
-      bitDepth: types.optional(types.number()),
-      bitrate: types.optional(types.number()),
-      bitrateMode: types.optional(BitrateMode$inboundSchema),
-      canAutoSync: types.optional(
-        smartUnion([types.boolean(), CanAutoSyncEnum$inboundSchema]),
-      ),
-      channels: types.optional(types.number()),
-      chromaLocation: types.optional(types.string()),
-      chromaSubsampling: types.optional(types.string()),
-      closedCaptions: types.optional(types.boolean()),
-      codec: types.string(),
-      codedHeight: types.optional(types.number()),
-      codedWidth: types.optional(types.number()),
-      colorPrimaries: types.optional(types.string()),
-      colorRange: types.optional(types.string()),
-      colorSpace: types.optional(types.string()),
-      colorTrc: types.optional(types.string()),
-      displayTitle: types.string(),
-      DOVIBLCompatID: types.optional(types.number()),
-      DOVIBLPresent: types.optional(types.boolean()),
-      DOVIELPresent: types.optional(types.boolean()),
-      DOVILevel: types.optional(types.number()),
-      DOVIPresent: types.optional(types.boolean()),
-      DOVIProfile: types.optional(types.number()),
-      DOVIRPUPresent: types.optional(types.boolean()),
-      DOVIVersion: types.optional(types.string()),
-      dub: types.optional(types.boolean()),
-      embeddedInVideo: types.optional(types.string()),
-      endRamp: types.optional(types.string()),
-      extendedDisplayTitle: types.optional(types.string()),
-      forced: types.optional(types.boolean()),
-      frameRate: types.optional(types.number()),
-      gain: types.optional(types.number()),
-      hasScalingMatrix: types.optional(types.boolean()),
-      headerCompression: types.optional(types.boolean()),
-      hearingImpaired: types.optional(types.boolean()),
-      height: types.optional(types.number()),
-      id: types.number(),
-      index: types.optional(types.number()),
-      key: types.string(),
-      language: types.optional(types.string()),
-      languageCode: types.optional(types.string()),
-      languageTag: types.optional(types.string()),
-      level: types.optional(types.number()),
-      loudness: types.optional(smartUnion([types.number(), types.string()])),
-      lra: types.optional(types.number()),
-      minLines: types.optional(types.number()),
-      original: types.optional(types.boolean()),
-      peak: types.optional(smartUnion([types.number(), types.string()])),
-      perfectMatch: types.optional(
-        smartUnion([types.boolean(), PerfectMatchEnum$inboundSchema]),
-      ),
-      profile: types.optional(types.string()),
-      provider: types.optional(types.string()),
-      providerTitle: types.optional(types.string()),
-      refFrames: types.optional(types.number()),
-      samplingRate: types.optional(types.number()),
-      scanType: types.optional(types.string()),
-      score: types.optional(types.number()),
-      selected: types.optional(types.boolean()),
-      sourceKey: types.optional(types.string()),
-      startRamp: types.optional(types.string()),
-      streamIdentifier: types.optional(types.number()),
-      streamType: StreamType$inboundSchema,
-      timed: types.optional(
-        smartUnion([types.boolean(), TimedEnum$inboundSchema]),
-      ),
-      transient: types.optional(
-        smartUnion([types.boolean(), TransientEnum$inboundSchema]),
-      ),
-      userID: types.optional(types.number()),
-      visualImpaired: types.optional(types.boolean()),
-      width: types.optional(types.number()),
-    }).catchall(z.any()),
-    "additionalProperties",
-    true,
-  ).transform((v) => {
-    return remap$(v, {
-      "DOVIBLCompatID": "doviblCompatID",
-      "DOVIBLPresent": "doviblPresent",
-      "DOVIELPresent": "dovielPresent",
-      "DOVILevel": "doviLevel",
-      "DOVIPresent": "doviPresent",
-      "DOVIProfile": "doviProfile",
-      "DOVIRPUPresent": "dovirpuPresent",
-      "DOVIVersion": "doviVersion",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        title: types.optional(types.string()),
+        format: types.optional(types.string()),
+        default: types.optional(types.boolean()),
+        albumGain: types.optional(types.number()),
+        albumPeak: types.optional(types.number()),
+        albumRange: types.optional(types.number()),
+        audioChannelLayout: types.optional(types.string()),
+        bitDepth: types.optional(types.number()),
+        bitrate: types.optional(types.number()),
+        bitrateMode: types.optional(BitrateMode$inboundSchema),
+        canAutoSync: types.optional(
+          smartUnion([types.boolean(), CanAutoSyncEnum$inboundSchema]),
+        ),
+        channels: types.optional(types.number()),
+        chromaLocation: types.optional(types.string()),
+        chromaSubsampling: types.optional(types.string()),
+        closedCaptions: types.optional(types.boolean()),
+        codec: types.string(),
+        codedHeight: types.optional(types.number()),
+        codedWidth: types.optional(types.number()),
+        colorPrimaries: types.optional(types.string()),
+        colorRange: types.optional(types.string()),
+        colorSpace: types.optional(types.string()),
+        colorTrc: types.optional(types.string()),
+        displayTitle: types.string(),
+        DOVIBLCompatID: types.optional(types.number()),
+        DOVIBLPresent: types.optional(types.boolean()),
+        DOVIELPresent: types.optional(types.boolean()),
+        DOVILevel: types.optional(types.number()),
+        DOVIPresent: types.optional(types.boolean()),
+        DOVIProfile: types.optional(types.number()),
+        DOVIRPUPresent: types.optional(types.boolean()),
+        DOVIVersion: types.optional(types.string()),
+        dub: types.optional(types.boolean()),
+        embeddedInVideo: types.optional(types.string()),
+        endRamp: types.optional(types.string()),
+        extendedDisplayTitle: types.optional(types.string()),
+        forced: types.optional(types.boolean()),
+        frameRate: types.optional(types.number()),
+        gain: types.optional(types.number()),
+        hasScalingMatrix: types.optional(types.boolean()),
+        headerCompression: types.optional(types.boolean()),
+        hearingImpaired: types.optional(types.boolean()),
+        height: types.optional(types.number()),
+        id: types.number(),
+        index: types.optional(types.number()),
+        key: types.string(),
+        language: types.optional(types.string()),
+        languageCode: types.optional(types.string()),
+        languageTag: types.optional(types.string()),
+        level: types.optional(types.number()),
+        loudness: types.optional(smartUnion([types.number(), types.string()])),
+        lra: types.optional(types.number()),
+        minLines: types.optional(types.number()),
+        original: types.optional(types.boolean()),
+        peak: types.optional(smartUnion([types.number(), types.string()])),
+        perfectMatch: types.optional(
+          smartUnion([types.boolean(), PerfectMatchEnum$inboundSchema]),
+        ),
+        profile: types.optional(types.string()),
+        provider: types.optional(types.string()),
+        providerTitle: types.optional(types.string()),
+        refFrames: types.optional(types.number()),
+        samplingRate: types.optional(types.number()),
+        scanType: types.optional(types.string()),
+        score: types.optional(types.number()),
+        selected: types.optional(types.boolean()),
+        sourceKey: types.optional(types.string()),
+        startRamp: types.optional(types.string()),
+        streamIdentifier: types.optional(types.number()),
+        streamType: StreamType$inboundSchema,
+        timed: types.optional(
+          smartUnion([types.boolean(), TimedEnum$inboundSchema]),
+        ),
+        transient: types.optional(
+          smartUnion([types.boolean(), TransientEnum$inboundSchema]),
+        ),
+        userID: types.optional(types.number()),
+        visualImpaired: types.optional(types.boolean()),
+        width: types.optional(types.number()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "DOVIBLCompatID": "doviblCompatID",
+        "DOVIBLPresent": "doviblPresent",
+        "DOVIELPresent": "dovielPresent",
+        "DOVILevel": "doviLevel",
+        "DOVIPresent": "doviPresent",
+        "DOVIProfile": "doviProfile",
+        "DOVIRPUPresent": "dovirpuPresent",
+        "DOVIVersion": "doviVersion",
+      });
+    })
+  );
 
 export function streamFromJSON(
   jsonString: string,

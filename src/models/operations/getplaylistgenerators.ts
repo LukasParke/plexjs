@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -203,33 +203,37 @@ export type GetPlaylistGeneratorsRequest$Outbound = {
 export const GetPlaylistGeneratorsRequest$outboundSchema: z.ZodType<
   GetPlaylistGeneratorsRequest$Outbound,
   GetPlaylistGeneratorsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  playlistId: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    playlistId: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getPlaylistGeneratorsRequestToJSON(
   getPlaylistGeneratorsRequest: GetPlaylistGeneratorsRequest,
@@ -245,21 +249,25 @@ export function getPlaylistGeneratorsRequestToJSON(
 export const GetPlaylistGeneratorsType$inboundSchema: z.ZodType<
   GetPlaylistGeneratorsTypeOpen,
   unknown
-> = openEnums.inboundSchemaInt(GetPlaylistGeneratorsType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(GetPlaylistGeneratorsType)
+);
 
 /** @internal */
 export const PlayQueueGenerator$inboundSchema: z.ZodType<
   PlayQueueGenerator,
   unknown
-> = z.object({
-  type: types.optional(GetPlaylistGeneratorsType$inboundSchema),
-  changedAt: types.optional(types.number()),
-  createdAt: types.optional(types.number()),
-  id: types.optional(types.number()),
-  playlistID: types.optional(types.number()),
-  updatedAt: types.optional(types.number()),
-  uri: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: types.optional(GetPlaylistGeneratorsType$inboundSchema),
+    changedAt: types.optional(types.number()),
+    createdAt: types.optional(types.number()),
+    id: types.optional(types.number()),
+    playlistID: types.optional(types.number()),
+    updatedAt: types.optional(types.number()),
+    uri: types.optional(types.string()),
+  })
+);
 
 export function playQueueGeneratorFromJSON(
   jsonString: string,
@@ -275,19 +283,21 @@ export function playQueueGeneratorFromJSON(
 export const GetPlaylistGeneratorsMediaContainer$inboundSchema: z.ZodType<
   GetPlaylistGeneratorsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  PlayQueueGenerator: types.optional(
-    z.array(z.lazy(() => PlayQueueGenerator$inboundSchema)),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "PlayQueueGenerator": "playQueueGenerator",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    PlayQueueGenerator: types.optional(
+      z.array(z.lazy(() => PlayQueueGenerator$inboundSchema)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "PlayQueueGenerator": "playQueueGenerator",
+    });
+  })
+);
 
 export function getPlaylistGeneratorsMediaContainerFromJSON(
   jsonString: string,
@@ -304,15 +314,17 @@ export function getPlaylistGeneratorsMediaContainerFromJSON(
 export const GetPlaylistGeneratorsResponse$inboundSchema: z.ZodType<
   GetPlaylistGeneratorsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetPlaylistGeneratorsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetPlaylistGeneratorsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getPlaylistGeneratorsResponseFromJSON(
   jsonString: string,

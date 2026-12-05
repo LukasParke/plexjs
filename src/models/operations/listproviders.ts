@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -66,13 +66,15 @@ export type ListProvidersResponse = {
 export const ListProvidersMediaContainer$inboundSchema: z.ZodType<
   ListProvidersMediaContainer,
   unknown
-> = z.object({
-  Provider: types.optional(z.array(shared.Provider$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Provider": "provider",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Provider: types.optional(z.array(shared.Provider$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Provider": "provider",
+    });
+  })
+);
 
 export function listProvidersMediaContainerFromJSON(
   jsonString: string,
@@ -85,25 +87,27 @@ export function listProvidersMediaContainerFromJSON(
 }
 
 /** @internal */
-export const Key$inboundSchema: z.ZodType<KeyOpen, unknown> = openEnums
-  .inboundSchema(Key);
+export const Key$inboundSchema: z.ZodType<KeyOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Key));
 
 /** @internal */
 export const ListProvidersResponse$inboundSchema: z.ZodType<
   ListProvidersResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => ListProvidersMediaContainer$inboundSchema),
-  ),
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  key: types.optional(Key$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => ListProvidersMediaContainer$inboundSchema),
+    ),
+    title: types.optional(types.string()),
+    type: types.optional(types.string()),
+    key: types.optional(Key$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function listProvidersResponseFromJSON(
   jsonString: string,

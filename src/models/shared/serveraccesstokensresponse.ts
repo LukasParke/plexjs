@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,12 +19,14 @@ export type ServerAccessTokensResponse = {
 };
 
 /** @internal */
-export const AccessToken$inboundSchema: z.ZodType<AccessToken, unknown> = z
-  .object({
-    expiresAt: types.optional(types.string()),
-    scope: types.optional(types.string()),
-    token: types.optional(types.string()),
-  });
+export const AccessToken$inboundSchema: z.ZodType<AccessToken, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      expiresAt: types.optional(types.string()),
+      scope: types.optional(types.string()),
+      token: types.optional(types.string()),
+    })
+  );
 
 export function accessTokenFromJSON(
   jsonString: string,
@@ -40,11 +42,13 @@ export function accessTokenFromJSON(
 export const ServerAccessTokensResponse$inboundSchema: z.ZodType<
   ServerAccessTokensResponse,
   unknown
-> = z.object({
-  accessTokens: types.optional(
-    z.array(z.lazy(() => AccessToken$inboundSchema)),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accessTokens: types.optional(
+      z.array(z.lazy(() => AccessToken$inboundSchema)),
+    ),
+  })
+);
 
 export function serverAccessTokensResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -36,17 +36,20 @@ export type MediaContainerWithDirectory2 = {
 
 /** @internal */
 export const MediaContainerWithDirectoryMediaContainer2$inboundSchema:
-  z.ZodType<MediaContainerWithDirectoryMediaContainer2, unknown> = z.object({
-    identifier: types.optional(types.string()),
-    offset: types.optional(types.number()),
-    size: types.optional(types.number()),
-    totalSize: types.optional(types.number()),
-    Directory: types.optional(z.array(z.record(z.string(), z.any()))),
-  }).transform((v) => {
-    return remap$(v, {
-      "Directory": "directory",
-    });
-  });
+  z.ZodType<MediaContainerWithDirectoryMediaContainer2, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        identifier: types.optional(types.string()),
+        offset: types.optional(types.number()),
+        size: types.optional(types.number()),
+        totalSize: types.optional(types.number()),
+        Directory: types.optional(z.array(z.record(z.string(), z.any()))),
+      }).transform((v) => {
+        return remap$(v, {
+          "Directory": "directory",
+        });
+      })
+    );
 
 export function mediaContainerWithDirectoryMediaContainer2FromJSON(
   jsonString: string,
@@ -68,15 +71,17 @@ export function mediaContainerWithDirectoryMediaContainer2FromJSON(
 export const MediaContainerWithDirectory2$inboundSchema: z.ZodType<
   MediaContainerWithDirectory2,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithDirectoryMediaContainer2$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithDirectoryMediaContainer2$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithDirectory2FromJSON(
   jsonString: string,

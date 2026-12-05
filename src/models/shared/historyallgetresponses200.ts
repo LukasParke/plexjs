@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -45,17 +45,19 @@ export type HistoryAllGetResponses200 = {
 export const HistoryAllGetResponses200MediaContainer$inboundSchema: z.ZodType<
   HistoryAllGetResponses200MediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Metadata: types.optional(z.array(PlaybackHistoryMetadata$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Metadata": "metadata",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Metadata: types.optional(z.array(PlaybackHistoryMetadata$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Metadata": "metadata",
+    });
+  })
+);
 
 export function historyAllGetResponses200MediaContainerFromJSON(
   jsonString: string,
@@ -77,15 +79,17 @@ export function historyAllGetResponses200MediaContainerFromJSON(
 export const HistoryAllGetResponses200$inboundSchema: z.ZodType<
   HistoryAllGetResponses200,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => HistoryAllGetResponses200MediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => HistoryAllGetResponses200MediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function historyAllGetResponses200FromJSON(
   jsonString: string,

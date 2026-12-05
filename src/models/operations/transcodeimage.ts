@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { smartUnion } from "../../types/smartUnion.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -200,12 +200,13 @@ export type TranscodeImageResponse =
   | ReadableStream<Uint8Array>;
 
 /** @internal */
-export const Format$outboundSchema: z.ZodEnum<typeof Format> = z.enum(Format);
+export const Format$outboundSchema: z.ZodEnum<typeof Format> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Format));
 
 /** @internal */
 export const ChromaSubsampling$outboundSchema: z.ZodEnum<
   typeof ChromaSubsampling
-> = z.enum(ChromaSubsampling);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ChromaSubsampling));
 
 /** @internal */
 export type TranscodeImageRequest$Outbound = {
@@ -240,46 +241,50 @@ export type TranscodeImageRequest$Outbound = {
 export const TranscodeImageRequest$outboundSchema: z.ZodType<
   TranscodeImageRequest$Outbound,
   TranscodeImageRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  url: z.string().optional(),
-  format: Format$outboundSchema.optional(),
-  width: z.int().optional(),
-  height: z.int().optional(),
-  quality: z.int().optional(),
-  background: z.string().optional(),
-  upscale: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  minSize: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  rotate: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  blur: z.int().optional(),
-  saturation: z.int().optional(),
-  opacity: z.int().optional(),
-  chromaSubsampling: ChromaSubsampling$outboundSchema.optional(),
-  blendColor: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    url: z.string().optional(),
+    format: Format$outboundSchema.optional(),
+    width: z.int().optional(),
+    height: z.int().optional(),
+    quality: z.int().optional(),
+    background: z.string().optional(),
+    upscale: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    minSize: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    rotate: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    blur: z.int().optional(),
+    saturation: z.int().optional(),
+    opacity: z.int().optional(),
+    chromaSubsampling: ChromaSubsampling$outboundSchema.optional(),
+    blendColor: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function transcodeImageRequestToJSON(
   transcodeImageRequest: TranscodeImageRequest,
@@ -293,11 +298,13 @@ export function transcodeImageRequestToJSON(
 export const TranscodeImageResponse$inboundSchema: z.ZodType<
   TranscodeImageResponse,
   unknown
-> = smartUnion([
-  z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-  z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-  z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+  ])
+);
 
 export function transcodeImageResponseFromJSON(
   jsonString: string,

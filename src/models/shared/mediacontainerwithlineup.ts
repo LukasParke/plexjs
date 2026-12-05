@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,18 +43,20 @@ export type MediaContainerWithLineup = {
 export const MediaContainerWithLineupMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithLineupMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Lineup: types.optional(z.array(Lineup$inboundSchema)),
-  uuid: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Lineup": "lineup",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Lineup: types.optional(z.array(Lineup$inboundSchema)),
+    uuid: types.optional(types.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Lineup": "lineup",
+    });
+  })
+);
 
 export function mediaContainerWithLineupMediaContainerFromJSON(
   jsonString: string,
@@ -71,15 +73,17 @@ export function mediaContainerWithLineupMediaContainerFromJSON(
 export const MediaContainerWithLineup$inboundSchema: z.ZodType<
   MediaContainerWithLineup,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithLineupMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithLineupMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithLineupFromJSON(
   jsonString: string,

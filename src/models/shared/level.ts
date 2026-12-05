@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -16,9 +16,12 @@ export type Level = {
 };
 
 /** @internal */
-export const Level$inboundSchema: z.ZodType<Level, unknown> = z.object({
-  v: types.optional(types.number()),
-});
+export const Level$inboundSchema: z.ZodType<Level, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      v: types.optional(types.number()),
+    })
+  );
 
 export function levelFromJSON(
   jsonString: string,

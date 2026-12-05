@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -66,34 +66,37 @@ export type Device = {
 };
 
 /** @internal */
-export const Device$inboundSchema: z.ZodType<Device, unknown> = z.object({
-  title: types.optional(types.string()),
-  ChannelMapping: types.optional(z.array(ChannelMapping$inboundSchema)),
-  deviceIdentifier: types.optional(types.string()),
-  enabled: types.optional(types.boolean()),
-  id: types.optional(types.number()),
-  key: types.optional(types.string()),
-  lastSeenAt: types.optional(types.number()),
-  lineup: types.optional(types.string()),
-  lineupType: types.optional(types.string()),
-  make: types.optional(types.string()),
-  model: types.optional(types.string()),
-  modelNumber: types.optional(types.string()),
-  name: types.optional(types.string()),
-  protocol: types.optional(types.string()),
-  sources: types.optional(types.string()),
-  state: types.optional(types.string()),
-  status: types.optional(types.string()),
-  thumb: types.optional(types.string()),
-  thumbVersion: types.optional(types.number()),
-  tuners: types.optional(types.string()),
-  uri: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "ChannelMapping": "channelMapping",
-  });
-});
+export const Device$inboundSchema: z.ZodType<Device, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      ChannelMapping: types.optional(z.array(ChannelMapping$inboundSchema)),
+      deviceIdentifier: types.optional(types.string()),
+      enabled: types.optional(types.boolean()),
+      id: types.optional(types.number()),
+      key: types.optional(types.string()),
+      lastSeenAt: types.optional(types.number()),
+      lineup: types.optional(types.string()),
+      lineupType: types.optional(types.string()),
+      make: types.optional(types.string()),
+      model: types.optional(types.string()),
+      modelNumber: types.optional(types.string()),
+      name: types.optional(types.string()),
+      protocol: types.optional(types.string()),
+      sources: types.optional(types.string()),
+      state: types.optional(types.string()),
+      status: types.optional(types.string()),
+      thumb: types.optional(types.string()),
+      thumbVersion: types.optional(types.number()),
+      tuners: types.optional(types.string()),
+      uri: types.optional(types.string()),
+      uuid: types.optional(types.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "ChannelMapping": "channelMapping",
+      });
+    })
+  );
 
 export function deviceFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -39,17 +39,19 @@ export type MediaContainerWithDevice = {
 export const MediaContainerWithDeviceMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithDeviceMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Device: types.optional(z.array(Device$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Device": "device",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Device: types.optional(z.array(Device$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Device": "device",
+    });
+  })
+);
 
 export function mediaContainerWithDeviceMediaContainerFromJSON(
   jsonString: string,
@@ -66,15 +68,17 @@ export function mediaContainerWithDeviceMediaContainerFromJSON(
 export const MediaContainerWithDevice$inboundSchema: z.ZodType<
   MediaContainerWithDevice,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithDeviceMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithDeviceMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithDeviceFromJSON(
   jsonString: string,

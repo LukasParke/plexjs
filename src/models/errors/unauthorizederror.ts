@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as types from "../../types/primitives.js";
 import * as shared from "../shared/index.js";
 import { PlexAPIError } from "./plexapierror.js";
@@ -36,18 +37,22 @@ export class UnauthorizedError extends PlexAPIError {
 export const UnauthorizedError$inboundSchema: z.ZodType<
   UnauthorizedError,
   unknown
-> = z.object({
-  errors: types.optional(
-    z.array(z.lazy(() => shared.UnauthorizedError$inboundSchema)),
-  ),
-  request$: z.custom<Request>(x => x instanceof Request),
-  response$: z.custom<Response>(x => x instanceof Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new UnauthorizedError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: types.optional(
+      z.array(z.lazy(() => shared.UnauthorizedError$inboundSchema)),
+    ),
+    request$: z.custom<Request>(x => x instanceof Request),
+    response$: z.custom<Response>(x => x instanceof Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new UnauthorizedError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

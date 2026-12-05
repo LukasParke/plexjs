@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -58,18 +58,20 @@ export type GetUpdatesStatusResponse = {
 export const GetUpdatesStatusMediaContainer$inboundSchema: z.ZodType<
   GetUpdatesStatusMediaContainer,
   unknown
-> = z.object({
-  autoUpdateVersion: types.optional(types.number()),
-  canInstall: types.optional(types.boolean()),
-  checkedAt: types.optional(types.number()),
-  downloadURL: types.optional(types.string()),
-  Release: types.optional(z.array(shared.Release$inboundSchema)),
-  status: types.optional(types.number()),
-}).transform((v) => {
-  return remap$(v, {
-    "Release": "release",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    autoUpdateVersion: types.optional(types.number()),
+    canInstall: types.optional(types.boolean()),
+    checkedAt: types.optional(types.number()),
+    downloadURL: types.optional(types.string()),
+    Release: types.optional(z.array(shared.Release$inboundSchema)),
+    status: types.optional(types.number()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Release": "release",
+    });
+  })
+);
 
 export function getUpdatesStatusMediaContainerFromJSON(
   jsonString: string,
@@ -85,20 +87,22 @@ export function getUpdatesStatusMediaContainerFromJSON(
 export const GetUpdatesStatusResponse$inboundSchema: z.ZodType<
   GetUpdatesStatusResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetUpdatesStatusMediaContainer$inboundSchema),
-  ),
-  checkedAt: types.optional(types.number()),
-  downloadURL: types.optional(types.string()),
-  Release: types.optional(z.array(shared.Release$inboundSchema)),
-  status: types.optional(types.number()),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-    "Release": "release",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetUpdatesStatusMediaContainer$inboundSchema),
+    ),
+    checkedAt: types.optional(types.number()),
+    downloadURL: types.optional(types.string()),
+    Release: types.optional(z.array(shared.Release$inboundSchema)),
+    status: types.optional(types.number()),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+      "Release": "release",
+    });
+  })
+);
 
 export function getUpdatesStatusResponseFromJSON(
   jsonString: string,

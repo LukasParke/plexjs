@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -210,32 +210,36 @@ export type GetServerInfoRequest$Outbound = {
 export const GetServerInfoRequest$outboundSchema: z.ZodType<
   GetServerInfoRequest$Outbound,
   GetServerInfoRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getServerInfoRequestToJSON(
   getServerInfoRequest: GetServerInfoRequest,
@@ -249,65 +253,67 @@ export function getServerInfoRequestToJSON(
 export const GetServerInfoResponse$inboundSchema: z.ZodType<
   GetServerInfoResponse,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  allowCameraUpload: types.optional(types.boolean()),
-  allowChannelAccess: types.optional(types.boolean()),
-  allowMediaDeletion: types.optional(types.boolean()),
-  allowSharing: types.optional(types.boolean()),
-  allowSync: types.optional(types.boolean()),
-  allowTuners: types.optional(types.boolean()),
-  backgroundProcessing: types.optional(types.boolean()),
-  certificate: types.optional(types.boolean()),
-  companionProxy: types.optional(types.boolean()),
-  countryCode: types.optional(types.string()),
-  diagnostics: types.optional(z.array(types.string())),
-  eventStream: types.optional(types.boolean()),
-  friendlyName: types.optional(types.string()),
-  hubSearch: types.optional(types.boolean()),
-  itemClusters: types.optional(types.boolean()),
-  livetv: types.optional(types.number()),
-  machineIdentifier: types.optional(z.any()),
-  mediaProviders: types.optional(types.boolean()),
-  multiuser: types.optional(types.boolean()),
-  musicAnalysis: types.optional(types.number()),
-  myPlex: types.optional(types.boolean()),
-  myPlexMappingState: types.optional(z.any()),
-  myPlexSigninState: types.optional(z.any()),
-  myPlexSubscription: types.optional(types.boolean()),
-  myPlexUsername: types.optional(types.string()),
-  offlineTranscode: types.optional(types.number()),
-  ownerFeatures: types.optional(z.array(types.string())),
-  platform: types.optional(types.string()),
-  platformVersion: types.optional(types.string()),
-  pluginHost: types.optional(types.boolean()),
-  pushNotifications: types.optional(types.boolean()),
-  readOnlyLibraries: types.optional(types.boolean()),
-  streamingBrainABRVersion: types.optional(types.number()),
-  streamingBrainVersion: types.optional(types.number()),
-  sync: types.optional(types.boolean()),
-  transcoderActiveVideoSessions: types.optional(types.number()),
-  transcoderAudio: types.optional(types.boolean()),
-  transcoderLyrics: types.optional(types.boolean()),
-  transcoderPhoto: types.optional(types.boolean()),
-  transcoderSubtitles: types.optional(types.boolean()),
-  transcoderVideo: types.optional(types.boolean()),
-  transcoderVideoBitrates: types.optional(z.array(types.string())),
-  transcoderVideoQualities: types.optional(z.array(types.string())),
-  transcoderVideoResolutions: types.optional(z.array(types.string())),
-  updatedAt: types.optional(types.number()),
-  updater: types.optional(types.boolean()),
-  version: types.optional(types.string()),
-  voiceSearch: types.optional(types.boolean()),
-  Directory: types.optional(z.array(shared.Directory$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    allowCameraUpload: types.optional(types.boolean()),
+    allowChannelAccess: types.optional(types.boolean()),
+    allowMediaDeletion: types.optional(types.boolean()),
+    allowSharing: types.optional(types.boolean()),
+    allowSync: types.optional(types.boolean()),
+    allowTuners: types.optional(types.boolean()),
+    backgroundProcessing: types.optional(types.boolean()),
+    certificate: types.optional(types.boolean()),
+    companionProxy: types.optional(types.boolean()),
+    countryCode: types.optional(types.string()),
+    diagnostics: types.optional(z.array(types.string())),
+    eventStream: types.optional(types.boolean()),
+    friendlyName: types.optional(types.string()),
+    hubSearch: types.optional(types.boolean()),
+    itemClusters: types.optional(types.boolean()),
+    livetv: types.optional(types.number()),
+    machineIdentifier: types.optional(z.any()),
+    mediaProviders: types.optional(types.boolean()),
+    multiuser: types.optional(types.boolean()),
+    musicAnalysis: types.optional(types.number()),
+    myPlex: types.optional(types.boolean()),
+    myPlexMappingState: types.optional(z.any()),
+    myPlexSigninState: types.optional(z.any()),
+    myPlexSubscription: types.optional(types.boolean()),
+    myPlexUsername: types.optional(types.string()),
+    offlineTranscode: types.optional(types.number()),
+    ownerFeatures: types.optional(z.array(types.string())),
+    platform: types.optional(types.string()),
+    platformVersion: types.optional(types.string()),
+    pluginHost: types.optional(types.boolean()),
+    pushNotifications: types.optional(types.boolean()),
+    readOnlyLibraries: types.optional(types.boolean()),
+    streamingBrainABRVersion: types.optional(types.number()),
+    streamingBrainVersion: types.optional(types.number()),
+    sync: types.optional(types.boolean()),
+    transcoderActiveVideoSessions: types.optional(types.number()),
+    transcoderAudio: types.optional(types.boolean()),
+    transcoderLyrics: types.optional(types.boolean()),
+    transcoderPhoto: types.optional(types.boolean()),
+    transcoderSubtitles: types.optional(types.boolean()),
+    transcoderVideo: types.optional(types.boolean()),
+    transcoderVideoBitrates: types.optional(z.array(types.string())),
+    transcoderVideoQualities: types.optional(z.array(types.string())),
+    transcoderVideoResolutions: types.optional(z.array(types.string())),
+    updatedAt: types.optional(types.number()),
+    updater: types.optional(types.boolean()),
+    version: types.optional(types.string()),
+    voiceSearch: types.optional(types.boolean()),
+    Directory: types.optional(z.array(shared.Directory$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getServerInfoResponseFromJSON(
   jsonString: string,

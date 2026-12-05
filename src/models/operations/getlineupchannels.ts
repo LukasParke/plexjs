@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -221,33 +221,37 @@ export type GetLineupChannelsRequest$Outbound = {
 export const GetLineupChannelsRequest$outboundSchema: z.ZodType<
   GetLineupChannelsRequest$Outbound,
   GetLineupChannelsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  lineup: z.array(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    lineup: z.array(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getLineupChannelsRequestToJSON(
   getLineupChannelsRequest: GetLineupChannelsRequest,
@@ -259,23 +263,26 @@ export function getLineupChannelsRequestToJSON(
 
 /** @internal */
 export const LineupType$inboundSchema: z.ZodType<LineupTypeOpen, unknown> =
-  openEnums.inboundSchemaInt(LineupType);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(LineupType));
 
 /** @internal */
-export const Lineup$inboundSchema: z.ZodType<Lineup, unknown> = z.object({
-  title: types.optional(types.string()),
-  type: types.optional(types.string()),
-  identifier: types.optional(types.string()),
-  key: types.optional(types.string()),
-  lineupType: types.optional(LineupType$inboundSchema),
-  location: types.optional(types.string()),
-  uuid: types.optional(types.string()),
-  Channel: types.optional(z.array(shared.Channel$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Channel": "channel",
-  });
-});
+export const Lineup$inboundSchema: z.ZodType<Lineup, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      type: types.optional(types.string()),
+      identifier: types.optional(types.string()),
+      key: types.optional(types.string()),
+      lineupType: types.optional(LineupType$inboundSchema),
+      location: types.optional(types.string()),
+      uuid: types.optional(types.string()),
+      Channel: types.optional(z.array(shared.Channel$inboundSchema)),
+    }).transform((v) => {
+      return remap$(v, {
+        "Channel": "channel",
+      });
+    })
+  );
 
 export function lineupFromJSON(
   jsonString: string,
@@ -291,17 +298,19 @@ export function lineupFromJSON(
 export const GetLineupChannelsMediaContainer$inboundSchema: z.ZodType<
   GetLineupChannelsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Lineup: types.optional(z.array(z.lazy(() => Lineup$inboundSchema))),
-}).transform((v) => {
-  return remap$(v, {
-    "Lineup": "lineup",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Lineup: types.optional(z.array(z.lazy(() => Lineup$inboundSchema))),
+  }).transform((v) => {
+    return remap$(v, {
+      "Lineup": "lineup",
+    });
+  })
+);
 
 export function getLineupChannelsMediaContainerFromJSON(
   jsonString: string,
@@ -317,15 +326,17 @@ export function getLineupChannelsMediaContainerFromJSON(
 export const GetLineupChannelsResponse$inboundSchema: z.ZodType<
   GetLineupChannelsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetLineupChannelsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetLineupChannelsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getLineupChannelsResponseFromJSON(
   jsonString: string,

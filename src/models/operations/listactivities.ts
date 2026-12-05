@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -25,13 +25,15 @@ export type ListActivitiesResponse = {
 export const ListActivitiesMediaContainer$inboundSchema: z.ZodType<
   ListActivitiesMediaContainer,
   unknown
-> = z.object({
-  Activity: types.optional(z.array(shared.Activity$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Activity": "activity",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Activity: types.optional(z.array(shared.Activity$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Activity": "activity",
+    });
+  })
+);
 
 export function listActivitiesMediaContainerFromJSON(
   jsonString: string,
@@ -47,15 +49,17 @@ export function listActivitiesMediaContainerFromJSON(
 export const ListActivitiesResponse$inboundSchema: z.ZodType<
   ListActivitiesResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => ListActivitiesMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => ListActivitiesMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function listActivitiesResponseFromJSON(
   jsonString: string,

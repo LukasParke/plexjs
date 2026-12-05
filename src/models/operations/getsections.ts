@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -52,19 +52,21 @@ export type GetSectionsResponse = {
 export const GetSectionsMediaContainer$inboundSchema: z.ZodType<
   GetSectionsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  allowSync: types.optional(shared.AllowSync$inboundSchema),
-  Directory: types.optional(z.array(shared.LibrarySection$inboundSchema)),
-  title1: types.optional(types.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    allowSync: types.optional(shared.AllowSync$inboundSchema),
+    Directory: types.optional(z.array(shared.LibrarySection$inboundSchema)),
+    title1: types.optional(types.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+    });
+  })
+);
 
 export function getSectionsMediaContainerFromJSON(
   jsonString: string,
@@ -80,15 +82,17 @@ export function getSectionsMediaContainerFromJSON(
 export const GetSectionsResponseBody$inboundSchema: z.ZodType<
   GetSectionsResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetSectionsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetSectionsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getSectionsResponseBodyFromJSON(
   jsonString: string,
@@ -104,15 +108,17 @@ export function getSectionsResponseBodyFromJSON(
 export const GetSectionsResponse$inboundSchema: z.ZodType<
   GetSectionsResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => GetSectionsResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => GetSectionsResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getSectionsResponseFromJSON(
   jsonString: string,

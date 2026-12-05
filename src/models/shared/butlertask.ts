@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -36,15 +36,17 @@ export type ButlerTask = {
 };
 
 /** @internal */
-export const ButlerTask$inboundSchema: z.ZodType<ButlerTask, unknown> = z
-  .object({
-    title: types.optional(types.string()),
-    description: types.optional(types.string()),
-    enabled: types.optional(types.boolean()),
-    interval: types.optional(types.number()),
-    name: types.optional(types.string()),
-    scheduleRandomized: types.optional(types.boolean()),
-  });
+export const ButlerTask$inboundSchema: z.ZodType<ButlerTask, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      description: types.optional(types.string()),
+      enabled: types.optional(types.boolean()),
+      interval: types.optional(types.number()),
+      name: types.optional(types.string()),
+      scheduleRandomized: types.optional(types.boolean()),
+    })
+  );
 
 export function butlerTaskFromJSON(
   jsonString: string,

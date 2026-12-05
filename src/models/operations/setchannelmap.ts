@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type SetChannelmapGlobals = {
@@ -133,7 +134,7 @@ export type SetChannelmapChannelMapping$Outbound = {};
 export const SetChannelmapChannelMapping$outboundSchema: z.ZodType<
   SetChannelmapChannelMapping$Outbound,
   SetChannelmapChannelMapping
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function setChannelmapChannelMappingToJSON(
   setChannelmapChannelMapping: SetChannelmapChannelMapping,
@@ -152,7 +153,7 @@ export type ChannelMappingByKey$Outbound = {};
 export const ChannelMappingByKey$outboundSchema: z.ZodType<
   ChannelMappingByKey$Outbound,
   ChannelMappingByKey
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function channelMappingByKeyToJSON(
   channelMappingByKey: ChannelMappingByKey,
@@ -185,38 +186,42 @@ export type SetChannelmapRequest$Outbound = {
 export const SetChannelmapRequest$outboundSchema: z.ZodType<
   SetChannelmapRequest$Outbound,
   SetChannelmapRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  deviceId: z.int(),
-  channelMapping: z.lazy(() => SetChannelmapChannelMapping$outboundSchema)
-    .optional(),
-  channelMappingByKey: z.lazy(() => ChannelMappingByKey$outboundSchema)
-    .optional(),
-  channelsEnabled: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    deviceId: z.int(),
+    channelMapping: z.lazy(() => SetChannelmapChannelMapping$outboundSchema)
+      .optional(),
+    channelMappingByKey: z.lazy(() => ChannelMappingByKey$outboundSchema)
+      .optional(),
+    channelsEnabled: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function setChannelmapRequestToJSON(
   setChannelmapRequest: SetChannelmapRequest,

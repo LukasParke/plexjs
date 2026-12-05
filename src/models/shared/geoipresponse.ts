@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -19,19 +19,21 @@ export type GeoIPResponse = {
 };
 
 /** @internal */
-export const GeoIPResponse$inboundSchema: z.ZodType<GeoIPResponse, unknown> = z
-  .object({
-    city: types.optional(types.string()),
-    coordinates: types.optional(types.string()),
-    country: types.optional(types.string()),
-    country_code: types.optional(types.string()),
-    subdivisions: types.optional(types.string()),
-    timezone: types.optional(types.string()),
-  }).transform((v) => {
-    return remap$(v, {
-      "country_code": "countryCode",
-    });
-  });
+export const GeoIPResponse$inboundSchema: z.ZodType<GeoIPResponse, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      city: types.optional(types.string()),
+      coordinates: types.optional(types.string()),
+      country: types.optional(types.string()),
+      country_code: types.optional(types.string()),
+      subdivisions: types.optional(types.string()),
+      timezone: types.optional(types.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "country_code": "countryCode",
+      });
+    })
+  );
 
 export function geoIPResponseFromJSON(
   jsonString: string,

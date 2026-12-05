@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -23,17 +23,19 @@ export type DeviceChannel = {
 };
 
 /** @internal */
-export const DeviceChannel$inboundSchema: z.ZodType<DeviceChannel, unknown> = z
-  .object({
-    drm: types.optional(types.boolean()),
-    favorite: types.optional(types.boolean()),
-    hd: types.optional(types.boolean()),
-    identifier: types.optional(types.string()),
-    key: types.optional(types.string()),
-    name: types.optional(types.string()),
-    signalQuality: types.optional(types.number()),
-    signalStrength: types.optional(types.number()),
-  });
+export const DeviceChannel$inboundSchema: z.ZodType<DeviceChannel, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      drm: types.optional(types.boolean()),
+      favorite: types.optional(types.boolean()),
+      hd: types.optional(types.boolean()),
+      identifier: types.optional(types.string()),
+      key: types.optional(types.string()),
+      name: types.optional(types.string()),
+      signalQuality: types.optional(types.number()),
+      signalStrength: types.optional(types.number()),
+    })
+  );
 
 export function deviceChannelFromJSON(
   jsonString: string,

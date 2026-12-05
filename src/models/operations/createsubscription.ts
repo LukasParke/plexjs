@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -188,9 +188,8 @@ export type CreateSubscriptionResponse = {
 export type Hints$Outbound = {};
 
 /** @internal */
-export const Hints$outboundSchema: z.ZodType<Hints$Outbound, Hints> = z.object(
-  {},
-);
+export const Hints$outboundSchema: z.ZodType<Hints$Outbound, Hints> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function hintsToJSON(hints: Hints): string {
   return JSON.stringify(Hints$outboundSchema.parse(hints));
@@ -203,7 +202,7 @@ export type CreateSubscriptionPrefs$Outbound = {};
 export const CreateSubscriptionPrefs$outboundSchema: z.ZodType<
   CreateSubscriptionPrefs$Outbound,
   CreateSubscriptionPrefs
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function createSubscriptionPrefsToJSON(
   createSubscriptionPrefs: CreateSubscriptionPrefs,
@@ -217,8 +216,8 @@ export function createSubscriptionPrefsToJSON(
 export type Params$Outbound = {};
 
 /** @internal */
-export const Params$outboundSchema: z.ZodType<Params$Outbound, Params> = z
-  .object({});
+export const Params$outboundSchema: z.ZodType<Params$Outbound, Params> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function paramsToJSON(params: Params): string {
   return JSON.stringify(Params$outboundSchema.parse(params));
@@ -249,38 +248,42 @@ export type CreateSubscriptionRequest$Outbound = {
 export const CreateSubscriptionRequest$outboundSchema: z.ZodType<
   CreateSubscriptionRequest$Outbound,
   CreateSubscriptionRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  targetLibrarySectionID: z.int().optional(),
-  targetSectionLocationID: z.int().optional(),
-  mediaType: z.int().optional(),
-  hints: z.lazy(() => Hints$outboundSchema).optional(),
-  prefs: z.lazy(() => CreateSubscriptionPrefs$outboundSchema).optional(),
-  params: z.lazy(() => Params$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    targetLibrarySectionID: z.int().optional(),
+    targetSectionLocationID: z.int().optional(),
+    mediaType: z.int().optional(),
+    hints: z.lazy(() => Hints$outboundSchema).optional(),
+    prefs: z.lazy(() => CreateSubscriptionPrefs$outboundSchema).optional(),
+    params: z.lazy(() => Params$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function createSubscriptionRequestToJSON(
   createSubscriptionRequest: CreateSubscriptionRequest,
@@ -294,19 +297,21 @@ export function createSubscriptionRequestToJSON(
 export const CreateSubscriptionMediaContainer$inboundSchema: z.ZodType<
   CreateSubscriptionMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  MediaSubscription: types.optional(
-    z.array(shared.MediaSubscription$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaSubscription": "mediaSubscription",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    MediaSubscription: types.optional(
+      z.array(shared.MediaSubscription$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaSubscription": "mediaSubscription",
+    });
+  })
+);
 
 export function createSubscriptionMediaContainerFromJSON(
   jsonString: string,
@@ -322,15 +327,17 @@ export function createSubscriptionMediaContainerFromJSON(
 export const CreateSubscriptionResponseBody$inboundSchema: z.ZodType<
   CreateSubscriptionResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => CreateSubscriptionMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => CreateSubscriptionMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function createSubscriptionResponseBodyFromJSON(
   jsonString: string,
@@ -346,15 +353,17 @@ export function createSubscriptionResponseBodyFromJSON(
 export const CreateSubscriptionResponse$inboundSchema: z.ZodType<
   CreateSubscriptionResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => CreateSubscriptionResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => CreateSubscriptionResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function createSubscriptionResponseFromJSON(
   jsonString: string,

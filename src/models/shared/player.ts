@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -75,23 +75,26 @@ export type Player = {
 };
 
 /** @internal */
-export const Player$inboundSchema: z.ZodType<Player, unknown> = z.object({
-  title: types.optional(types.string()),
-  address: types.optional(types.string()),
-  local: types.optional(types.boolean()),
-  machineIdentifier: types.optional(types.string()),
-  model: types.optional(types.string()),
-  platform: types.optional(types.string()),
-  platformVersion: types.optional(types.string()),
-  product: types.optional(types.string()),
-  relayed: types.optional(types.boolean()),
-  remotePublicAddress: types.optional(types.string()),
-  secure: types.optional(types.boolean()),
-  state: types.optional(types.string()),
-  userID: types.optional(types.number()),
-  vendor: types.optional(types.string()),
-  version: types.optional(types.string()),
-});
+export const Player$inboundSchema: z.ZodType<Player, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.optional(types.string()),
+      address: types.optional(types.string()),
+      local: types.optional(types.boolean()),
+      machineIdentifier: types.optional(types.string()),
+      model: types.optional(types.string()),
+      platform: types.optional(types.string()),
+      platformVersion: types.optional(types.string()),
+      product: types.optional(types.string()),
+      relayed: types.optional(types.boolean()),
+      remotePublicAddress: types.optional(types.string()),
+      secure: types.optional(types.boolean()),
+      state: types.optional(types.string()),
+      userID: types.optional(types.number()),
+      vendor: types.optional(types.string()),
+      version: types.optional(types.string()),
+    })
+  );
 
 export function playerFromJSON(
   jsonString: string,

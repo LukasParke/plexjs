@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -24,11 +24,14 @@ export type Bandwidth = {
 };
 
 /** @internal */
-export const Bandwidth$inboundSchema: z.ZodType<Bandwidth, unknown> = z.object({
-  bandwidth: types.optional(types.number()),
-  resolution: types.optional(types.string()),
-  time: types.optional(types.number()),
-});
+export const Bandwidth$inboundSchema: z.ZodType<Bandwidth, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      bandwidth: types.optional(types.number()),
+      resolution: types.optional(types.string()),
+      time: types.optional(types.number()),
+    })
+  );
 
 export function bandwidthFromJSON(
   jsonString: string,

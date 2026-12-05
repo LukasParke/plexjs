@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -161,34 +161,38 @@ export type GetDownloadQueueItemsRequest$Outbound = {
 export const GetDownloadQueueItemsRequest$outboundSchema: z.ZodType<
   GetDownloadQueueItemsRequest$Outbound,
   GetDownloadQueueItemsRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  queueId: z.int(),
-  itemId: z.array(z.int()),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    queueId: z.int(),
+    itemId: z.array(z.int()),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getDownloadQueueItemsRequestToJSON(
   getDownloadQueueItemsRequest: GetDownloadQueueItemsRequest,
@@ -204,19 +208,21 @@ export function getDownloadQueueItemsRequestToJSON(
 export const GetDownloadQueueItemsMediaContainer$inboundSchema: z.ZodType<
   GetDownloadQueueItemsMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  DownloadQueueItem: types.optional(
-    z.array(shared.DownloadQueueItem$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "DownloadQueueItem": "downloadQueueItem",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    DownloadQueueItem: types.optional(
+      z.array(shared.DownloadQueueItem$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "DownloadQueueItem": "downloadQueueItem",
+    });
+  })
+);
 
 export function getDownloadQueueItemsMediaContainerFromJSON(
   jsonString: string,
@@ -233,15 +239,17 @@ export function getDownloadQueueItemsMediaContainerFromJSON(
 export const GetDownloadQueueItemsResponse$inboundSchema: z.ZodType<
   GetDownloadQueueItemsResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetDownloadQueueItemsMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetDownloadQueueItemsMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getDownloadQueueItemsResponseFromJSON(
   jsonString: string,

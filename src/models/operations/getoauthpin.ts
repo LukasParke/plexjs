@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -144,9 +144,11 @@ export type GetOAuthPinSecurity$Outbound = {
 export const GetOAuthPinSecurity$outboundSchema: z.ZodType<
   GetOAuthPinSecurity$Outbound,
   GetOAuthPinSecurity
-> = z.object({
-  clientIdentifier: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientIdentifier: z.string(),
+  })
+);
 
 export function getOAuthPinSecurityToJSON(
   getOAuthPinSecurity: GetOAuthPinSecurity,
@@ -176,33 +178,37 @@ export type GetOAuthPinRequest$Outbound = {
 export const GetOAuthPinRequest$outboundSchema: z.ZodType<
   GetOAuthPinRequest$Outbound,
   GetOAuthPinRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  pinId: z.int(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    pinId: z.int(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getOAuthPinRequestToJSON(
   getOAuthPinRequest: GetOAuthPinRequest,
@@ -216,21 +222,23 @@ export function getOAuthPinRequestToJSON(
 export const GetOAuthPinResponse$inboundSchema: z.ZodType<
   GetOAuthPinResponse,
   unknown
-> = z.object({
-  authToken: z.nullable(types.string()).optional(),
-  clientIdentifier: types.optional(types.string()),
-  code: types.optional(types.string()),
-  createdAt: types.optional(types.string()),
-  expiresAt: types.optional(types.string()),
-  expiresIn: types.optional(types.number()),
-  id: types.optional(types.number()),
-  newRegistration: types.optional(types.boolean()),
-  pmsIdentifier: z.nullable(types.string()).optional(),
-  pmsVersion: z.nullable(types.string()).optional(),
-  product: types.optional(types.string()),
-  qr: types.optional(types.string()),
-  trusted: types.optional(types.boolean()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authToken: z.nullable(types.string()).optional(),
+    clientIdentifier: types.optional(types.string()),
+    code: types.optional(types.string()),
+    createdAt: types.optional(types.string()),
+    expiresAt: types.optional(types.string()),
+    expiresIn: types.optional(types.number()),
+    id: types.optional(types.number()),
+    newRegistration: types.optional(types.boolean()),
+    pmsIdentifier: z.nullable(types.string()).optional(),
+    pmsVersion: z.nullable(types.string()).optional(),
+    product: types.optional(types.string()),
+    qr: types.optional(types.string()),
+    trusted: types.optional(types.boolean()),
+  })
+);
 
 export function getOAuthPinResponseFromJSON(
   jsonString: string,

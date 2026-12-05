@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -88,25 +88,29 @@ export type PlexDevice = {
 export const PlexDeviceProtocol$inboundSchema: z.ZodType<
   PlexDeviceProtocolOpen,
   unknown
-> = openEnums.inboundSchema(PlexDeviceProtocol);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PlexDeviceProtocol)
+);
 
 /** @internal */
 export const PlexDeviceConnection$inboundSchema: z.ZodType<
   PlexDeviceConnection,
   unknown
-> = z.object({
-  address: types.string(),
-  IPv6: types.boolean(),
-  local: types.boolean(),
-  port: types.number(),
-  protocol: PlexDeviceProtocol$inboundSchema,
-  relay: types.boolean(),
-  uri: types.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "IPv6": "iPv6",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    address: types.string(),
+    IPv6: types.boolean(),
+    local: types.boolean(),
+    port: types.number(),
+    protocol: PlexDeviceProtocol$inboundSchema,
+    relay: types.boolean(),
+    uri: types.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "IPv6": "iPv6",
+    });
+  })
+);
 
 export function plexDeviceConnectionFromJSON(
   jsonString: string,
@@ -119,33 +123,35 @@ export function plexDeviceConnectionFromJSON(
 }
 
 /** @internal */
-export const PlexDevice$inboundSchema: z.ZodType<PlexDevice, unknown> = z
-  .object({
-    accessToken: types.string(),
-    clientIdentifier: types.string(),
-    connections: z.array(z.lazy(() => PlexDeviceConnection$inboundSchema)),
-    createdAt: types.date(),
-    device: z.nullable(types.string()).optional(),
-    dnsRebindingProtection: types.boolean(),
-    home: types.boolean(),
-    httpsRequired: types.boolean(),
-    lastSeenAt: types.date(),
-    name: types.string(),
-    natLoopbackSupported: types.boolean(),
-    owned: types.boolean(),
-    ownerId: types.nullable(types.number()),
-    platform: z.nullable(types.string()).optional(),
-    platformVersion: z.nullable(types.string()).optional(),
-    presence: types.boolean(),
-    product: types.string(),
-    productVersion: types.string(),
-    provides: types.string(),
-    publicAddress: types.string(),
-    publicAddressMatches: types.boolean(),
-    relay: types.boolean(),
-    sourceTitle: types.nullable(types.string()),
-    synced: types.boolean(),
-  });
+export const PlexDevice$inboundSchema: z.ZodType<PlexDevice, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accessToken: types.string(),
+      clientIdentifier: types.string(),
+      connections: z.array(z.lazy(() => PlexDeviceConnection$inboundSchema)),
+      createdAt: types.date(),
+      device: z.nullable(types.string()).optional(),
+      dnsRebindingProtection: types.boolean(),
+      home: types.boolean(),
+      httpsRequired: types.boolean(),
+      lastSeenAt: types.date(),
+      name: types.string(),
+      natLoopbackSupported: types.boolean(),
+      owned: types.boolean(),
+      ownerId: types.nullable(types.number()),
+      platform: z.nullable(types.string()).optional(),
+      platformVersion: z.nullable(types.string()).optional(),
+      presence: types.boolean(),
+      product: types.string(),
+      productVersion: types.string(),
+      provides: types.string(),
+      publicAddress: types.string(),
+      publicAddressMatches: types.boolean(),
+      relay: types.boolean(),
+      sourceTitle: types.nullable(types.string()),
+      synced: types.boolean(),
+    })
+  );
 
 export function plexDeviceFromJSON(
   jsonString: string,

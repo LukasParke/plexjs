@@ -3,7 +3,11 @@
  */
 
 import * as z from "zod/v4";
-import { remap as remap$ } from "../../lib/primitives.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type TranscodeSubtitlesGlobals = {
@@ -270,17 +274,17 @@ export type TranscodeSubtitlesRequest = {
 /** @internal */
 export const TranscodeSubtitlesLocation$outboundSchema: z.ZodEnum<
   typeof TranscodeSubtitlesLocation
-> = z.enum(TranscodeSubtitlesLocation);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(TranscodeSubtitlesLocation));
 
 /** @internal */
 export const TranscodeSubtitlesProtocol$outboundSchema: z.ZodEnum<
   typeof TranscodeSubtitlesProtocol
-> = z.enum(TranscodeSubtitlesProtocol);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(TranscodeSubtitlesProtocol));
 
 /** @internal */
 export const TranscodeSubtitlesSubtitles$outboundSchema: z.ZodEnum<
   typeof TranscodeSubtitlesSubtitles
-> = z.enum(TranscodeSubtitlesSubtitles);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(TranscodeSubtitlesSubtitles));
 
 /** @internal */
 export type TranscodeSubtitlesRequest$Outbound = {
@@ -335,77 +339,83 @@ export type TranscodeSubtitlesRequest$Outbound = {
 export const TranscodeSubtitlesRequest$outboundSchema: z.ZodType<
   TranscodeSubtitlesRequest$Outbound,
   TranscodeSubtitlesRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  transcodeType: shared.TranscodeType$outboundSchema,
-  transcodeSessionId: z.string().optional(),
-  advancedSubtitles: shared.AdvancedSubtitles$outboundSchema.optional(),
-  platformQueryParameter: z.string().optional(),
-  audioBoost: z.int().optional(),
-  audioChannelCount: z.int().optional(),
-  autoAdjustQuality: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  autoAdjustSubtitle: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  directPlay: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  directStream: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  directStreamAudio: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  disableResolutionRotation: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  hasMDE: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  location: TranscodeSubtitlesLocation$outboundSchema.optional(),
-  mediaBufferSize: z.int().optional(),
-  mediaIndex: z.int().optional(),
-  musicBitrate: z.int().optional(),
-  offset: z.number().optional(),
-  partIndex: z.int().optional(),
-  path: z.string().optional(),
-  peakBitrate: z.int().optional(),
-  photoResolution: z.string().optional(),
-  protocol: TranscodeSubtitlesProtocol$outboundSchema.optional(),
-  secondsPerSegment: z.int().optional(),
-  subtitleSize: z.int().optional(),
-  subtitles: TranscodeSubtitlesSubtitles$outboundSchema.optional(),
-  maxVideoBitrate: z.int().optional(),
-  videoResolution: z.string().optional(),
-  copyts: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  videoBitrate: z.int().optional(),
-  videoQuality: z.int().optional(),
-  xPlexClientProfileExtra: z.string().optional(),
-  xPlexClientProfileName: z.string().optional(),
-  xPlexSessionIdentifier: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    xPlexClientProfileExtra: "X-Plex-Client-Profile-Extra",
-    xPlexClientProfileName: "X-Plex-Client-Profile-Name",
-    xPlexSessionIdentifier: "X-Plex-Session-Identifier",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    transcodeType: shared.TranscodeType$outboundSchema,
+    transcodeSessionId: z.string().optional(),
+    advancedSubtitles: shared.AdvancedSubtitles$outboundSchema.optional(),
+    platformQueryParameter: z.string().optional(),
+    audioBoost: z.int().optional(),
+    audioChannelCount: z.int().optional(),
+    autoAdjustQuality: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    autoAdjustSubtitle: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    directPlay: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    directStream: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    directStreamAudio: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    disableResolutionRotation: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    hasMDE: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    location: TranscodeSubtitlesLocation$outboundSchema.optional(),
+    mediaBufferSize: z.int().optional(),
+    mediaIndex: z.int().optional(),
+    musicBitrate: z.int().optional(),
+    offset: z.number().optional(),
+    partIndex: z.int().optional(),
+    path: z.string().optional(),
+    peakBitrate: z.int().optional(),
+    photoResolution: z.string().refine(matchesPattern$("^\\d+[x:]\\d+$"), {
+      message: "Value must match pattern ^\\d+[x:]\\d+$",
+    }).optional(),
+    protocol: TranscodeSubtitlesProtocol$outboundSchema.optional(),
+    secondsPerSegment: z.int().optional(),
+    subtitleSize: z.int().optional(),
+    subtitles: TranscodeSubtitlesSubtitles$outboundSchema.optional(),
+    maxVideoBitrate: z.int().optional(),
+    videoResolution: z.string().optional(),
+    copyts: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    videoBitrate: z.int().optional(),
+    videoQuality: z.int().optional(),
+    xPlexClientProfileExtra: z.string().optional(),
+    xPlexClientProfileName: z.string().optional(),
+    xPlexSessionIdentifier: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      xPlexClientProfileExtra: "X-Plex-Client-Profile-Extra",
+      xPlexClientProfileName: "X-Plex-Client-Profile-Name",
+      xPlexSessionIdentifier: "X-Plex-Session-Identifier",
+    });
+  })
+);
 
 export function transcodeSubtitlesRequestToJSON(
   transcodeSubtitlesRequest: TranscodeSubtitlesRequest,

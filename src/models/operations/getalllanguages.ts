@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -47,17 +47,19 @@ export type GetAllLanguagesResponse = {
 export const GetAllLanguagesMediaContainer$inboundSchema: z.ZodType<
   GetAllLanguagesMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Language: types.optional(z.array(shared.EPGLanguage$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Language": "language",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Language: types.optional(z.array(shared.EPGLanguage$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Language": "language",
+    });
+  })
+);
 
 export function getAllLanguagesMediaContainerFromJSON(
   jsonString: string,
@@ -73,15 +75,17 @@ export function getAllLanguagesMediaContainerFromJSON(
 export const GetAllLanguagesResponseBody$inboundSchema: z.ZodType<
   GetAllLanguagesResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetAllLanguagesMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetAllLanguagesMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getAllLanguagesResponseBodyFromJSON(
   jsonString: string,
@@ -97,15 +101,17 @@ export function getAllLanguagesResponseBodyFromJSON(
 export const GetAllLanguagesResponse$inboundSchema: z.ZodType<
   GetAllLanguagesResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => GetAllLanguagesResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => GetAllLanguagesResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getAllLanguagesResponseFromJSON(
   jsonString: string,

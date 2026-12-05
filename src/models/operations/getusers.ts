@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -387,32 +387,36 @@ export type GetUsersRequest$Outbound = {
 export const GetUsersRequest$outboundSchema: z.ZodType<
   GetUsersRequest$Outbound,
   GetUsersRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+    });
+  })
+);
 
 export function getUsersRequestToJSON(
   getUsersRequest: GetUsersRequest,
@@ -424,66 +428,77 @@ export function getUsersRequestToJSON(
 export const AllowCameraUpload$inboundSchema: z.ZodType<
   AllowCameraUploadOpen,
   unknown
-> = openEnums.inboundSchemaInt(AllowCameraUpload);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(AllowCameraUpload)
+);
 
 /** @internal */
 export const AllowChannels$inboundSchema: z.ZodType<
   AllowChannelsOpen,
   unknown
-> = openEnums.inboundSchemaInt(AllowChannels);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(AllowChannels)
+);
 
 /** @internal */
 export const AllowSubtitleAdmin$inboundSchema: z.ZodType<
   AllowSubtitleAdminOpen,
   unknown
-> = openEnums.inboundSchemaInt(AllowSubtitleAdmin);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(AllowSubtitleAdmin)
+);
 
 /** @internal */
 export const GetUsersAllowSync$inboundSchema: z.ZodType<
   GetUsersAllowSyncOpen,
   unknown
-> = openEnums.inboundSchemaInt(GetUsersAllowSync);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(GetUsersAllowSync)
+);
 
 /** @internal */
 export const AllowTuners$inboundSchema: z.ZodType<AllowTunersOpen, unknown> =
-  openEnums.inboundSchemaInt(AllowTuners);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(AllowTuners));
 
 /** @internal */
-export const Home$inboundSchema: z.ZodType<HomeOpen, unknown> = openEnums
-  .inboundSchemaInt(Home);
+export const Home$inboundSchema: z.ZodType<HomeOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Home));
 
 /** @internal */
 export const Protected$inboundSchema: z.ZodType<ProtectedOpen, unknown> =
-  openEnums.inboundSchemaInt(Protected);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Protected));
 
 /** @internal */
 export const Restricted$inboundSchema: z.ZodType<RestrictedOpen, unknown> =
-  openEnums.inboundSchemaInt(Restricted);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Restricted));
 
 /** @internal */
 export const AllLibraries$inboundSchema: z.ZodType<AllLibrariesOpen, unknown> =
-  openEnums.inboundSchemaInt(AllLibraries);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(AllLibraries));
 
 /** @internal */
-export const Owned$inboundSchema: z.ZodType<OwnedOpen, unknown> = openEnums
-  .inboundSchemaInt(Owned);
+export const Owned$inboundSchema: z.ZodType<OwnedOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Owned));
 
 /** @internal */
-export const Pending$inboundSchema: z.ZodType<PendingOpen, unknown> = openEnums
-  .inboundSchemaInt(Pending);
+export const Pending$inboundSchema: z.ZodType<PendingOpen, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchemaInt(Pending));
 
 /** @internal */
-export const Server$inboundSchema: z.ZodType<Server, unknown> = z.object({
-  allLibraries: AllLibraries$inboundSchema.default(AllLibraries.Disable),
-  id: types.number(),
-  lastSeenAt: types.number(),
-  machineIdentifier: types.string(),
-  name: types.string(),
-  numLibraries: types.number(),
-  owned: Owned$inboundSchema.default(Owned.Disable),
-  pending: Pending$inboundSchema.default(Pending.Disable),
-  serverId: types.number(),
-});
+export const Server$inboundSchema: z.ZodType<Server, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      allLibraries: AllLibraries$inboundSchema.default(AllLibraries.Disable),
+      id: types.number(),
+      lastSeenAt: types.number(),
+      machineIdentifier: types.string(),
+      name: types.string(),
+      numLibraries: types.number(),
+      owned: Owned$inboundSchema.default(Owned.Disable),
+      pending: Pending$inboundSchema.default(Pending.Disable),
+      serverId: types.number(),
+    })
+  );
 
 export function serverFromJSON(
   jsonString: string,
@@ -496,39 +511,41 @@ export function serverFromJSON(
 }
 
 /** @internal */
-export const GetUsersUser$inboundSchema: z.ZodType<GetUsersUser, unknown> = z
-  .object({
-    title: types.string(),
-    allowCameraUpload: AllowCameraUpload$inboundSchema.default(
-      AllowCameraUpload.Disable,
-    ),
-    allowChannels: AllowChannels$inboundSchema.default(AllowChannels.Disable),
-    allowSubtitleAdmin: AllowSubtitleAdmin$inboundSchema.default(
-      AllowSubtitleAdmin.Disable,
-    ),
-    allowSync: GetUsersAllowSync$inboundSchema.default(
-      GetUsersAllowSync.Disable,
-    ),
-    allowTuners: AllowTuners$inboundSchema.default(AllowTuners.Disable),
-    email: types.string(),
-    filterAll: z.nullable(types.string()).optional(),
-    filterMovies: z.nullable(types.string()).optional(),
-    filterMusic: z.nullable(types.string()).optional(),
-    filterPhotos: z.nullable(types.string()).optional(),
-    filterTelevision: types.optional(types.string()),
-    home: Home$inboundSchema.default(Home.Disable),
-    id: types.number(),
-    protected: Protected$inboundSchema.default(Protected.Disable),
-    recommendationsPlaylistId: z.nullable(types.string()).optional(),
-    restricted: Restricted$inboundSchema.default(Restricted.Disable),
-    Server: z.array(z.lazy(() => Server$inboundSchema)),
-    thumb: types.string(),
-    username: types.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      "Server": "server",
-    });
-  });
+export const GetUsersUser$inboundSchema: z.ZodType<GetUsersUser, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      title: types.string(),
+      allowCameraUpload: AllowCameraUpload$inboundSchema.default(
+        AllowCameraUpload.Disable,
+      ),
+      allowChannels: AllowChannels$inboundSchema.default(AllowChannels.Disable),
+      allowSubtitleAdmin: AllowSubtitleAdmin$inboundSchema.default(
+        AllowSubtitleAdmin.Disable,
+      ),
+      allowSync: GetUsersAllowSync$inboundSchema.default(
+        GetUsersAllowSync.Disable,
+      ),
+      allowTuners: AllowTuners$inboundSchema.default(AllowTuners.Disable),
+      email: types.string(),
+      filterAll: z.nullable(types.string()).optional(),
+      filterMovies: z.nullable(types.string()).optional(),
+      filterMusic: z.nullable(types.string()).optional(),
+      filterPhotos: z.nullable(types.string()).optional(),
+      filterTelevision: types.optional(types.string()),
+      home: Home$inboundSchema.default(Home.Disable),
+      id: types.number(),
+      protected: Protected$inboundSchema.default(Protected.Disable),
+      recommendationsPlaylistId: z.nullable(types.string()).optional(),
+      restricted: Restricted$inboundSchema.default(Restricted.Disable),
+      Server: z.array(z.lazy(() => Server$inboundSchema)),
+      thumb: types.string(),
+      username: types.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        "Server": "server",
+      });
+    })
+  );
 
 export function getUsersUserFromJSON(
   jsonString: string,
@@ -544,18 +561,20 @@ export function getUsersUserFromJSON(
 export const GetUsersMediaContainer$inboundSchema: z.ZodType<
   GetUsersMediaContainer,
   unknown
-> = z.object({
-  friendlyName: types.string(),
-  identifier: types.string(),
-  machineIdentifier: types.string(),
-  size: types.number(),
-  totalSize: types.number(),
-  User: z.array(z.lazy(() => GetUsersUser$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "User": "user",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    friendlyName: types.string(),
+    identifier: types.string(),
+    machineIdentifier: types.string(),
+    size: types.number(),
+    totalSize: types.number(),
+    User: z.array(z.lazy(() => GetUsersUser$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "User": "user",
+    });
+  })
+);
 
 export function getUsersMediaContainerFromJSON(
   jsonString: string,
@@ -571,15 +590,17 @@ export function getUsersMediaContainerFromJSON(
 export const GetUsersResponse$inboundSchema: z.ZodType<
   GetUsersResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetUsersMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetUsersMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getUsersResponseFromJSON(
   jsonString: string,

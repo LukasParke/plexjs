@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -21,10 +21,12 @@ export type AddedQueueItem = {
 
 /** @internal */
 export const AddedQueueItem$inboundSchema: z.ZodType<AddedQueueItem, unknown> =
-  z.object({
-    id: types.optional(types.number()),
-    key: types.optional(types.string()),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: types.optional(types.number()),
+      key: types.optional(types.string()),
+    })
+  );
 
 export function addedQueueItemFromJSON(
   jsonString: string,

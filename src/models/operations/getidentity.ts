@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -36,12 +36,14 @@ export type GetIdentityResponse = {
 export const GetIdentityMediaContainer$inboundSchema: z.ZodType<
   GetIdentityMediaContainer,
   unknown
-> = z.object({
-  claimed: types.optional(types.boolean()),
-  machineIdentifier: types.optional(types.string()),
-  size: types.optional(types.number()),
-  version: types.optional(types.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    claimed: types.optional(types.boolean()),
+    machineIdentifier: types.optional(types.string()),
+    size: types.optional(types.number()),
+    version: types.optional(types.string()),
+  })
+);
 
 export function getIdentityMediaContainerFromJSON(
   jsonString: string,
@@ -57,15 +59,17 @@ export function getIdentityMediaContainerFromJSON(
 export const GetIdentityResponse$inboundSchema: z.ZodType<
   GetIdentityResponse,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetIdentityMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetIdentityMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getIdentityResponseFromJSON(
   jsonString: string,

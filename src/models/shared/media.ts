@@ -6,6 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
@@ -79,13 +80,17 @@ export type Media = {
 export const HasVoiceActivityEnum$inboundSchema: z.ZodType<
   HasVoiceActivityEnumOpen,
   unknown
-> = openEnums.inboundSchema(HasVoiceActivityEnum);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HasVoiceActivityEnum)
+);
 
 /** @internal */
 export const HasVoiceActivity$inboundSchema: z.ZodType<
   HasVoiceActivity,
   unknown
-> = smartUnion([types.boolean(), HasVoiceActivityEnum$inboundSchema]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  smartUnion([types.boolean(), HasVoiceActivityEnum$inboundSchema])
+);
 
 export function hasVoiceActivityFromJSON(
   jsonString: string,
@@ -101,41 +106,48 @@ export function hasVoiceActivityFromJSON(
 export const OptimizedForStreaming$inboundSchema: z.ZodType<
   OptimizedForStreamingOpen,
   unknown
-> = openEnums.inboundSchemaInt(OptimizedForStreaming);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchemaInt(OptimizedForStreaming)
+);
 
 /** @internal */
-export const Media$inboundSchema: z.ZodType<Media, unknown> = collectExtraKeys$(
-  z.object({
-    aspectRatio: types.optional(types.number()),
-    audioChannels: types.optional(types.number()),
-    audioCodec: types.optional(types.string()),
-    audioProfile: types.optional(types.string()),
-    bitrate: types.optional(types.number()),
-    container: types.optional(types.string()),
-    duration: types.optional(types.number()),
-    has64bitOffsets: types.optional(types.boolean()),
-    hasVoiceActivity: types.optional(
-      smartUnion([types.boolean(), HasVoiceActivityEnum$inboundSchema]),
-    ),
-    height: types.optional(types.number()),
-    id: types.number(),
-    optimizedForStreaming: types.optional(OptimizedForStreaming$inboundSchema),
-    Part: types.optional(z.array(Part$inboundSchema)),
-    selected: types.optional(types.boolean()),
-    uuid: types.optional(types.string()),
-    videoCodec: types.optional(types.string()),
-    videoFrameRate: types.optional(types.string()),
-    videoProfile: types.optional(types.string()),
-    videoResolution: types.optional(types.string()),
-    width: types.optional(types.number()),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "Part": "part",
-  });
-});
+export const Media$inboundSchema: z.ZodType<Media, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        aspectRatio: types.optional(types.number()),
+        audioChannels: types.optional(types.number()),
+        audioCodec: types.optional(types.string()),
+        audioProfile: types.optional(types.string()),
+        bitrate: types.optional(types.number()),
+        container: types.optional(types.string()),
+        duration: types.optional(types.number()),
+        has64bitOffsets: types.optional(types.boolean()),
+        hasVoiceActivity: types.optional(
+          smartUnion([types.boolean(), HasVoiceActivityEnum$inboundSchema]),
+        ),
+        height: types.optional(types.number()),
+        id: types.number(),
+        optimizedForStreaming: types.optional(
+          OptimizedForStreaming$inboundSchema,
+        ),
+        Part: types.optional(z.array(Part$inboundSchema)),
+        selected: types.optional(types.boolean()),
+        uuid: types.optional(types.string()),
+        videoCodec: types.optional(types.string()),
+        videoFrameRate: types.optional(types.string()),
+        videoProfile: types.optional(types.string()),
+        videoResolution: types.optional(types.string()),
+        width: types.optional(types.number()),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    ).transform((v) => {
+      return remap$(v, {
+        "Part": "part",
+      });
+    })
+  );
 
 export function mediaFromJSON(
   jsonString: string,

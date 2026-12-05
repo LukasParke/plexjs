@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -22,14 +22,17 @@ export type AuthKeysResponse = {
 };
 
 /** @internal */
-export const Key$inboundSchema: z.ZodType<Key, unknown> = z.object({
-  alg: types.optional(types.string()),
-  e: types.optional(types.string()),
-  kid: types.optional(types.string()),
-  kty: types.optional(types.string()),
-  n: types.optional(types.string()),
-  use: types.optional(types.string()),
-});
+export const Key$inboundSchema: z.ZodType<Key, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      alg: types.optional(types.string()),
+      e: types.optional(types.string()),
+      kid: types.optional(types.string()),
+      kty: types.optional(types.string()),
+      n: types.optional(types.string()),
+      use: types.optional(types.string()),
+    })
+  );
 
 export function keyFromJSON(
   jsonString: string,
@@ -45,9 +48,11 @@ export function keyFromJSON(
 export const AuthKeysResponse$inboundSchema: z.ZodType<
   AuthKeysResponse,
   unknown
-> = z.object({
-  keys: types.optional(z.array(z.lazy(() => Key$inboundSchema))),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    keys: types.optional(z.array(z.lazy(() => Key$inboundSchema))),
+  })
+);
 
 export function authKeysResponseFromJSON(
   jsonString: string,

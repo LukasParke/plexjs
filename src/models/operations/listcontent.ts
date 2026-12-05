@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -429,101 +429,113 @@ export type ListContentRequest$Outbound = {
 export const ListContentRequest$outboundSchema: z.ZodType<
   ListContentRequest$Outbound,
   ListContentRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  clientIdentifier: z.string().optional(),
-  product: z.string().optional(),
-  version: z.string().optional(),
-  platform: z.string().optional(),
-  platformVersion: z.string().optional(),
-  device: z.string().optional(),
-  model: z.string().optional(),
-  deviceVendor: z.string().optional(),
-  deviceName: z.string().optional(),
-  marketplace: z.string().optional(),
-  pmsApiVersion: z.string().optional(),
-  xPlexContainerStart: z.int().default(0),
-  xPlexContainerSize: z.int().default(50),
-  mediaQuery: shared.MediaQuery$outboundSchema.optional(),
-  sectionId: z.int(),
-  updatedAtAfter: z.int().optional(),
-  updatedAtBefore: z.int().optional(),
-  addedAtAfter: z.int().optional(),
-  addedAtBefore: z.int().optional(),
-  includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeGuids: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeCollections: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeExternalMedia: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeAdvanced: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  checkFiles: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeRelated: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeExtras: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includePopularLeaves: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeConcerts: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeOnDeck: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeChapters: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includePreferences: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeBandwidths: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeLoudnessRamps: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeStations: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeExternalIds: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  includeReviews: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeCredits: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeArt: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeThumb: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeBanner: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeTheme: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeFields: z.string().optional(),
-  excludeFields: z.string().optional(),
-  asyncAugmentMetadata: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  asyncRefreshLocalMediaAgent: shared.BoolInt$outboundSchema.default(
-    shared.BoolInt.False,
-  ),
-  nocache: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  skipRefresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  includeOptionalElements: z.string().optional(),
-  excludeElements: z.string().optional(),
-  filters: z.string().optional(),
-  unwatched: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-  genre: z.string().optional(),
-  studio: z.string().optional(),
-  contentRating: z.string().optional(),
-  resolution: z.string().optional(),
-  year: z.int().optional(),
-  firstCharacter: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientIdentifier: "Client-Identifier",
-    product: "Product",
-    version: "Version",
-    platform: "Platform",
-    platformVersion: "Platform-Version",
-    device: "Device",
-    model: "Model",
-    deviceVendor: "Device-Vendor",
-    deviceName: "Device-Name",
-    marketplace: "Marketplace",
-    pmsApiVersion: "Pms-Api-Version",
-    xPlexContainerStart: "X-Plex-Container-Start",
-    xPlexContainerSize: "X-Plex-Container-Size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    clientIdentifier: z.string().optional(),
+    product: z.string().optional(),
+    version: z.string().optional(),
+    platform: z.string().optional(),
+    platformVersion: z.string().optional(),
+    device: z.string().optional(),
+    model: z.string().optional(),
+    deviceVendor: z.string().optional(),
+    deviceName: z.string().optional(),
+    marketplace: z.string().optional(),
+    pmsApiVersion: z.string().optional(),
+    xPlexContainerStart: z.int().default(0),
+    xPlexContainerSize: z.int().default(50),
+    mediaQuery: shared.MediaQuery$outboundSchema.optional(),
+    sectionId: z.int(),
+    updatedAtAfter: z.int().optional(),
+    updatedAtBefore: z.int().optional(),
+    addedAtAfter: z.int().optional(),
+    addedAtBefore: z.int().optional(),
+    includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeGuids: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeCollections: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeExternalMedia: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeAdvanced: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    checkFiles: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeRelated: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeExtras: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includePopularLeaves: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeConcerts: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeOnDeck: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeChapters: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includePreferences: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeBandwidths: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeLoudnessRamps: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeStations: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeExternalIds: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    includeReviews: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeCredits: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeArt: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeThumb: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeBanner: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeTheme: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeFields: z.string().optional(),
+    excludeFields: z.string().optional(),
+    asyncAugmentMetadata: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    asyncRefreshLocalMediaAgent: shared.BoolInt$outboundSchema.default(
+      shared.BoolInt.False,
+    ),
+    nocache: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    skipRefresh: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    includeOptionalElements: z.string().optional(),
+    excludeElements: z.string().optional(),
+    filters: z.string().optional(),
+    unwatched: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+    genre: z.string().optional(),
+    studio: z.string().optional(),
+    contentRating: z.string().optional(),
+    resolution: z.string().optional(),
+    year: z.int().optional(),
+    firstCharacter: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientIdentifier: "Client-Identifier",
+      product: "Product",
+      version: "Version",
+      platform: "Platform",
+      platformVersion: "Platform-Version",
+      device: "Device",
+      model: "Model",
+      deviceVendor: "Device-Vendor",
+      deviceName: "Device-Name",
+      marketplace: "Marketplace",
+      pmsApiVersion: "Pms-Api-Version",
+      xPlexContainerStart: "X-Plex-Container-Start",
+      xPlexContainerSize: "X-Plex-Container-Size",
+    });
+  })
+);
 
 export function listContentRequestToJSON(
   listContentRequest: ListContentRequest,
@@ -537,15 +549,17 @@ export function listContentRequestToJSON(
 export const ListContentResponse$inboundSchema: z.ZodType<
   ListContentResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: shared.MediaContainerWithMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: shared.MediaContainerWithMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function listContentResponseFromJSON(
   jsonString: string,

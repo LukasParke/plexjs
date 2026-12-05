@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -94,17 +94,20 @@ export type Release = {
 
 /** @internal */
 export const ReleaseState$inboundSchema: z.ZodType<ReleaseStateOpen, unknown> =
-  openEnums.inboundSchema(ReleaseState);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ReleaseState));
 
 /** @internal */
-export const Release$inboundSchema: z.ZodType<Release, unknown> = z.object({
-  added: types.optional(types.string()),
-  downloadURL: types.optional(types.string()),
-  fixed: types.optional(types.string()),
-  key: types.optional(types.string()),
-  state: types.optional(ReleaseState$inboundSchema),
-  version: types.optional(types.string()),
-});
+export const Release$inboundSchema: z.ZodType<Release, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      added: types.optional(types.string()),
+      downloadURL: types.optional(types.string()),
+      fixed: types.optional(types.string()),
+      key: types.optional(types.string()),
+      state: types.optional(ReleaseState$inboundSchema),
+      version: types.optional(types.string()),
+    })
+  );
 
 export function releaseFromJSON(
   jsonString: string,

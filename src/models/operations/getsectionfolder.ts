@@ -4,6 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as shared from "../shared/index.js";
 
 export type GetSectionFolderGlobals = {
@@ -62,19 +63,23 @@ export type GetSectionFolderRequest$Outbound = {
 export const GetSectionFolderRequest$outboundSchema: z.ZodType<
   GetSectionFolderRequest$Outbound,
   GetSectionFolderRequest
-> = z.object({
-  accepts: shared.Accepts$outboundSchema.default(shared.Accepts.ApplicationXml),
-  xPlexContainerStart: z.int().default(0),
-  xPlexContainerSize: z.int().default(50),
-  sectionId: z.int(),
-  parent: z.string().optional(),
-  includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
-}).transform((v) => {
-  return remap$(v, {
-    xPlexContainerStart: "X-Plex-Container-Start",
-    xPlexContainerSize: "X-Plex-Container-Size",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    accepts: shared.Accepts$outboundSchema.default(
+      shared.Accepts.ApplicationXml,
+    ),
+    xPlexContainerStart: z.int().default(0),
+    xPlexContainerSize: z.int().default(50),
+    sectionId: z.int(),
+    parent: z.string().optional(),
+    includeMeta: shared.BoolInt$outboundSchema.default(shared.BoolInt.False),
+  }).transform((v) => {
+    return remap$(v, {
+      xPlexContainerStart: "X-Plex-Container-Start",
+      xPlexContainerSize: "X-Plex-Container-Size",
+    });
+  })
+);
 
 export function getSectionFolderRequestToJSON(
   getSectionFolderRequest: GetSectionFolderRequest,

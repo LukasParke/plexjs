@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type TokenExchangeRequest = {
   /**
@@ -30,11 +31,13 @@ export type TokenExchangeRequest$Outbound = {
 export const TokenExchangeRequest$outboundSchema: z.ZodType<
   TokenExchangeRequest$Outbound,
   TokenExchangeRequest
-> = z.object({
-  clientIdentifier: z.string().optional(),
-  jwt: z.string().optional(),
-  scope: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientIdentifier: z.string().optional(),
+    jwt: z.string().optional(),
+    scope: z.string().optional(),
+  })
+);
 
 export function tokenExchangeRequestToJSON(
   tokenExchangeRequest: TokenExchangeRequest,

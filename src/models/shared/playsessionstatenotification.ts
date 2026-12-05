@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -40,25 +40,29 @@ export type PlaySessionStateNotification = {
 export const PlaySessionStateNotificationState$inboundSchema: z.ZodType<
   PlaySessionStateNotificationStateOpen,
   unknown
-> = openEnums.inboundSchema(PlaySessionStateNotificationState);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PlaySessionStateNotificationState)
+);
 
 /** @internal */
 export const PlaySessionStateNotification$inboundSchema: z.ZodType<
   PlaySessionStateNotification,
   unknown
-> = z.object({
-  controllable: types.optional(types.string()),
-  guid: types.optional(types.string()),
-  key: types.optional(types.string()),
-  playQueueID: types.optional(types.number()),
-  playQueueItemID: types.optional(types.number()),
-  ratingKey: types.optional(types.string()),
-  sessionKey: types.optional(types.string()),
-  state: types.optional(PlaySessionStateNotificationState$inboundSchema),
-  transcodeSession: types.optional(types.string()),
-  url: types.optional(types.string()),
-  viewOffset: types.optional(types.number()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    controllable: types.optional(types.string()),
+    guid: types.optional(types.string()),
+    key: types.optional(types.string()),
+    playQueueID: types.optional(types.number()),
+    playQueueItemID: types.optional(types.number()),
+    ratingKey: types.optional(types.string()),
+    sessionKey: types.optional(types.string()),
+    state: types.optional(PlaySessionStateNotificationState$inboundSchema),
+    transcodeSession: types.optional(types.string()),
+    url: types.optional(types.string()),
+    viewOffset: types.optional(types.number()),
+  })
+);
 
 export function playSessionStateNotificationFromJSON(
   jsonString: string,

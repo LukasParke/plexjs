@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as shared from "../shared/index.js";
@@ -35,10 +35,12 @@ export type GetSessionsRequest$Outbound = {
 export const GetSessionsRequest$outboundSchema: z.ZodType<
   GetSessionsRequest$Outbound,
   GetSessionsRequest
-> = z.object({
-  dvrId: z.int().optional(),
-  channel: z.int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dvrId: z.int().optional(),
+    channel: z.int().optional(),
+  })
+);
 
 export function getSessionsRequestToJSON(
   getSessionsRequest: GetSessionsRequest,
@@ -52,15 +54,17 @@ export function getSessionsRequestToJSON(
 export const GetSessionsResponse$inboundSchema: z.ZodType<
   GetSessionsResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: shared.MediaContainerWithMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: shared.MediaContainerWithMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getSessionsResponseFromJSON(
   jsonString: string,

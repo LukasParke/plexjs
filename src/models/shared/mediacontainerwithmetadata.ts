@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -57,23 +57,25 @@ export type MediaContainerWithMetadata = {
 export const MediaContainerWithMetadataMediaContainer$inboundSchema: z.ZodType<
   MediaContainerWithMetadataMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Directory: types.optional(z.array(Metadata$inboundSchema)),
-  Metadata: types.optional(z.array(Metadata$inboundSchema)),
-  Photo: types.optional(z.array(Metadata$inboundSchema)),
-  Video: types.optional(z.array(Metadata$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Directory": "directory",
-    "Metadata": "metadata",
-    "Photo": "photo",
-    "Video": "video",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Directory: types.optional(z.array(Metadata$inboundSchema)),
+    Metadata: types.optional(z.array(Metadata$inboundSchema)),
+    Photo: types.optional(z.array(Metadata$inboundSchema)),
+    Video: types.optional(z.array(Metadata$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Directory": "directory",
+      "Metadata": "metadata",
+      "Photo": "photo",
+      "Video": "video",
+    });
+  })
+);
 
 export function mediaContainerWithMetadataMediaContainerFromJSON(
   jsonString: string,
@@ -95,15 +97,17 @@ export function mediaContainerWithMetadataMediaContainerFromJSON(
 export const MediaContainerWithMetadata$inboundSchema: z.ZodType<
   MediaContainerWithMetadata,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => MediaContainerWithMetadataMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => MediaContainerWithMetadataMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function mediaContainerWithMetadataFromJSON(
   jsonString: string,

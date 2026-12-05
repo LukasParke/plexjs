@@ -4,7 +4,7 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -47,17 +47,19 @@ export type GetCountriesResponse = {
 export const GetCountriesMediaContainer$inboundSchema: z.ZodType<
   GetCountriesMediaContainer,
   unknown
-> = z.object({
-  identifier: types.optional(types.string()),
-  offset: types.optional(types.number()),
-  size: types.optional(types.number()),
-  totalSize: types.optional(types.number()),
-  Country: types.optional(z.array(shared.EPGCountry$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "Country": "country",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    identifier: types.optional(types.string()),
+    offset: types.optional(types.number()),
+    size: types.optional(types.number()),
+    totalSize: types.optional(types.number()),
+    Country: types.optional(z.array(shared.EPGCountry$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "Country": "country",
+    });
+  })
+);
 
 export function getCountriesMediaContainerFromJSON(
   jsonString: string,
@@ -73,15 +75,17 @@ export function getCountriesMediaContainerFromJSON(
 export const GetCountriesResponseBody$inboundSchema: z.ZodType<
   GetCountriesResponseBody,
   unknown
-> = z.object({
-  MediaContainer: types.optional(
-    z.lazy(() => GetCountriesMediaContainer$inboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    "MediaContainer": "mediaContainer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    MediaContainer: types.optional(
+      z.lazy(() => GetCountriesMediaContainer$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "MediaContainer": "mediaContainer",
+    });
+  })
+);
 
 export function getCountriesResponseBodyFromJSON(
   jsonString: string,
@@ -97,15 +101,17 @@ export function getCountriesResponseBodyFromJSON(
 export const GetCountriesResponse$inboundSchema: z.ZodType<
   GetCountriesResponse,
   unknown
-> = z.object({
-  Headers: z.record(z.string(), z.array(z.string())).default({}),
-  Result: z.lazy(() => GetCountriesResponseBody$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.string(), z.array(z.string())).default({}),
+    Result: z.lazy(() => GetCountriesResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function getCountriesResponseFromJSON(
   jsonString: string,

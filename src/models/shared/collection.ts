@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -65,20 +65,22 @@ export type Collection = {
 export const CollectionMode$inboundSchema: z.ZodType<
   CollectionModeOpen,
   unknown
-> = openEnums.inboundSchema(CollectionMode);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(CollectionMode));
 
 /** @internal */
-export const Collection$inboundSchema: z.ZodType<Collection, unknown> = z
-  .object({
-    artBlurHash: types.optional(types.string()),
-    collectionFilterBasedOnUser: types.optional(types.boolean()),
-    collectionMode: types.optional(CollectionMode$inboundSchema),
-    collectionPublished: types.optional(types.boolean()),
-    collectionSort: types.optional(types.string()),
-    lastRatedAt: types.optional(types.number()),
-    thumbBlurHash: types.optional(types.string()),
-    userRating: types.optional(types.number()),
-  });
+export const Collection$inboundSchema: z.ZodType<Collection, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      artBlurHash: types.optional(types.string()),
+      collectionFilterBasedOnUser: types.optional(types.boolean()),
+      collectionMode: types.optional(CollectionMode$inboundSchema),
+      collectionPublished: types.optional(types.boolean()),
+      collectionSort: types.optional(types.string()),
+      lastRatedAt: types.optional(types.number()),
+      thumbBlurHash: types.optional(types.string()),
+      userRating: types.optional(types.number()),
+    })
+  );
 
 export function collectionFromJSON(
   jsonString: string,
