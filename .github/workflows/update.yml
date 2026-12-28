@@ -1,0 +1,21 @@
+name: Update
+
+# Looks for changes in plex-api-spec every night and opens a pull request with
+# the next version of this SDK. What it does:
+# https://github.com/LukasParke/plex-api-spec/blob/main/CONTRIBUTING.md#how-an-sdk-gets-released
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: LukasParke/plex-api-spec/.github/workflows/update-sdk.yml@main # zizmor: ignore[unpinned-uses] same owner, and it should follow the spec
+    with:
+      language: typescript
